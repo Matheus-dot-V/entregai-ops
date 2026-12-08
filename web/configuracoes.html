@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="shell-type" content="web_dashboard"/>
+<title>Configurações · Entregaí Ops</title>
+<link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="assets/fonts.css?v=9" rel="stylesheet"/>
+<link href="assets/app.css?v=9" rel="stylesheet"/>
+<script src="assets/core.js?v=9" defer></script>
+<script src="assets/page-settings.js?v=11" defer></script>
+<script src="assets/page-security.js?v=9" defer></script>
+<script src="assets/page-menu.js?v=9" defer></script>
+</head>
+<body class="bg-canvas text-ink font-body antialiased" data-page="settings">
+<div class="min-h-screen flex">
+<div id="mobile-nav-backdrop" class="fixed inset-0 bg-ink/40 z-40 hidden lg:hidden" aria-hidden="true"></div>
+<aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 w-[240px] bg-surface border-r border-divider flex flex-col justify-between -translate-x-full lg:translate-x-0 lg:static transition-transform duration-open-panel ease-open-panel">
+<div>
+<div class="px-lg py-lg border-b border-divider flex items-center justify-between">
+<a href="index.html" class="flex items-center gap-sm rounded-control">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0">
+<path d="M4 17C7 17 8 7 12 7C16 7 17 14 20 14" stroke="#2457B8" stroke-width="2" stroke-linecap="round"></path>
+<circle cx="4" cy="17" r="2" fill="#20252B"></circle>
+<circle cx="20" cy="14" r="2" fill="#2457B8"></circle>
+</svg>
+<span class="font-section text-section tracking-tight text-ink">entrega<span class="text-primary">í</span> <span class="font-meta text-meta text-muted font-normal">Ops</span></span>
+</a>
+<button id="close-mobile-nav" type="button" aria-label="Fechar menu" class="lg:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded-control text-muted hover:bg-canvas"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span></button>
+</div>
+<nav aria-label="Navegação principal" class="p-md space-y-xs">
+<a href="index.html" class="flex items-center justify-between min-h-[44px] px-md py-sm rounded-control text-ink hover:bg-canvas font-label text-label" data-nav-item="overview">
+<span class="flex items-center gap-sm"><span class="material-symbols-outlined text-[20px] text-muted" aria-hidden="true">dashboard</span><span>Visão geral</span></span>
+
+</a>
+<a href="conversas.html" class="flex items-center justify-between min-h-[44px] px-md py-sm rounded-control text-ink hover:bg-canvas font-label text-label" data-nav-item="conversations">
+<span class="flex items-center gap-sm"><span class="material-symbols-outlined text-[20px] text-muted" aria-hidden="true">chat</span><span>Conversas</span></span>
+<span data-badge="conversations" class="px-sm py-xs rounded-badge bg-attention-soft text-attention font-data text-data tabular-nums">—</span>
+</a>
+<a href="pedidos.html" class="flex items-center justify-between min-h-[44px] px-md py-sm rounded-control text-ink hover:bg-canvas font-label text-label" data-nav-item="orders">
+<span class="flex items-center gap-sm"><span class="material-symbols-outlined text-[20px] text-muted" aria-hidden="true">receipt_long</span><span>Pedidos</span></span>
+<span data-badge="orders" class="px-sm py-xs rounded-badge bg-canvas border border-divider text-ink font-data text-data tabular-nums">—</span>
+</a>
+<a href="area-frete.html" class="flex items-center justify-between min-h-[44px] px-md py-sm rounded-control text-ink hover:bg-canvas font-label text-label" data-nav-item="areas">
+<span class="flex items-center gap-sm"><span class="material-symbols-outlined text-[20px] text-muted" aria-hidden="true">distance</span><span>Área & frete</span></span>
+
+</a>
+<a href="configuracoes.html" class="flex items-center justify-between min-h-[44px] px-md py-sm rounded-control bg-primary-soft text-primary border-l-2 border-primary font-label text-label" data-nav-item="settings" aria-current="page">
+<span class="flex items-center gap-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span><span>Configurações</span></span>
+
+</a>
+</nav>
+</div>
+<div class="p-md border-t border-divider space-y-sm bg-canvas">
+<div class="flex items-center justify-between gap-sm">
+<span class="font-label text-label text-ink truncate" data-store-label>Loja</span>
+<span class="font-data text-data text-muted tabular-nums" data-side-clock>—</span>
+</div>
+<button type="button" class="flex items-center gap-sm text-left w-full rounded-control" data-password-btn title="Sessão e senha">
+<span class="w-8 h-8 rounded-full bg-primary-soft text-primary font-label text-label flex items-center justify-center shrink-0" data-user-avatar>—</span>
+<span class="min-w-0">
+<span class="block font-label text-label text-ink truncate" data-user-name>—</span>
+<span class="block font-meta text-meta text-muted truncate" data-user-role>—</span>
+</span>
+</button>
+<div class="pt-xs border-t border-divider flex items-center justify-between">
+<a href="configuracoes.html?aba=seguranca" class="inline-flex items-center justify-between w-full gap-sm rounded-control hover:opacity-80">
+<span class="font-meta text-meta text-muted">Guardião</span>
+<span class="inline-flex items-center gap-xs px-sm py-xs rounded-badge bg-success-soft text-success font-label text-label">
+<span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+<span data-guard-side-label>Proteção ativa</span>
+</span>
+</a>
+</div>
+</div>
+</aside>
+<div class="flex-1 flex flex-col min-w-0">
+<header class="bg-surface border-b border-divider px-md lg:px-xl py-sm flex items-center justify-between gap-md">
+<div class="flex items-center gap-sm min-w-0">
+<button id="open-mobile-nav" type="button" aria-label="Abrir menu de navegação" class="lg:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded-control border border-divider text-ink hover:bg-canvas"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span></button>
+<nav aria-label="Caminho atual" class="flex items-center gap-xs font-meta text-meta text-muted truncate">
+<a href="index.html" class="hidden sm:inline hover:text-ink">Operação</a>
+<span class="hidden sm:inline" aria-hidden="true">/</span>
+<span class="font-label text-label text-ink truncate">Configurações</span>
+</nav>
+</div>
+<div class="flex items-center gap-xs sm:gap-sm flex-wrap justify-end">
+<span data-store-badge class="inline-flex items-center gap-xs px-sm py-xs rounded-badge bg-canvas border border-divider text-muted font-label text-[12px] sm:text-label">
+<span class="w-2 h-2 rounded-full bg-outline" aria-hidden="true"></span>
+<span data-store-label>Loja</span>
+</span>
+<span data-wa-pill class="hidden md:inline-flex items-center gap-xs px-sm py-xs rounded-badge bg-canvas border border-divider text-muted font-label text-label">
+<span class="w-2 h-2 rounded-full bg-outline" aria-hidden="true"></span>
+<span data-wa-label>WhatsApp</span>
+</span>
+<a href="configuracoes.html?aba=seguranca" class="hidden xl:inline-flex items-center gap-xs px-sm py-xs rounded-badge bg-success-soft text-success font-label text-label">
+<span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>Proteção ativa
+</a>
+<a href="conversas.html?filter=human" aria-label="Conversas com atenção humana" class="hidden sm:inline-flex relative items-center justify-center w-[44px] h-[44px] rounded-control border border-divider bg-surface text-ink hover:bg-canvas">
+<span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+<span class="hidden absolute top-2 right-2 w-2 h-2 rounded-full bg-danger ring-2 ring-surface" data-notify-dot></span>
+</a>
+<button type="button" aria-label="Sessão e senha" class="hidden sm:inline-flex w-[44px] h-[44px] rounded-full bg-primary-soft text-primary font-label text-label items-center justify-center shrink-0" data-password-btn>
+<span data-user-avatar>—</span>
+</button>
+<button type="button" aria-label="Sair" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-control text-muted hover:bg-canvas" data-logout-btn>
+<span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+</button>
+</div>
+</header>
+<main class="flex-1 w-full max-w-[1440px] mx-auto px-md lg:px-xl py-lg flex flex-col gap-lg">
+<section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
+<div>
+<h1 class="font-page text-page-small lg:text-page text-ink text-balance">Configurações &amp; Segurança</h1>
+<p class="font-body text-body text-muted mt-xs text-pretty max-w-3xl">Integração WhatsApp, atendente virtual, cardápio e central do Guardião em um só lugar.</p>
+</div>
+<div class="flex items-center gap-sm flex-wrap shrink-0"><span class="font-meta text-meta text-muted">Versão <strong id="settings-version" class="font-data text-ink">—</strong></span><button id="settings-reload" type="button" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-md py-sm bg-surface text-ink border border-outline rounded-control font-label text-label hover:bg-canvas transition-colors duration-feedback ease-feedback"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>Recarregar</button></div>
+</section>
+<div role="tablist" aria-label="Seções de configuração" class="flex flex-wrap gap-sm border-b border-divider pb-sm">
+<button type="button" role="tab" aria-selected="true" aria-controls="settings-grid" data-settings-tab="whatsapp" class="min-h-[44px] px-md py-sm rounded-control font-label text-label bg-primary-soft text-primary">Integração WhatsApp</button>
+<button type="button" role="tab" aria-selected="false" aria-controls="settings-grid" data-settings-tab="ia" class="min-h-[44px] px-md py-sm rounded-control font-label text-label bg-surface text-ink border border-divider hover:bg-canvas">Atendente virtual &amp; Cardápio</button>
+<button type="button" role="tab" aria-selected="false" aria-controls="tab-seguranca" data-settings-tab="seguranca" class="min-h-[44px] px-md py-sm rounded-control font-label text-label bg-surface text-ink border border-divider hover:bg-canvas">Segurança &amp; Guardião</button>
+</div>
+<div id="settings-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+<div class="lg:col-span-8 flex flex-col gap-lg">
+<section aria-labelledby="heading-wa" data-cfg-panel="whatsapp" class="bg-surface border border-divider rounded-panel p-lg space-y-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+<div class="flex items-center gap-sm"><span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">chat</span><div><h2 id="heading-wa" class="font-section text-section text-ink">Gateway de mensageria WhatsApp</h2><p class="font-meta text-meta text-muted">Transporte ativo nesta instância</p></div></div>
+<span id="wa-pill" class="inline-flex items-center gap-xs px-sm py-xs rounded-badge bg-canvas border border-divider text-muted font-label text-label"><span class="w-2 h-2 rounded-full bg-outline"></span>Carregando</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+<div class="p-md rounded-control bg-canvas border border-divider">
+<div class="flex items-center justify-between gap-sm"><span class="font-label text-label text-ink">whatsmeow</span><span id="wa-primary-state" class="font-data text-data text-muted">—</span></div>
+<div class="mt-sm space-y-xs font-meta text-meta">
+<div class="flex justify-between gap-sm"><span class="text-muted">Provedor</span><span id="wa-provider" class="font-data text-ink text-right">—</span></div>
+<div class="flex justify-between gap-sm"><span class="text-muted">Número</span><span id="wa-self" class="font-data text-ink text-right truncate">—</span></div>
+<div class="flex justify-between gap-sm"><span class="text-muted">Conectado</span><span id="wa-connected" class="font-data text-ink text-right">—</span></div>
+<div class="flex justify-between gap-sm"><span class="text-muted">Autenticado</span><span id="wa-logged" class="font-data text-ink text-right">—</span></div>
+<div class="flex justify-between gap-sm"><span class="text-muted">QR pendente</span><span id="wa-qr-pending" class="font-data text-ink text-right">—</span></div>
+<div class="flex justify-between gap-sm"><span class="text-muted">Atualizado</span><span id="wa-updated" class="font-data text-ink text-right">—</span></div>
+</div>
+<div class="flex gap-sm mt-sm">
+<button id="wa-qr-btn" type="button" class="flex-1 min-h-[36px] rounded-control bg-surface border border-divider text-ink font-label text-label hover:bg-canvas">Ver QR</button>
+<button id="wa-reconnect" type="button" class="flex-1 min-h-[36px] rounded-control bg-surface border border-divider text-ink font-label text-label hover:bg-canvas">Reconectar</button>
+</div>
+</div>
+<div class="p-md rounded-control bg-canvas border border-divider flex flex-col">
+<div class="flex items-center justify-between gap-sm"><span class="font-label text-label text-ink">Modo do bot</span><span id="wa-mode" class="font-data text-data text-muted">—</span></div>
+<p class="font-meta text-meta text-muted mt-sm flex-1">A IA só conversa. Preços, frete, estoque, estados e pagamento são decididos pelo servidor. O WhatsApp é o único front do cliente.</p>
+<div id="wa-error" hidden class="mt-sm p-sm rounded-control bg-attention-soft border border-attention/20 text-attention font-meta text-meta"></div>
+<button id="wa-logout" type="button" class="min-h-[36px] mt-sm rounded-control bg-surface border border-danger/30 text-danger font-label text-label hover:bg-danger-soft">Desconectar sessão</button>
+</div>
+</div>
+<div id="wa-qr-box" class="hidden rounded-control border border-divider bg-canvas p-md">
+<div class="flex flex-col sm:flex-row items-center gap-md">
+<div id="wa-qr-image" class="w-40 h-40 bg-surface rounded-control border border-divider flex items-center justify-center overflow-hidden"><span class="font-meta text-meta text-muted">—</span></div>
+<div class="flex-1"><p class="font-label text-label text-ink">Pareamento do WhatsApp</p><p class="font-meta text-meta text-muted mt-xs" id="wa-qr-note">Abra o WhatsApp no celular da loja, vá em Aparelhos conectados e leia o código.</p></div>
+</div>
+</div>
+</section>
+<section aria-labelledby="heading-llm" data-cfg-panel="ia" class="bg-surface border border-divider rounded-panel p-lg space-y-md">
+<div class="flex items-center gap-sm"><span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">smart_toy</span><div><h2 id="heading-llm" class="font-section text-section text-ink">Provedor de IA</h2><p class="font-meta text-meta text-muted">Configure a API usada pelo atendente sem editar o arquivo .env</p></div></div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+<div><label class="block font-label text-label text-ink mb-xs" for="llm-provider">Provedor</label>
+<select id="llm-provider" class="w-full min-h-[44px] px-md py-sm bg-surface text-ink border border-outline rounded-control font-body text-body">
+<option value="offline">Offline (sem API)</option>
+<option value="openai">OpenAI</option>
+<option value="deepseek">DeepSeek</option>
+<option value="ollama">Ollama local</option>
+<option value="lmstudio">LM Studio</option>
+<option value="groq">Groq</option>
+<option value="openrouter">OpenRouter</option>
+<option value="openai-compatible">OpenAI compatível / personalizado</option>
+</select></div>
+<div><label class="block font-label text-label text-ink mb-xs" for="llm-model">Modelo</label><input id="llm-model" maxlength="128" class="w-full min-h-[44px] px-md py-sm bg-surface text-ink border border-outline rounded-control font-data text-data"/></div>
+<div class="sm:col-span-2"><label class="block font-label text-label text-ink mb-xs" for="llm-base-url">URL base da API</label><input id="llm-base-url" maxlength="2048" placeholder="https://api.exemplo.com/v1" class="w-full min-h-[44px] px-md py-sm bg-surface text-ink border border-outline rounded-control font-data text-data"/></div>
+<div class="sm:col-span-2"><label class="block font-label text-label text-ink mb-xs" for="llm-api-key">Chave da API</label><input id="llm-api-key" type="password" maxlength="4096" autocomplete="new-password" placeholder="Deixe vazio para manter a chave atual" class="w-full min-h-[44px] px-md py-sm bg-surface text-ink border border-outline rounded-control font-data text-data"/></div>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+<div class="space-y-xs"><label class="inline-flex items-center gap-xs font-meta text-meta text-ink"><input id="llm-clear-key" type="checkbox" class="h-4 w-4 rounded border-outline text-primary"/> Apagar a chave cadastrada</label><p id="llm-key-status" class="font-meta text-meta text-muted">Carregando configuração…</p><p class="font-meta text-meta text-muted">A chave é cifrada no banco e nunca volta para o navegador. Salvar exige confirmação de senha.</p></div>
+<button id="llm-config-save" type="button" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-md py-sm bg-primary text-surface rounded-control font-label text-label hover:bg-primary-hover disabled:opacity-50"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">save</span>Salvar provedor</button>
+</div>
+</section>
+<section aria-labelledby="heading-store" data-cfg-panel="ia" class="bg-surface border border-divider rounded-panel p-lg space-y-md">
+<div class="flex items-center gap-sm"><span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">storefront</span><div><h2 id="heading-store" class="font-section text-section text-ink">Loja e atendimento</h2><p class="font-meta text-meta text-muted">Dados usados pelo bot e pelo checkout</p></div></div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+<div class="sm:col-span-2"><label class="block font-label text-label text-ink mb-xs" for="set-store-name">Nome da loja</label><input id="set-store-name" maxlength="80" class="w-full min-h-[44px] px-md py-sm bg-surface text-ink border border-outline rounded-control font-body text-body focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none"/></div>
+<div><label class="block font-label text-label text-ink mb-xs" for="set-pix-key">Chave PIX</label><input id="set-pix-key" maxlength="200" class="w-full min-h-[44px] px-md py-sm bg-surface text-ink border border-outline rounded-control font-data text-data focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none"/></div>
+<div><label class="block font-label text-label text-ink mb-xs" for="set-pix-holder">Titular do PIX</label><input id="set-pix-holder" maxlength="120" class="w-full min-h-[44px] px-md py-sm bg-surface text-ink border border-outline rounded-control font-body text-body focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none"/></div>
+<div><label class="block font-label text-label text-ink mb-xs" for="set-min-order">Pedido mínimo (R$)</label><input id="set-min-order" inputmode="decimal" class="w-full min-h-[44px] px-md py-sm bg-surface text-ink border border-outline rounded-control font-data text-data focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none"/></div>
+<div><label class="block font-label text-label text-ink mb-xs" for="set-prep-time">Tempo de preparo (min)</label><input id="set-prep-time" type="number" min="1" max="600" class="w-full min-h-[44px] px-md py-sm bg-surface text-ink border border-outline rounded-control font-data text-data focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none"/></div>
+<div class="sm:col-span-2"><label class="block font-label text-label text-ink mb-xs" for="set-open-override">Abertura da loja</label>
+<select id="set-open-override" class="w-full min-h-[44px] px-md py-sm bg-surface text-ink border border-outline rounded-control font-body text-body">
+<option value="auto">Automático pelos horários</option>
+<option value="open">Forçar aberta</option>
+<option value="closed">Forçar fechada</option>
+</select></div>
+</div>
+<div>
+<div class="flex items-center justify-between gap-sm mb-xs"><span class="font-label text-label text-ink">Horário de funcionamento</span><span class="font-meta text-meta text-muted">Virada de dia permitida</span></div>
+<div class="grid grid-cols-1 gap-xs"><div class="flex items-center gap-sm p-sm rounded-control bg-canvas border border-divider">
+<label class="inline-flex items-center gap-xs font-label text-label text-ink w-24 shrink-0"><input id="hours-mon-enabled" type="checkbox" class="h-4 w-4 rounded border-outline text-primary"/> Segunda</label>
+<input id="hours-mon-open" type="time" aria-label="Abertura Segunda" class="min-h-[36px] w-full px-sm bg-surface text-ink border border-outline rounded-control font-data text-data"/>
+<span class="text-muted font-meta text-meta">até</span>
+<input id="hours-mon-close" type="time" aria-label="Fechamento Segunda" class="min-h-[36px] w-full px-sm bg-surface text-ink border border-outline rounded-control font-data text-data"/>
+</div>
+<div class="flex items-center gap-sm p-sm rounded-control bg-canvas border border-divider">
+<label class="inline-flex items-center gap-xs font-label text-label text-ink w-24 shrink-0"><input id="hours-tue-enabled" type="checkbox" class="h-4 w-4 rounded border-outline text-primary"/> Terça</label>
+<input id="hours-tue-open" type="time" aria-label="Abertura Terça" class="min-h-[36px] w-full px-sm bg-surface text-ink border border-outline rounded-control font-data text-data"/>
+<span class="text-muted font-meta text-meta">até</span>
+<input id="hours-tue-close" type="time" aria-label="Fechamento Terça" class="min-h-[36px] w-full px-sm bg-surface text-ink border border-outline rounded-control font-data text-data"/>
+</div>
+<div class="flex items-center gap-sm p-sm rounded-control bg-canvas border border-divider">
+<label class="inline-flex items-center gap-xs font-label text-label text-ink w-24 shrink-0"><input id="hours-wed-enabled" type="checkbox" class="h-4 w-4 rounded border-outline text-primary"/> Quarta</label>
+<input id="hours-wed-open" type="time" aria-label="Abertura Quarta" class="min-h-[36px] w-full px-sm bg-surface text-ink border border-outline rounded-control font-data text-data"/>
+<span class="text-muted font-meta text-meta">até</span>
+<input id="hours-wed-close" type="time" aria-label="Fechamento Quarta" class="min-h-[36px] w-full px-sm bg-surface text-ink border border-outline rounded-control font-data text-data"/>
+</div>
+<div class="flex items-center gap-sm p-sm rounded-control bg-canvas border border-divider">
+<label class="inline-flex items-center gap-xs font-label text-label text-ink w-24 shrink-0"><input id="hours-thu-enabled" type="checkbox" class="h-4 w-4 rounded border-outline text-primary"/> Quinta</label>
+<input id="hours-thu-open" type="time" aria-label="Abertura Quinta" class="min-h-[36px] w-full px-sm bg-surface text-ink border border-outline rounded-control font-data text-data"/>
+<span class="text-muted font-meta text-meta">até</span>
+<input id="hours-thu-close" type="time" aria-label="Fechamento Quinta" class="min-h-[36px] w-full px-sm bg-surface text-ink border border-outline rounded-control font-data text-data"/>
+</div>
+<div class="flex items-center gap-sm p-sm rounded-control bg-canvas border border-divider">
+<label class="inline-flex items-center gap-xs font-label text-label text-ink w-24 shrink-0"><input id="hours-fri-enabled" type="checkbox" class="h-4 w-4 rounded border-outline text-primary"/> Sexta</label>
+<input id="hours-fri-open" type="time" aria-label="Abertura Sexta" class="min-h-[36px] w-full px-sm bg-surface text-ink border border-outline rounded-control font-data text-data"/>
+<span class="text-muted font-meta text-meta">até</span>
+<input id="hours-fri-close" type="time" aria-label="Fechamento Sexta" class="min-h-[36px] w-full px-sm bg-surface text-ink border border-outline rounded-control font-data text-data"/>
+</div>
+<div class="flex items-center gap-sm p-sm rounded-control bg-canvas border border-divider">
+<label class="inline-flex items-center gap-xs font-label text-label text-ink w-24 shrink-0"><input id="hours-sat-enabled" type="checkbox" class="h-4 w-4 rounded border-outline text-primary"/> Sábado</label>
+<input id="hours-sat-open" type="time" aria-label="Abertura Sábado" class="min-h-[36px] w-full px-sm bg-surface text-ink border border-outline rounded-control font-data text-data"/>
+<span class="text-muted font-meta text-meta">até</span>
+<input id="hours-sat-close" type="time" aria-label="Fechamento Sábado" class="min-h-[36px] w-full px-sm bg-surface text-ink border border-outline rounded-control font-data text-data"/>
+</div>
+<div class="flex items-center gap-sm p-sm rounded-control bg-canvas border border-divider">
+<label class="inline-flex items-center gap-xs font-label text-label text-ink w-24 shrink-0"><input id="hours-sun-enabled" type="checkbox" class="h-4 w-4 rounded border-outline text-primary"/> Domingo</label>
+<input id="hours-sun-open" type="time" aria-label="Abertura Domingo" class="min-h-[36px] w-full px-sm bg-surface text-ink border border-outline rounded-control font-data text-data"/>
+<span class="text-muted font-meta text-meta">até</span>
+<input id="hours-sun-close" type="time" aria-label="Fechamento Domingo" class="min-h-[36px] w-full px-sm bg-surface text-ink border border-outline rounded-control font-data text-data"/>
+</div></div>
+</div>
+<div>
+<div class="flex items-center justify-between gap-sm mb-xs"><span class="font-label text-label text-ink">Mensagens do bot</span><span class="font-meta text-meta text-muted">Use {loja} para o nome da loja</span></div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-sm"><div class="sm:col-span-2">
+<label class="block font-label text-label text-ink mb-xs" for="msg-greeting">Boas-vindas <span class="font-data text-data text-muted">(greeting)</span></label>
+<textarea id="msg-greeting" rows="2" maxlength="1000" class="w-full px-md py-sm bg-surface text-ink border border-outline rounded-control font-body text-body focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none"></textarea>
+</div>
+<div class="sm:col-span-2">
+<label class="block font-label text-label text-ink mb-xs" for="msg-closed">Loja fechada <span class="font-data text-data text-muted">(closed)</span></label>
+<textarea id="msg-closed" rows="2" maxlength="1000" class="w-full px-md py-sm bg-surface text-ink border border-outline rounded-control font-body text-body focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none"></textarea>
+</div>
+<div class="sm:col-span-2">
+<label class="block font-label text-label text-ink mb-xs" for="msg-payment_pending">Comprovante recebido <span class="font-data text-data text-muted">(payment_pending)</span></label>
+<textarea id="msg-payment_pending" rows="2" maxlength="1000" class="w-full px-md py-sm bg-surface text-ink border border-outline rounded-control font-body text-body focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none"></textarea>
+</div>
+<div class="sm:col-span-2">
+<label class="block font-label text-label text-ink mb-xs" for="msg-fallback">Não entendi <span class="font-data text-data text-muted">(fallback)</span></label>
+<textarea id="msg-fallback" rows="2" maxlength="1000" class="w-full px-md py-sm bg-surface text-ink border border-outline rounded-control font-body text-body focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none"></textarea>
+</div>
+<div class="sm:col-span-2">
+<label class="block font-label text-label text-ink mb-xs" for="msg-human_handoff">Transferência humana <span class="font-data text-data text-muted">(human_handoff)</span></label>
+<textarea id="msg-human_handoff" rows="2" maxlength="1000" class="w-full px-md py-sm bg-surface text-ink border border-outline rounded-control font-body text-body focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none"></textarea>
+</div>
+<div class="sm:col-span-2">
+<label class="block font-label text-label text-ink mb-xs" for="msg-receipt_missing">Comprovante ausente <span class="font-data text-data text-muted">(receipt_missing)</span></label>
+<textarea id="msg-receipt_missing" rows="2" maxlength="1000" class="w-full px-md py-sm bg-surface text-ink border border-outline rounded-control font-body text-body focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none"></textarea>
+</div>
+<div class="sm:col-span-2">
+<label class="block font-label text-label text-ink mb-xs" for="msg-order_expired">Pedido expirado <span class="font-data text-data text-muted">(order_expired)</span></label>
+<textarea id="msg-order_expired" rows="2" maxlength="1000" class="w-full px-md py-sm bg-surface text-ink border border-outline rounded-control font-body text-body focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none"></textarea>
+</div>
+<div class="sm:col-span-2">
+<label class="block font-label text-label text-ink mb-xs" for="msg-rate_limited">Limite de mensagens <span class="font-data text-data text-muted">(rate_limited)</span></label>
+<textarea id="msg-rate_limited" rows="2" maxlength="1000" class="w-full px-md py-sm bg-surface text-ink border border-outline rounded-control font-body text-body focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none"></textarea>
+</div>
+<div class="sm:col-span-2">
+<label class="block font-label text-label text-ink mb-xs" for="msg-blocked">Cliente bloqueado <span class="font-data text-data text-muted">(blocked)</span></label>
+<textarea id="msg-blocked" rows="2" maxlength="1000" class="w-full px-md py-sm bg-surface text-ink border border-outline rounded-control font-body text-body focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none"></textarea>
+</div>
+<div class="sm:col-span-2">
+<label class="block font-label text-label text-ink mb-xs" for="msg-budget_exhausted">Orçamento de IA esgotado <span class="font-data text-data text-muted">(budget_exhausted)</span></label>
+<textarea id="msg-budget_exhausted" rows="2" maxlength="1000" class="w-full px-md py-sm bg-surface text-ink border border-outline rounded-control font-body text-body focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none"></textarea>
+</div></div>
+</div>
+<div class="flex flex-col sm:flex-row items-center justify-between gap-sm pt-md border-t border-divider">
+<span class="font-meta text-meta text-muted" id="settings-hint">Somente administradores podem salvar.</span>
+<button id="settings-save" type="button" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-md py-sm bg-primary text-surface rounded-control font-label text-label hover:bg-primary-hover active:bg-primary-pressed active:translate-y-[1px] transition-colors duration-feedback ease-feedback disabled:opacity-50"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">save</span>Salvar alterações</button>
+</div>
+</section>
+<section aria-labelledby="heading-menu" data-cfg-panel="ia" class="bg-surface border border-divider rounded-panel p-lg space-y-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+<div class="flex items-center gap-sm"><span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">restaurant_menu</span><div><h2 id="heading-menu" class="font-section text-section text-ink">Cardápio</h2><p class="font-meta text-meta text-muted">Itens, categorias e estoque usados pelo atendente</p></div></div>
+<div class="flex flex-wrap gap-sm">
+<button id="menu-categories" type="button" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-md py-sm bg-surface text-ink border border-outline rounded-control font-label text-label hover:bg-canvas transition-colors duration-feedback ease-feedback"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">category</span>Categorias</button>
+<button id="menu-new-item" type="button" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-md py-sm bg-primary text-surface rounded-control font-label text-label hover:bg-primary-hover active:bg-primary-pressed active:translate-y-[1px] transition-colors duration-feedback ease-feedback"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>Novo item</button>
+</div>
+</div>
+<div id="menu-categories-panel" class="hidden rounded-control border border-divider bg-canvas p-md space-y-sm">
+<div class="flex flex-col sm:flex-row gap-sm">
+<input id="menu-cat-name" maxlength="80" placeholder="Nome da nova categoria" class="flex-1 min-h-[44px] px-md py-sm bg-surface text-ink border border-outline rounded-control font-body text-body focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none"/>
+<button id="menu-cat-add" type="button" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-md py-sm bg-primary text-surface rounded-control font-label text-label hover:bg-primary-hover active:bg-primary-pressed active:translate-y-[1px] transition-colors duration-feedback ease-feedback"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>Adicionar categoria</button>
+</div>
+<div id="menu-categories-list" class="divide-y divide-divider"></div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_220px_auto] gap-sm">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-[20px] text-muted" aria-hidden="true">search</span>
+<input id="menu-search" maxlength="80" placeholder="Buscar item…" class="w-full min-h-[44px] pl-10 pr-md py-sm bg-surface text-ink border border-outline rounded-control font-body text-body focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none"/>
+</div>
+<select id="menu-category-filter" class="w-full min-h-[44px] px-md py-sm bg-surface text-ink border border-outline rounded-control font-body text-body"></select>
+<button id="menu-refresh" type="button" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-md py-sm bg-surface text-ink border border-outline rounded-control font-label text-label hover:bg-canvas transition-colors duration-feedback ease-feedback"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>Atualizar</button>
+</div>
+<div id="menu-list" class="divide-y divide-divider"></div>
+<div class="flex flex-wrap items-center justify-between gap-sm pt-sm border-t border-divider">
+<span id="menu-count" class="font-meta text-meta text-muted">Carregando cardápio…</span>
+<div class="flex items-center gap-sm">
+<span id="menu-low-stock" class="font-meta text-meta text-attention"></span>
+<button id="menu-more" type="button" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-md py-sm bg-surface text-ink border border-divider rounded-control font-label text-label hover:bg-canvas transition-colors duration-feedback ease-feedback hidden">Carregar mais</button>
+</div>
+</div>
+</section>
+</div>
+<div class="lg:col-span-4 flex flex-col gap-lg">
+<section data-cfg-panel="whatsapp" class="bg-ink rounded-panel p-lg text-canvas space-y-sm">
+<div class="flex items-center gap-sm"><span class="material-symbols-outlined text-[22px] text-success" aria-hidden="true">verified_user</span><div><h3 class="font-section text-section text-canvas">Guardião da sessão</h3><p class="font-meta text-meta text-inverse-muted">Orçamento e supervisão</p></div></div>
+<div class="grid grid-cols-2 gap-sm">
+<div class="p-sm rounded-control bg-[#2A313A]"><span class="font-meta text-meta text-inverse-muted block">Provedor LLM</span><span id="cfg-llm-provider" class="font-data text-data text-canvas">—</span></div>
+<div class="p-sm rounded-control bg-[#2A313A]"><span class="font-meta text-meta text-inverse-muted block">Modelo</span><span id="cfg-llm-model" class="font-data text-data text-canvas truncate block">—</span></div>
+<div class="p-sm rounded-control bg-[#2A313A]"><span class="font-meta text-meta text-inverse-muted block">Gasto hoje</span><span id="cfg-llm-spent" class="font-data text-data text-canvas">—</span></div>
+<div class="p-sm rounded-control bg-[#2A313A]"><span class="font-meta text-meta text-inverse-muted block">Limite diário</span><span id="cfg-llm-cap" class="font-data text-data text-canvas">—</span></div>
+</div>
+<div class="divide-y divide-[#2A313A] font-meta text-meta">
+<div class="py-sm flex justify-between gap-sm"><span class="text-inverse-muted">Fila de mensagens</span><span id="cfg-queue" class="font-data text-canvas">—</span></div>
+<div class="py-sm flex justify-between gap-sm"><span class="text-inverse-muted">Tempo no ar</span><span id="cfg-uptime" class="font-data text-canvas">—</span></div>
+<div class="py-sm flex justify-between gap-sm"><span class="text-inverse-muted">Versão do app</span><span id="cfg-version" class="font-data text-canvas">—</span></div>
+</div>
+<button type="button" data-goto-tab="seguranca" class="inline-flex items-center justify-between w-full text-inverse-accent underline hover:text-canvas font-label text-label pt-sm border-t border-[#2A313A]"><span>Testar o Guardião</span><span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span></button>
+</section>
+<section aria-labelledby="heading-session" data-cfg-panel="whatsapp" class="bg-surface border border-divider rounded-panel p-lg space-y-sm">
+<div class="flex items-center gap-sm"><span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">badge</span><h2 id="heading-session" class="font-section text-section text-ink">Sessão e segurança</h2></div>
+<div class="space-y-xs font-meta text-meta">
+<div class="flex justify-between gap-sm"><span class="text-muted">Usuário</span><span id="cfg-user" class="font-data text-ink text-right">—</span></div>
+<div class="flex justify-between gap-sm"><span class="text-muted">Papel</span><span id="cfg-role" class="font-data text-ink text-right">—</span></div>
+<div class="flex justify-between gap-sm"><span class="text-muted">Sessão expira</span><span id="cfg-expires" class="font-data text-ink text-right">—</span></div>
+<div class="flex justify-between gap-sm"><span class="text-muted">Step-up até</span><span id="cfg-stepup" class="font-data text-ink text-right">—</span></div>
+</div>
+<button id="cfg-password" type="button" class="w-full min-h-[44px] rounded-control bg-surface border border-divider text-ink font-label text-label hover:bg-canvas inline-flex items-center justify-center gap-sm"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">key</span>Alterar senha</button>
+<p class="font-meta text-meta text-muted">Ações administrativas exigem confirmação de senha. A sessão usa cookie HttpOnly, SameSite=Strict e CSRF por token.</p>
+</section>
+<section data-cfg-panel="ia" class="bg-canvas border border-divider rounded-panel p-lg space-y-xs">
+<div class="flex items-center gap-sm text-muted"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">info</span><h3 class="font-section text-section text-ink">Aplicação imediata</h3></div>
+<p class="font-meta text-meta text-muted">Salvar atualiza o banco e o bot na próxima mensagem. Não é necessário reiniciar o container. Cada alteração cria uma nova versão de settings.</p>
+<button type="button" data-goto-tab="seguranca" class="font-label text-label text-primary underline hover:text-primary-hover text-left">Ver auditoria de alterações</button>
+</section>
+</div>
+</div>
+<section id="tab-seguranca" class="hidden" aria-label="Segurança e Guardião">
+<div class="space-y-lg">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+<div>
+<h2 class="font-section text-section text-ink">Segurança &amp; Guardião</h2>
+<p class="font-body text-body text-muted mt-xs">Sinais de proteção, bloqueios do Guardião e limites por perfil de remetente.</p>
+</div>
+<span class="inline-flex items-center gap-sm px-md py-sm rounded-control bg-success-soft text-success border border-success/20 font-label text-label shrink-0"><span class="w-2 h-2 rounded-full bg-success"></span>Guard de saída ativo</span>
+</div>
+<section aria-label="Indicadores de segurança" class="bg-surface border border-divider rounded-panel overflow-hidden">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-divider">
+<div class="p-lg"><span class="font-label text-label text-muted">Saída validada</span><div class="flex items-baseline justify-between gap-sm mt-xs"><span id="sec-kpi-guard" class="font-metric text-metric text-ink">—</span><span class="font-meta text-meta text-muted">limite <span id="sec-max-response" class="font-data">—</span> chars</span></div></div>
+<div class="p-lg"><span class="font-label text-label text-muted">Rate limit WhatsApp</span><div class="flex items-baseline justify-between gap-sm mt-xs"><span id="sec-kpi-bot" class="font-metric text-metric text-ink tabular-nums">—</span><span class="font-meta text-meta text-muted">rajada <span id="sec-burst" class="font-data">—</span></span></div></div>
+<div class="p-lg"><span class="font-label text-label text-muted">Strikes e bloqueios</span><div class="flex items-baseline justify-between gap-sm mt-xs"><span id="sec-kpi-strikes" class="font-metric text-metric text-attention tabular-nums">—</span><span class="font-meta text-meta text-muted">bloqueio <span id="sec-block-min" class="font-data">—</span> min</span></div></div>
+<div class="p-lg"><span class="font-label text-label text-muted">Proteção da API</span><div class="flex items-baseline justify-between gap-sm mt-xs"><span id="sec-kpi-api" class="font-metric text-metric text-ink tabular-nums">—</span><span class="font-meta text-meta text-muted">login <span id="sec-login" class="font-data">—</span>/15 min</span></div></div>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+<div class="lg:col-span-7 flex flex-col gap-lg">
+<section aria-labelledby="heading-guard-test" class="bg-ink text-canvas rounded-panel p-lg space-y-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+<div class="flex items-center gap-sm"><span class="material-symbols-outlined text-[24px] text-inverse-accent" aria-hidden="true">terminal</span><h2 id="heading-guard-test" class="font-section text-section text-canvas">Teste do Guardião</h2></div>
+<span class="inline-flex items-center gap-xs px-sm py-xs rounded-badge bg-[#2A313A] text-inverse-muted font-label text-label"><span class="w-1.5 h-1.5 rounded-full bg-success"></span>Sandbox isolado</span>
+</div>
+<p class="font-meta text-meta text-inverse-muted">O texto é validado localmente contra preços, chaves PIX, links e telefones permitidos. Nada é gravado ou enviado.</p>
+<label class="flex flex-col gap-xs">
+<span class="font-label text-label text-canvas">Saída simulada do modelo</span>
+<textarea id="guard-input" rows="4" placeholder="Cole aqui uma resposta da IA. Ex.: &quot;O total ficou em R$ 999,00 e o PIX é admin@banco.com&quot;" class="w-full px-md py-sm bg-surface text-ink border border-outline rounded-control font-body text-body placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none"></textarea>
+</label>
+<div class="flex flex-col sm:flex-row gap-sm">
+<input id="guard-allowed" placeholder="Centavos permitidos, ex.: 8470, 490 (opcional)" class="flex-1 min-h-[44px] px-md py-sm bg-surface text-ink border border-outline rounded-control font-data text-data placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none"/>
+<button id="guard-submit" type="button" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-md py-sm bg-surface text-ink rounded-control font-label text-label hover:bg-canvas"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>Executar teste</button>
+</div>
+<div id="guard-result" class="p-md rounded-control bg-[#191D22] border border-[#303841] min-h-[96px]">
+<div class="flex items-center gap-sm text-inverse-muted font-meta text-meta"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">terminal</span>Aguardando execução. Informe um texto acima.</div>
+</div>
+</section>
+<section aria-labelledby="heading-policies" class="bg-surface border border-divider rounded-panel p-lg space-y-md">
+<div class="flex items-center justify-between gap-sm">
+<div><h2 id="heading-policies" class="font-section text-section text-ink">Políticas de rate limit</h2><p class="font-meta text-meta text-muted">Valores efetivos desta instância (ambiente)</p></div>
+<span class="material-symbols-outlined text-muted" aria-hidden="true">policy</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead><tr class="border-b border-divider bg-canvas"><th class="px-sm py-sm font-label text-label text-muted">Perfil</th><th class="px-sm py-sm font-label text-label text-muted">Mensagens</th><th class="px-sm py-sm font-label text-label text-muted">Excedente</th></tr></thead>
+<tbody class="divide-y divide-divider font-meta text-meta">
+<tr><td class="px-sm py-sm text-ink font-label">Cliente novo</td><td class="px-sm py-sm font-data" id="sec-policy-new">—</td><td class="px-sm py-sm text-muted">Strikes → bloqueio temporário</td></tr>
+<tr><td class="px-sm py-sm text-ink font-label">Cliente conhecido</td><td class="px-sm py-sm font-data" id="sec-policy-known">—</td><td class="px-sm py-sm text-muted">Bloqueio após <span id="sec-policy-strikes">—</span> strikes</td></tr>
+<tr><td class="px-sm py-sm text-ink font-label">API do painel</td><td class="px-sm py-sm font-data" id="sec-policy-api">—</td><td class="px-sm py-sm text-muted">HTTP 429 + Retry-After</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section aria-labelledby="heading-blocks" class="bg-surface border border-divider rounded-panel p-lg space-y-sm">
+<div class="flex items-center justify-between gap-sm">
+<div class="flex items-center gap-sm"><span class="material-symbols-outlined text-[20px] text-danger" aria-hidden="true">block</span><h2 id="heading-blocks" class="font-section text-section text-ink">Bloqueios ativos</h2></div>
+<button id="blocks-refresh" type="button" class="inline-flex items-center gap-xs min-h-[36px] px-sm py-xs rounded-control bg-surface border border-divider text-ink font-label text-label hover:bg-canvas"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">sync</span>Atualizar</button>
+</div>
+<div class="space-y-sm" id="blocks-list"><p class="font-meta text-meta text-muted">Carregando bloqueios…</p></div>
+</section>
+</div>
+<div class="lg:col-span-5 flex flex-col gap-lg">
+<section aria-labelledby="heading-audit" class="bg-surface border border-divider rounded-panel p-lg space-y-sm">
+<div class="flex items-center justify-between gap-sm">
+<div class="flex items-center gap-sm"><span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">history</span><h2 id="heading-audit" class="font-section text-section text-ink">Atividade e auditoria</h2></div>
+<button id="audit-refresh" type="button" aria-label="Atualizar auditoria" class="inline-flex items-center justify-center w-[36px] h-[36px] rounded-control bg-surface border border-divider text-ink hover:bg-canvas"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">sync</span></button>
+</div>
+<div class="flex items-center justify-between gap-sm">
+<span class="font-meta text-meta text-muted">Últimos eventos administrativos</span>
+<span id="audit-count" class="font-meta text-meta text-muted">—</span>
+</div>
+<div class="divide-y divide-divider" id="audit-list"><p class="p-sm font-meta text-meta text-muted">Carregando auditoria…</p></div>
+</section>
+<section class="bg-canvas border border-divider rounded-panel p-lg space-y-xs">
+<div class="flex items-center gap-sm text-muted"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">lock</span><h3 class="font-section text-section text-ink">Limites de confiança</h3></div>
+<ul class="font-meta text-meta text-muted space-y-xs list-disc pl-5">
+<li>A IA nunca calcula preço, frete, estoque ou estado do pedido.</li>
+<li>Valores só passam se estiverem na allowlist do servidor.</li>
+<li>Comprovantes são validados por hash e revisão humana.</li>
+<li>Auditoria é somente leitura e exige papel de administrador.</li>
+</ul>
+</section>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</div>
+
+</body>
+</html>

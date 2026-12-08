@@ -1,0 +1,586 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedidos — Entregaí Ops v2</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'canvas': '#F7F6F2', 'surface': '#FFFFFF', 'ink': '#20252B', 'muted': '#59636E',
+            'divider': '#D9DDD9', 'outline': '#748087', 'primary': '#2457B8', 'primary-hover': '#1E499D',
+            'primary-pressed': '#1B4087', 'primary-soft': '#EAF0FB', 'success': '#286B50', 'success-soft': '#E8F3EC',
+            'attention': '#8B5B11', 'attention-soft': '#FBF1DB', 'danger': '#A3483D', 'danger-soft': '#F8E9E5',
+          },
+          borderRadius: { 'badge': '4px', 'control': '8px', 'panel': '10px' },
+          spacing: { 'xs': '4px', 'sm': '8px', 'md': '16px', 'lg': '24px', 'xl': '32px' },
+          fontFamily: {
+            'page': ['"Geist"', 'system-ui', 'sans-serif'], 'section': ['"Geist"', 'system-ui', 'sans-serif'],
+            'body': ['"Geist"', 'system-ui', 'sans-serif'], 'label': ['"Geist"', 'system-ui', 'sans-serif'],
+            'meta': ['"Geist"', 'system-ui', 'sans-serif'], 'data': ['"Geist Mono"', 'monospace'],
+          },
+          fontSize: {
+            'page': ['32px', { lineHeight: '1.2', letterSpacing: '-0.02em', fontWeight: '600' }],
+            'page-small': ['28px', { lineHeight: '1.2', letterSpacing: '-0.02em', fontWeight: '600' }],
+            'section': ['22px', { lineHeight: '1.3', fontWeight: '600' }],
+            'body': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+            'label': ['14px', { lineHeight: '1.4', fontWeight: '600' }],
+            'meta': ['14px', { lineHeight: '1.4', fontWeight: '400' }],
+            'data': ['14px', { lineHeight: '1.5', fontWeight: '500' }],
+          },
+          transitionDuration: { 'feedback': '120ms', 'open-panel': '180ms' },
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }</style>
+</head>
+<body class="bg-canvas text-ink font-body antialiased min-h-screen">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <div id="mobile-nav-backdrop" class="fixed inset-0 bg-ink/40 z-40 hidden lg:hidden" aria-hidden="true"></div>
+
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 w-[240px] bg-surface border-r border-divider flex flex-col justify-between min-h-screen -translate-x-full lg:translate-x-0 lg:static transition-transform duration-open-panel ease-open-panel shrink-0">
+      <div>
+        <div class="px-lg py-lg border-b border-divider flex items-center justify-between">
+          <a href="VisaoGeral.html" class="flex items-center gap-sm rounded-control">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0">
+              <path d="M4 17C7 17 8 7 12 7C16 7 17 14 20 14" stroke="#2457B8" stroke-width="2" stroke-linecap="round"></path>
+              <circle cx="4" cy="17" r="2" fill="#20252B"></circle>
+              <circle cx="20" cy="14" r="2" fill="#2457B8"></circle>
+            </svg>
+            <span class="font-section text-section tracking-tight text-ink">entrega<span class="text-primary">í</span> <span class="font-meta text-meta text-muted font-normal">Ops</span></span>
+          </a>
+          <button id="close-mobile-nav" type="button" aria-label="Fechar menu" class="lg:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded-control text-muted hover:bg-canvas">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <nav aria-label="Navegação principal" class="p-md space-y-xs">
+          <a href="VisaoGeral.html" class="flex items-center gap-sm min-h-[44px] px-md py-sm rounded-control text-ink hover:bg-canvas font-label text-label">
+            <span class="material-symbols-outlined text-[20px] text-muted" aria-hidden="true">dashboard</span>
+            <span>Visão geral</span>
+          </a>
+          <a href="Conversas.html" class="flex items-center justify-between min-h-[44px] px-md py-sm rounded-control text-ink hover:bg-canvas font-label text-label">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[20px] text-muted" aria-hidden="true">chat</span>
+              <span>Conversas</span>
+            </span>
+            <span class="px-sm py-xs rounded-badge bg-attention-soft text-attention font-data text-data tabular-nums">3</span>
+          </a>
+          <a href="Pedidos.html" aria-current="page" class="flex items-center justify-between min-h-[44px] px-md py-sm rounded-control bg-primary-soft text-primary border-l-2 border-primary font-label text-label">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+              <span>Pedidos</span>
+            </span>
+            <span id="nav-pending-count" class="px-sm py-xs rounded-badge bg-surface border border-primary/30 text-primary font-data text-data tabular-nums">03</span>
+          </a>
+          <a href="AreaFrete.html" class="flex items-center gap-sm min-h-[44px] px-md py-sm rounded-control text-ink hover:bg-canvas font-label text-label">
+            <span class="material-symbols-outlined text-[20px] text-muted" aria-hidden="true">distance</span>
+            <span>Área &amp; frete</span>
+          </a>
+          <a href="Configuracoes.html" class="flex items-center gap-sm min-h-[44px] px-md py-sm rounded-control text-ink hover:bg-canvas font-label text-label">
+            <span class="material-symbols-outlined text-[20px] text-muted" aria-hidden="true">settings</span>
+            <span>Configurações</span>
+          </a>
+        </nav>
+      </div>
+      <div class="p-md border-t border-divider space-y-sm bg-canvas">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label text-ink">Cantina do Bairro</span>
+          <span class="font-data text-data text-muted tabular-nums">19h42</span>
+        </div>
+        <div class="flex items-center gap-sm">
+          <span class="w-8 h-8 rounded-full bg-primary-soft text-primary font-label text-label flex items-center justify-center shrink-0">AP</span>
+          <div class="min-w-0">
+            <p class="font-label text-label text-ink truncate">Ana Paula</p>
+            <p class="font-meta text-meta text-muted truncate">Operadora · Turno noite</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-surface border-b border-divider px-md lg:px-xl py-sm flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm min-w-0">
+          <button id="open-mobile-nav" type="button" aria-label="Abrir menu de navegação" class="lg:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded-control border border-divider text-ink hover:bg-canvas shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <nav aria-label="Caminho atual" class="flex items-center gap-xs font-meta text-meta text-muted truncate">
+            <span class="hidden sm:inline">Operação</span>
+            <span class="hidden sm:inline" aria-hidden="true">/</span>
+            <span class="font-label text-label text-ink">Pedidos</span>
+          </nav>
+        </div>
+        <div class="flex items-center gap-xs sm:gap-sm justify-end shrink-0">
+          <button type="button" id="btn-open-demo" aria-label="Cenários de demonstração" class="inline-flex items-center justify-center gap-xs min-h-[44px] min-w-[44px] px-sm py-xs rounded-control bg-canvas border border-outline text-ink font-label text-label hover:bg-primary-soft hover:text-primary whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span class="hidden sm:inline">Demonstração</span>
+          </button>
+          <span class="hidden sm:flex w-[44px] h-[44px] rounded-full bg-primary-soft text-primary font-label text-label items-center justify-center shrink-0">AP</span>
+        </div>
+      </header>
+
+      <main class="flex-1 w-full max-w-[1440px] mx-auto px-md lg:px-xl py-lg flex flex-col gap-md">
+        <div>
+          <h1 class="font-page text-page-small lg:text-page text-ink">Pedidos</h1>
+          <p id="orders-subtitle" class="font-meta text-meta text-muted mt-xs">Mostrando todos os pedidos do turno · Última leitura às 19h42</p>
+        </div>
+
+        <div id="status-announcer" role="status" aria-live="polite" class="sr-only"></div>
+
+        <!-- Sync Failure Banner (DESIGN.md state) -->
+        <div id="orders-sync-error-banner" class="hidden p-md rounded-panel bg-danger-soft border border-danger/30 text-danger flex flex-col sm:flex-row sm:items-center sm:justify-between gap-sm" role="alert">
+          <div>
+            <p class="font-label text-label">Não foi possível atualizar os pedidos.</p>
+            <p class="font-meta text-meta">Exibindo última leitura bem-sucedida às 19h42.</p>
+          </div>
+          <button type="button" id="btn-retry-sync" class="min-h-[44px] px-md py-xs bg-surface text-danger border border-danger rounded-control font-label text-label hover:bg-canvas shrink-0">Tentar novamente</button>
+        </div>
+
+        <!-- Toolbar -->
+        <section aria-label="Filtros de pedidos" class="bg-surface border border-divider rounded-panel p-md space-y-md">
+          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-md">
+            <div class="flex items-center gap-xs flex-wrap" role="group" aria-label="Atalhos do turno">
+              <button type="button" data-atalho="todos" class="atalho-btn min-h-[44px] px-md py-sm rounded-control font-label text-label bg-primary-soft text-primary">Todos</button>
+              <button type="button" data-atalho="a-conferir" class="atalho-btn min-h-[44px] px-md py-sm rounded-control font-label text-label bg-surface text-ink border border-divider hover:bg-canvas">A conferir</button>
+              <button type="button" data-atalho="em-preparo" class="atalho-btn min-h-[44px] px-md py-sm rounded-control font-label text-label bg-surface text-ink border border-divider hover:bg-canvas">Em preparo</button>
+            </div>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-sm">
+              <label class="relative flex items-center">
+                <span class="sr-only">Buscar pedido ou cliente</span>
+                <span class="material-symbols-outlined text-[20px] text-muted absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+                <input id="orders-search" type="search" placeholder="Pedido ou cliente…" class="w-full sm:w-[240px] min-h-[44px] pl-10 pr-md py-sm bg-surface text-ink border border-outline rounded-control font-body text-body placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none">
+              </label>
+              <button type="button" id="btn-sync-orders" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md py-sm bg-surface text-ink border border-outline rounded-control font-label text-label hover:bg-canvas">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sync</span>
+                <span>Sincronizar</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-md pt-sm border-t border-divider">
+            <label class="flex items-center gap-sm">
+              <span class="font-meta text-meta text-muted">Pagamento:</span>
+              <select id="filter-payment" class="min-h-[44px] px-sm py-xs bg-surface text-ink border border-outline rounded-control font-label text-label">
+                <option value="todos">Todos</option>
+                <option value="pendente">Pagamento pendente</option>
+                <option value="confirmado">Pagamento confirmado</option>
+              </select>
+            </label>
+            <label class="flex items-center gap-sm">
+              <span class="font-meta text-meta text-muted">Entrega:</span>
+              <select id="filter-delivery" class="min-h-[44px] px-sm py-xs bg-surface text-ink border border-outline rounded-control font-label text-label">
+                <option value="todas">Todas</option>
+                <option value="nao-informado">Ainda não informado</option>
+                <option value="em-preparo">Em preparo</option>
+                <option value="saiu">Saiu para entrega</option>
+                <option value="entregue">Entregue</option>
+                <option value="cancelado">Cancelado</option>
+              </select>
+            </label>
+            <button type="button" id="btn-clear-order-filters" class="font-label text-label text-primary underline hover:text-primary-hover min-h-[44px] px-xs">Limpar filtros</button>
+            <span id="active-criteria-summary" class="font-meta text-meta text-muted sm:ml-auto"></span>
+          </div>
+        </section>
+
+        <!-- Desktop Table -->
+        <section aria-label="Lista de pedidos" class="hidden md:block bg-surface border border-divider rounded-panel overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-divider bg-canvas">
+                <th scope="col" class="px-md py-sm font-label text-label text-muted">Pedido</th>
+                <th scope="col" class="px-md py-sm font-label text-label text-muted">Cliente e itens</th>
+                <th scope="col" class="px-md py-sm font-label text-label text-muted text-right">Valor</th>
+                <th scope="col" class="px-md py-sm font-label text-label text-muted">Pagamento</th>
+                <th scope="col" class="px-md py-sm font-label text-label text-muted">Entrega</th>
+                <th scope="col" class="px-md py-sm font-label text-label text-muted text-right">Ação</th>
+              </tr>
+            </thead>
+            <tbody id="orders-table-body" class="divide-y divide-divider"></tbody>
+          </table>
+        </section>
+
+        <!-- Mobile Card List (Full parity, zero horizontal scroll) -->
+        <section aria-label="Lista de pedidos para celular" class="md:hidden space-y-sm" id="orders-mobile-list"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Parameterized Payment Review Dialog (works for #DEL-1048, #DEL-1044, #DEL-1042) -->
+  <dialog id="pix-review-dialog" aria-labelledby="pix-dialog-title" class="p-0 rounded-panel bg-surface text-ink border border-divider shadow-[0_4px_16px_rgb(32_37_43_/_10%)] w-[calc(100%-32px)] max-w-lg backdrop:bg-ink/40">
+    <div class="flex items-start justify-between gap-md p-lg border-b border-divider">
+      <div>
+        <h2 id="pix-dialog-title" class="font-section text-section text-ink">Mariana Costa · #DEL-1048</h2>
+        <span id="pix-status-badge" class="inline-flex items-center px-sm py-xs rounded-badge bg-attention-soft text-attention font-label text-label mt-xs">Comprovante recebido</span>
+      </div>
+      <button id="btn-close-pix-dialog" type="button" aria-label="Fechar revisão" class="w-[44px] h-[44px] inline-flex items-center justify-center rounded-control text-muted hover:bg-canvas">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div class="p-lg space-y-md">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-md p-md bg-canvas rounded-control border border-divider">
+        <div><span class="block font-meta text-meta text-muted">Valor do pedido</span><span id="pix-expected-value" class="font-data text-data text-ink font-semibold tabular-nums">R$ 84,70</span></div>
+        <div><span class="block font-meta text-meta text-muted">Valor conferido</span><span id="pix-checked-value" class="font-data text-data text-ink font-semibold tabular-nums">A conferir</span></div>
+        <div><span class="block font-meta text-meta text-muted">Origem</span><span id="pix-source-label" class="font-label text-label text-ink">Comprovante WhatsApp</span></div>
+      </div>
+      <div id="pix-divergence-alert" class="hidden p-md rounded-control bg-attention-soft text-attention font-meta text-meta">Divergência identificada: valor menor que o pedido. Caso mantido em revisão.</div>
+      <div id="pix-confirmed-box" class="hidden p-md rounded-control bg-success-soft text-success font-label text-label">Pagamento confirmado · Aprovado por Ana Paula às 19h42.</div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+        <button type="button" id="btn-sim-exact" class="min-h-[44px] px-md py-sm rounded-control border border-outline bg-surface font-label text-label text-ink hover:bg-canvas text-left">Extrato: valor integral</button>
+        <button type="button" id="btn-sim-partial" class="min-h-[44px] px-md py-sm rounded-control border border-outline bg-surface font-label text-label text-ink hover:bg-canvas text-left">Extrato: divergência (-R$ 4,70)</button>
+      </div>
+    </div>
+    <div class="flex flex-col-reverse sm:flex-row sm:justify-between gap-sm p-lg border-t border-divider bg-canvas">
+      <button type="button" id="btn-pix-back" class="min-h-[44px] px-md py-sm bg-surface text-ink border border-outline rounded-control font-label text-label">Voltar à conferência</button>
+      <button type="button" id="btn-pix-confirm" disabled class="min-h-[44px] px-md py-sm bg-primary text-surface rounded-control font-label text-label disabled:opacity-50">Confirmar recebimento</button>
+    </div>
+  </dialog>
+
+  <!-- Cancelation Dialog (#DEL-1045) -->
+  <dialog id="cancel-review-dialog" aria-labelledby="cancel-dialog-title" class="p-0 rounded-panel bg-surface text-ink border border-divider shadow-[0_4px_16px_rgb(32_37_43_/_10%)] w-[calc(100%-32px)] max-w-lg backdrop:bg-ink/40">
+    <div class="flex items-start justify-between gap-md p-lg border-b border-divider">
+      <div>
+        <h2 id="cancel-dialog-title" class="font-section text-section text-ink">João Oliveira · #DEL-1045</h2>
+        <p class="font-meta text-meta text-muted mt-xs">Solicitou cancelamento às 19h24</p>
+      </div>
+      <button id="btn-close-cancel-dialog" type="button" aria-label="Fechar" class="w-[44px] h-[44px] inline-flex items-center justify-center rounded-control text-muted hover:bg-canvas">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div class="p-lg space-y-md">
+      <div class="p-md bg-canvas rounded-control border border-divider space-y-xs font-meta text-meta">
+        <p><strong>Itens:</strong> 1x Pizza Margherita grande, 1x Água com gás</p>
+        <p><strong>Pagamento:</strong> R$ 72,50 · Confirmado</p>
+        <p><strong>Cozinha:</strong> Em preparo (ainda não saiu para entrega)</p>
+      </div>
+    </div>
+    <div class="flex flex-col-reverse sm:flex-row sm:justify-between gap-sm p-lg border-t border-divider bg-canvas">
+      <button type="button" id="btn-keep-order" class="min-h-[44px] px-md py-sm bg-surface text-ink border border-outline rounded-control font-label text-label">Manter em preparo</button>
+      <button type="button" id="btn-confirm-cancel" class="min-h-[44px] px-md py-sm bg-danger text-surface rounded-control font-label text-label">Cancelar e estornar R$ 72,50</button>
+    </div>
+  </dialog>
+
+  <!-- Demo Controls Dialog -->
+  <dialog id="demo-controls-dialog" aria-labelledby="demo-dialog-title" class="p-0 rounded-panel bg-surface text-ink border border-divider shadow-[0_4px_16px_rgb(32_37_43_/_10%)] w-[calc(100%-32px)] max-w-md backdrop:bg-ink/40">
+    <div class="flex items-center justify-between p-md border-b border-divider">
+      <h2 id="demo-dialog-title" class="font-section text-section text-ink">Cenários de demonstração</h2>
+      <button id="btn-close-demo" type="button" aria-label="Fechar" class="w-[44px] h-[44px] inline-flex items-center justify-center rounded-control text-muted hover:bg-canvas">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div class="p-md space-y-sm">
+      <button type="button" id="demo-kitchen" class="w-full min-h-[44px] px-md py-sm text-left rounded-control border border-outline bg-surface font-label text-label hover:bg-canvas">Cozinha: alternar início (#DEL-1048)</button>
+      <button type="button" id="demo-sync-error" class="w-full min-h-[44px] px-md py-sm text-left rounded-control border border-outline bg-surface font-label text-label hover:bg-canvas">Alternar erro de sincronização</button>
+      <button type="button" id="demo-reset" class="w-full min-h-[44px] px-md py-sm text-left rounded-control border border-danger/40 bg-danger-soft text-danger font-label text-label">Reiniciar dados de demonstração</button>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'entregai_ops_v2';
+      function loadState() {
+        try { var r = localStorage.getItem(STORAGE_KEY); if (r) return JSON.parse(r); } catch (e) {}
+        return { ordersSyncError: false, marianaStatus: 'pendente', marianaChecked: null, marianaKitchenStarted: false, carlosStatus: 'pendente', beatrizStatus: 'pendente', joaoCancelDecision: 'pendente', orderStages: {} };
+      }
+      function saveState(st) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (e) {} }
+      var state = loadState();
+      if (!state.orderStages) state.orderStages = {};
+
+      var params = new URLSearchParams(window.location.search);
+      var atalho = params.get('atalho') || 'todos';
+      var paymentFilter = params.get('pagamento') || 'todos';
+      var deliveryFilter = 'todas';
+      var searchQuery = params.get('busca') || '';
+      var expandedIds = {};
+      var activeReviewOrder = '#DEL-1048';
+
+      document.getElementById('filter-payment').value = paymentFilter;
+      document.getElementById('orders-search').value = searchQuery;
+
+      var sidebar = document.getElementById('app-sidebar');
+      var backdrop = document.getElementById('mobile-nav-backdrop');
+      document.getElementById('open-mobile-nav').addEventListener('click', function () { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); });
+      function closeNav() { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); }
+      document.getElementById('close-mobile-nav').addEventListener('click', closeNav);
+      backdrop.addEventListener('click', closeNav);
+
+      function stageMeta(stageKey, defaultTime) {
+        if (stageKey === 'em-preparo') return { text: 'Em preparo', cls: 'bg-canvas border border-divider text-ink', next: 'saiu', nextLabel: 'Marcar saída' };
+        if (stageKey === 'saiu') return { text: 'Saiu para entrega', cls: 'bg-primary-soft text-primary', next: 'entregue', nextLabel: 'Confirmar entrega' };
+        if (stageKey === 'entregue') return { text: 'Entregue', cls: 'bg-success-soft text-success', next: null, nextLabel: null };
+        if (stageKey === 'cancelado') return { text: 'Cancelado', cls: 'bg-danger-soft text-danger', next: null, nextLabel: null };
+        return { text: 'Ainda não informado', cls: 'bg-canvas text-muted', next: 'em-preparo', nextLabel: 'Iniciar preparo' };
+      }
+
+      function getOrders() {
+        var mDelKey = state.orderStages['#DEL-1048'] || (state.marianaKitchenStarted ? 'em-preparo' : 'nao-informado');
+        var mMeta = stageMeta(mDelKey);
+        var jDelKey = state.joaoCancelDecision === 'cancelado' ? 'cancelado' : (state.orderStages['#DEL-1045'] || 'em-preparo');
+        var jMeta = stageMeta(jDelKey);
+        var pDelKey = state.orderStages['#DEL-1047'] || 'em-preparo';
+        var pMeta = stageMeta(pDelKey);
+        var aDelKey = state.orderStages['#DEL-1046'] || 'saiu';
+        var aMeta = stageMeta(aDelKey);
+        var cDelKey = state.orderStages['#DEL-1044'] || 'nao-informado';
+        var cMeta = stageMeta(cDelKey);
+        var bDelKey = state.orderStages['#DEL-1042'] || 'nao-informado';
+        var bMeta = stageMeta(bDelKey);
+
+        return [
+          {
+            id: '#DEL-1048', client: 'Mariana Costa', itemsSummary: '2x Parmegiana · 1x Suco',
+            itemsDetail: '2x Filé à parmegiana, 1x Suco laranja 500 ml · Endereço: Rua Harmonia, 310 (Frete R$ 9,90)',
+            value: 'R$ 84,70', numValue: 84.70,
+            payKey: state.marianaStatus === 'confirmado' ? 'confirmado' : 'pendente',
+            payText: state.marianaStatus === 'confirmado' ? 'Pagamento confirmado' : (state.marianaStatus === 'divergente' ? 'Em revisão (R$ 4,70 a menos)' : 'Comprovante recebido'),
+            payClass: state.marianaStatus === 'confirmado' ? 'bg-success-soft text-success' : 'bg-attention-soft text-attention',
+            delKey: mDelKey, delText: mMeta.text, delClass: mMeta.cls, nextStage: mMeta.next, nextLabel: mMeta.nextLabel,
+            timeInfo: (state.marianaStatus === 'confirmado' && mDelKey === 'em-preparo') ? 'Pagamento aprovado · Em preparo' : 'Recebido às 19h36',
+            reviewable: true
+          },
+          {
+            id: '#DEL-1047', client: 'Pedro Lima', itemsSummary: '1x Combo massa · 1x Refrigerante',
+            itemsDetail: '1x Penne sugo, 1x Refrigerante 350 ml · Endereço: Rua Mourato Coelho, 120 (Frete R$ 5,90)',
+            value: 'R$ 68,90', numValue: 68.90, payKey: 'confirmado', payText: 'Pagamento confirmado', payClass: 'bg-success-soft text-success',
+            delKey: pDelKey, delText: pMeta.text, delClass: pMeta.cls, nextStage: pMeta.next, nextLabel: pMeta.nextLabel,
+            timeInfo: pDelKey === 'em-preparo' ? 'Preparo previsto até 19h55' : 'Atualizado às 19h42'
+          },
+          {
+            id: '#DEL-1046', client: 'Ana Reis', itemsSummary: '2x Risoto funghi · 1x Tiramisù',
+            itemsDetail: '2x Risoto de funghi seco, 1x Tiramisù · Endereço: Av. Paulista, 890 (Frete R$ 9,90)',
+            value: 'R$ 94,00', numValue: 94.00, payKey: 'confirmado', payText: 'Pagamento confirmado', payClass: 'bg-success-soft text-success',
+            delKey: aDelKey, delText: aMeta.text, delClass: aMeta.cls, nextStage: aMeta.next, nextLabel: aMeta.nextLabel,
+            timeInfo: 'Saiu às 19h31'
+          },
+          {
+            id: '#DEL-1045', client: 'João Oliveira', itemsSummary: '1x Pizza grande · 1x Água com gás',
+            itemsDetail: '1x Pizza Margherita grande, 1x Água com gás · Obs.: Solicitou cancelamento às 19h24.',
+            value: 'R$ 72,50', numValue: 72.50, payKey: 'confirmado', payText: state.joaoCancelDecision === 'cancelado' ? 'Estornado' : 'Pagamento confirmado',
+            payClass: state.joaoCancelDecision === 'cancelado' ? 'bg-danger-soft text-danger' : 'bg-success-soft text-success',
+            delKey: jDelKey, delText: jMeta.text, delClass: jMeta.cls, nextStage: jMeta.next, nextLabel: jMeta.nextLabel,
+            timeInfo: state.joaoCancelDecision === 'cancelado' ? 'Cancelado às 19h42' : (state.joaoCancelDecision === 'mantido' ? 'Mantido em preparo' : 'Cancelamento solicitado às 19h24'),
+            isCancelPending: state.joaoCancelDecision === 'pendente'
+          },
+          {
+            id: '#DEL-1044', client: 'Carlos Mendes', itemsSummary: '3x Prato executivo',
+            itemsDetail: '3x Executivo frango grelhado · Endereço: Rua Voluntários, 540 (Frete R$ 9,90)',
+            value: 'R$ 112,00', numValue: 112.00,
+            payKey: state.carlosStatus === 'confirmado' ? 'confirmado' : 'pendente',
+            payText: state.carlosStatus === 'confirmado' ? 'Pagamento confirmado' : 'Pagamento pendente',
+            payClass: state.carlosStatus === 'confirmado' ? 'bg-success-soft text-success' : 'bg-attention-soft text-attention',
+            delKey: cDelKey, delText: cMeta.text, delClass: cMeta.cls, nextStage: cMeta.next, nextLabel: cMeta.nextLabel,
+            timeInfo: state.carlosStatus === 'confirmado' ? 'Aprovado às 19h42' : 'Aguardando comprovante Pix',
+            reviewable: true
+          },
+          {
+            id: '#DEL-1043', client: 'Luiza Santos', itemsSummary: '1x Lasanha bolonhesa',
+            itemsDetail: '1x Lasanha à bolonhesa individual · Endereço: Rua Augusta, 1400 (Frete R$ 5,90)',
+            value: 'R$ 56,00', numValue: 56.00, payKey: 'confirmado', payText: 'Pagamento confirmado', payClass: 'bg-success-soft text-success',
+            delKey: 'entregue', delText: 'Entregue', delClass: 'bg-success-soft text-success', nextStage: null, nextLabel: null,
+            timeInfo: 'Entregue às 19h20'
+          },
+          {
+            id: '#DEL-1042', client: 'Beatriz Lima', itemsSummary: '2x Nhoque ao pesto',
+            itemsDetail: '2x Nhoque artesanal ao molho pesto · Endereço: Rua Teodoro Sampaio, 700 (Frete R$ 5,90)',
+            value: 'R$ 82,70', numValue: 82.70,
+            payKey: state.beatrizStatus === 'confirmado' ? 'confirmado' : 'pendente',
+            payText: state.beatrizStatus === 'confirmado' ? 'Pagamento confirmado' : 'Pagamento pendente',
+            payClass: state.beatrizStatus === 'confirmado' ? 'bg-success-soft text-success' : 'bg-attention-soft text-attention',
+            delKey: bDelKey, delText: bMeta.text, delClass: bMeta.cls, nextStage: bMeta.next, nextLabel: bMeta.nextLabel,
+            timeInfo: state.beatrizStatus === 'confirmado' ? 'Aprovado às 19h42' : 'Aguardando pagamento',
+            reviewable: true
+          }
+        ];
+      }
+
+      function render() {
+        document.getElementById('orders-sync-error-banner').classList.toggle('hidden', !state.ordersSyncError);
+        var pendingTotal = (state.marianaStatus !== 'confirmado' ? 1 : 0) + (state.carlosStatus !== 'confirmado' ? 1 : 0) + (state.beatrizStatus !== 'confirmado' ? 1 : 0);
+        document.getElementById('nav-pending-count').textContent = (pendingTotal < 10 ? '0' : '') + pendingTotal;
+
+        document.querySelectorAll('.atalho-btn').forEach(function (b) {
+          var active = b.getAttribute('data-atalho') === atalho;
+          b.className = 'atalho-btn min-h-[44px] px-md py-sm rounded-control font-label text-label ' + (active ? 'bg-primary-soft text-primary' : 'bg-surface text-ink border border-divider hover:bg-canvas');
+        });
+
+        var orders = getOrders().filter(function (o) {
+          if (atalho === 'a-conferir' && o.payKey !== 'pendente' && !o.isCancelPending) return false;
+          if (atalho === 'em-preparo' && o.delKey !== 'em-preparo') return false;
+          if (atalho === 'em-andamento' && (o.delKey === 'entregue' || o.delKey === 'cancelado')) return false;
+          if (paymentFilter !== 'todos' && o.payKey !== paymentFilter) return false;
+          if (deliveryFilter !== 'todas' && o.delKey !== deliveryFilter) return false;
+          if (searchQuery && (o.id + ' ' + o.client).toLowerCase().indexOf(searchQuery.toLowerCase()) === -1) return false;
+          return true;
+        });
+
+        var criteria = [];
+        if (atalho !== 'todos') criteria.push('Atalho: ' + atalho);
+        if (paymentFilter !== 'todos') criteria.push('Pagamento: ' + paymentFilter);
+        if (deliveryFilter !== 'todas') criteria.push('Entrega: ' + deliveryFilter);
+        if (searchQuery) criteria.push('Busca: "' + searchQuery + '"');
+        document.getElementById('active-criteria-summary').textContent = criteria.length ? criteria.join(' · ') : 'Sem filtros ativos';
+        document.getElementById('orders-subtitle').textContent = 'Mostrando ' + orders.length + ' pedido(s) · Última leitura às 19h42';
+
+        var tbody = document.getElementById('orders-table-body');
+        var mobList = document.getElementById('orders-mobile-list');
+
+        if (orders.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" class="p-xl text-center space-y-sm"><p class="font-body text-body text-muted">Nenhum pedido com esses filtros.</p></td></tr>';
+          mobList.innerHTML = '<div class="bg-surface border border-divider rounded-panel p-lg text-center font-body text-body text-muted">Nenhum pedido com esses filtros.</div>';
+          return;
+        }
+
+        tbody.innerHTML = orders.map(function (o) {
+          var isExpanded = !!expandedIds[o.id];
+          var primaryBtn = '';
+          if (o.isCancelPending) {
+            primaryBtn = '<button type="button" class="btn-open-cancel min-h-[44px] px-md py-xs bg-danger text-surface rounded-control font-label text-label whitespace-nowrap hover:opacity-90">Decidir cancelamento</button>';
+          } else if (o.reviewable && o.payKey === 'pendente') {
+            primaryBtn = '<button type="button" data-order="' + o.id + '" class="btn-open-pix min-h-[44px] px-md py-xs bg-primary text-surface rounded-control font-label text-label whitespace-nowrap hover:bg-primary-hover">Aprovar</button>';
+          } else if (o.nextStage) {
+            primaryBtn = '<button type="button" data-order="' + o.id + '" data-next="' + o.nextStage + '" class="btn-advance-stage min-h-[44px] px-md py-xs bg-surface text-ink border border-outline rounded-control font-label text-label whitespace-nowrap hover:bg-canvas">' + o.nextLabel + '</button>';
+          } else {
+            primaryBtn = '<span class="font-meta text-meta text-muted">Concluído</span>';
+          }
+
+          var row = '<tr class="min-h-[52px] hover:bg-canvas">' +
+            '<td class="px-md py-md font-data text-data text-ink tabular-nums align-top whitespace-nowrap">' + o.id + '</td>' +
+            '<td class="px-md py-md align-top">' +
+              '<div class="font-label text-label text-ink">' + o.client + '</div>' +
+              '<div class="font-meta text-meta text-muted">' + o.itemsSummary + '</div>' +
+              '<button type="button" data-expand="' + o.id + '" class="btn-expand min-h-[44px] font-label text-label text-primary underline whitespace-nowrap">' + (isExpanded ? 'Ocultar itens' : 'Ver itens') + '</button>' +
+            '</td>' +
+            '<td class="px-md py-md font-data text-data text-ink text-right tabular-nums align-top whitespace-nowrap">' + o.value + '</td>' +
+            '<td class="px-md py-md align-top"><span class="inline-flex items-center px-sm py-xs rounded-badge font-label text-label whitespace-nowrap ' + o.payClass + '">' + o.payText + '</span></td>' +
+            '<td class="px-md py-md align-top"><span class="inline-flex items-center px-sm py-xs rounded-badge font-label text-label whitespace-nowrap ' + o.delClass + '">' + o.delText + '</span><div class="font-meta text-meta text-muted mt-xs">' + o.timeInfo + '</div></td>' +
+            '<td class="px-md py-md text-right align-top">' + primaryBtn + '</td>' +
+          '</tr>';
+          if (isExpanded) {
+            row += '<tr class="bg-canvas"><td colspan="6" class="px-md py-md font-meta text-meta text-ink"><strong>Detalhe ' + o.id + ':</strong> ' + o.itemsDetail + '</td></tr>';
+          }
+          return row;
+        }).join('');
+
+        mobList.innerHTML = orders.map(function (o) {
+          var isExpanded = !!expandedIds[o.id];
+          var mobAction = '';
+          if (o.isCancelPending) {
+            mobAction = '<button type="button" class="btn-open-cancel min-h-[44px] px-md py-xs bg-danger text-surface rounded-control font-label text-label">Decidir cancelamento</button>';
+          } else if (o.reviewable && o.payKey === 'pendente') {
+            mobAction = '<button type="button" data-order="' + o.id + '" class="btn-open-pix min-h-[44px] px-md py-xs bg-primary text-surface rounded-control font-label text-label">Aprovar</button>';
+          } else if (o.nextStage) {
+            mobAction = '<button type="button" data-order="' + o.id + '" data-next="' + o.nextStage + '" class="btn-advance-stage min-h-[44px] px-md py-xs bg-surface text-ink border border-outline rounded-control font-label text-label">' + o.nextLabel + '</button>';
+          }
+
+          return '<article class="bg-surface border border-divider rounded-panel p-md space-y-sm">' +
+            '<div class="flex items-center justify-between gap-sm"><span class="font-data text-data text-ink font-semibold tabular-nums">' + o.id + ' · ' + o.client + '</span><span class="font-data text-data text-ink font-semibold tabular-nums">' + o.value + '</span></div>' +
+            '<div class="flex flex-wrap gap-md">' +
+              '<div class="min-w-0"><span class="block font-meta text-meta text-muted">Pagamento</span><span class="inline-flex items-center px-sm py-xs rounded-badge font-label text-label mt-xs ' + o.payClass + '">' + o.payText + '</span></div>' +
+              '<div class="min-w-0"><span class="block font-meta text-meta text-muted">Entrega</span><span class="inline-flex items-center px-sm py-xs rounded-badge font-label text-label mt-xs ' + o.delClass + '">' + o.delText + '</span></div>' +
+            '</div>' +
+            '<p class="font-meta text-meta text-muted">' + o.timeInfo + '</p>' +
+            (isExpanded ? '<p class="font-meta text-meta text-ink p-sm bg-canvas rounded-control border border-divider">' + o.itemsDetail + '</p>' : '') +
+            '<div class="flex items-center justify-between gap-sm pt-xs border-t border-divider">' +
+              '<button type="button" data-expand="' + o.id + '" class="btn-expand min-h-[44px] px-sm font-label text-label text-primary underline">' + (isExpanded ? 'Ocultar itens' : 'Ver itens') + '</button>' +
+              mobAction +
+            '</div>' +
+          '</article>';
+        }).join('');
+
+        document.querySelectorAll('.btn-expand').forEach(function (b) {
+          b.addEventListener('click', function () { var id = this.getAttribute('data-expand'); expandedIds[id] = !expandedIds[id]; render(); });
+        });
+        document.querySelectorAll('.btn-open-pix').forEach(function (b) {
+          b.addEventListener('click', function () { activeReviewOrder = this.getAttribute('data-order'); renderPixDialog(); document.getElementById('pix-review-dialog').showModal(); });
+        });
+        document.querySelectorAll('.btn-open-cancel').forEach(function (b) {
+          b.addEventListener('click', function () { document.getElementById('cancel-review-dialog').showModal(); });
+        });
+        document.querySelectorAll('.btn-advance-stage').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var oid = this.getAttribute('data-order');
+            var nxt = this.getAttribute('data-next');
+            state.orderStages[oid] = nxt;
+            if (oid === '#DEL-1048' && nxt === 'em-preparo') state.marianaKitchenStarted = true;
+            saveState(state);
+            document.getElementById('status-announcer').textContent = 'Pedido ' + oid + ' atualizado.';
+            render();
+          });
+        });
+      }
+
+      var pixDialog = document.getElementById('pix-review-dialog');
+      function renderPixDialog() {
+        var orderMap = {
+          '#DEL-1048': { name: 'Mariana Costa', val: 'R$ 84,70', statusKey: 'marianaStatus' },
+          '#DEL-1044': { name: 'Carlos Mendes', val: 'R$ 112,00', statusKey: 'carlosStatus' },
+          '#DEL-1042': { name: 'Beatriz Lima', val: 'R$ 82,70', statusKey: 'beatrizStatus' }
+        };
+        var info = orderMap[activeReviewOrder] || orderMap['#DEL-1048'];
+        document.getElementById('pix-dialog-title').textContent = info.name + ' · ' + activeReviewOrder;
+        document.getElementById('pix-expected-value').textContent = info.val;
+        var st = state[info.statusKey];
+        var divAlert = document.getElementById('pix-divergence-alert');
+        var confBox = document.getElementById('pix-confirmed-box');
+        var btnConfirm = document.getElementById('btn-pix-confirm');
+        divAlert.classList.add('hidden'); confBox.classList.add('hidden');
+
+        if (st === 'confirmado') {
+          document.getElementById('pix-checked-value').textContent = info.val;
+          document.getElementById('pix-source-label').textContent = 'Extrato bancário';
+          confBox.classList.remove('hidden'); btnConfirm.disabled = true;
+        } else if (st === 'divergente') {
+          document.getElementById('pix-checked-value').textContent = 'Divergente';
+          document.getElementById('pix-source-label').textContent = 'Extrato bancário';
+          divAlert.classList.remove('hidden'); btnConfirm.disabled = true;
+        } else if (st === 'pronto') {
+          document.getElementById('pix-checked-value').textContent = info.val;
+          document.getElementById('pix-source-label').textContent = 'Extrato bancário';
+          btnConfirm.disabled = false;
+        } else {
+          document.getElementById('pix-checked-value').textContent = 'A conferir';
+          document.getElementById('pix-source-label').textContent = 'Comprovante WhatsApp';
+          btnConfirm.disabled = true;
+        }
+      }
+
+      function currentStatusKey() {
+        if (activeReviewOrder === '#DEL-1044') return 'carlosStatus';
+        if (activeReviewOrder === '#DEL-1042') return 'beatrizStatus';
+        return 'marianaStatus';
+      }
+      document.getElementById('btn-close-pix-dialog').addEventListener('click', function () { pixDialog.close(); });
+      document.getElementById('btn-pix-back').addEventListener('click', function () { pixDialog.close(); });
+      document.getElementById('btn-sim-exact').addEventListener('click', function () { state[currentStatusKey()] = 'pronto'; saveState(state); renderPixDialog(); render(); });
+      document.getElementById('btn-sim-partial').addEventListener('click', function () { state[currentStatusKey()] = 'divergente'; saveState(state); renderPixDialog(); render(); });
+      document.getElementById('btn-pix-confirm').addEventListener('click', function () { state[currentStatusKey()] = 'confirmado'; saveState(state); renderPixDialog(); render(); });
+
+      document.getElementById('btn-close-cancel-dialog').addEventListener('click', function () { document.getElementById('cancel-review-dialog').close(); });
+      document.getElementById('btn-confirm-cancel').addEventListener('click', function () { state.joaoCancelDecision = 'cancelado'; saveState(state); document.getElementById('cancel-review-dialog').close(); render(); });
+      document.getElementById('btn-keep-order').addEventListener('click', function () { state.joaoCancelDecision = 'mantido'; saveState(state); document.getElementById('cancel-review-dialog').close(); render(); });
+
+      document.querySelectorAll('.atalho-btn').forEach(function (b) { b.addEventListener('click', function () { atalho = this.getAttribute('data-atalho'); render(); }); });
+      document.getElementById('filter-payment').addEventListener('change', function () { paymentFilter = this.value; render(); });
+      document.getElementById('filter-delivery').addEventListener('change', function () { deliveryFilter = this.value; render(); });
+      document.getElementById('orders-search').addEventListener('input', function () { searchQuery = this.value; render(); });
+      document.getElementById('btn-clear-order-filters').addEventListener('click', function () {
+        atalho = 'todos'; paymentFilter = 'todos'; deliveryFilter = 'todas'; searchQuery = '';
+        document.getElementById('filter-payment').value = 'todos'; document.getElementById('filter-delivery').value = 'todas'; document.getElementById('orders-search').value = '';
+        render();
+      });
+      document.getElementById('btn-sync-orders').addEventListener('click', function () { document.getElementById('status-announcer').textContent = 'Pedidos sincronizados às 19h42.'; render(); });
+      document.getElementById('btn-retry-sync').addEventListener('click', function () { state.ordersSyncError = false; saveState(state); render(); });
+
+      document.getElementById('btn-open-demo').addEventListener('click', function () { document.getElementById('demo-controls-dialog').showModal(); });
+      document.getElementById('btn-close-demo').addEventListener('click', function () { document.getElementById('demo-controls-dialog').close(); });
+      document.getElementById('demo-kitchen').addEventListener('click', function () { state.marianaKitchenStarted = !state.marianaKitchenStarted; state.orderStages['#DEL-1048'] = state.marianaKitchenStarted ? 'em-preparo' : 'nao-informado'; saveState(state); render(); document.getElementById('demo-controls-dialog').close(); });
+      document.getElementById('demo-sync-error').addEventListener('click', function () { state.ordersSyncError = !state.ordersSyncError; saveState(state); render(); document.getElementById('demo-controls-dialog').close(); });
+      document.getElementById('demo-reset').addEventListener('click', function () { localStorage.removeItem(STORAGE_KEY); state = loadState(); render(); document.getElementById('demo-controls-dialog').close(); });
+
+      render();
+    })();
+  </script>
+</body></html>

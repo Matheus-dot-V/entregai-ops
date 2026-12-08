@@ -1,0 +1,333 @@
+### Entregaí Ops — exemplos de uso da Admin API
+### Use um cliente HTTP que preserve cookies (REST Client, IntelliJ, Bruno, Insomnia).
+### Substitua @base, @email e @password conforme o ambiente.
+### O token CSRF sai da resposta de login e deve ir em X-CSRF-Token nas mutações.
+
+@base = http://127.0.0.1:8080
+@email = admin@entrega.local
+@password = Entregai!Demo2026
+@csrf = COLE_O_CSRF_AQUI
+
+### ---------------------------------------------------------------- health
+
+GET {{base}}/healthz
+
+### versão/uptime (público)
+
+GET {{base}}/version
+
+### ---------------------------------------------------------------- login
+
+# @name login
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+### sessão atual (após login; devolve csrf_token e step_up_until)
+
+GET {{base}}/api/auth/me
+
+### step-up para operações sensíveis
+
+POST {{base}}/api/auth/step-up
+Content-Type: application/json
+X-CSRF-Token: {{csrf}}
+
+{
+  "password": "{{password}}"
+}
+
+### logout
+
+POST {{base}}/api/auth/logout
+X-CSRF-Token: {{csrf}}
+
+### ---------------------------------------------------------------- sistema
+
+GET {{base}}/api/system/status
+
+GET {{base}}/api/system/whatsapp
+
+GET {{base}}/api/system/whatsapp/qr
+
+### reconectar WhatsApp (admin + step-up)
+
+POST {{base}}/api/system/whatsapp/reconnect
+X-CSRF-Token: {{csrf}}
+
+### ---------------------------------------------------------------- catálogo
+
+GET {{base}}/api/catalog/categories?include_inactive=true
+
+### criar categoria (admin + step-up; idempotente)
+
+POST {{base}}/api/catalog/categories
+Content-Type: application/json
+X-CSRF-Token: {{csrf}}
+Idempotency-Key: categoria-sobremesas-2026-12-05
+
+{
+  "name": "Sobremesas",
+  "position": 4,
+  "active": true
+}
+
+### listar itens com busca
+
+GET {{base}}/api/catalog/items?search=pizza&limit=20
+
+### criar item com sinônimos e adicionais
+
+POST {{base}}/api/catalog/items
+Content-Type: application/json
+X-CSRF-Token: {{csrf}}
+Idempotency-Key: item-pudim-2026-12-05
+
+{
+  "category_id": 4,
+  "name": "Pudim",
+  "description": "Pudim de leite condensado, fatia individual.",
+  "price_cents": 1290,
+  "stock_qty": 20,
+  "track_stock": true,
+  "active": true,
+  "position": 1,
+  "aliases": ["pudim de leite", "sobremesa"],
+  "extras": [
+    { "name": "Calda extra", "price_cents": 200, "active": true, "max_qty": 1 }
+  ]
+}
+
+### ajustar estoque (admin + step-up; valor absoluto)
+
+POST {{base}}/api/catalog/items/1/stock
+Content-Type: application/json
+X-CSRF-Token: {{csrf}}
+Idempotency-Key: estoque-pizza-2026-12-05
+
+{
+  "quantity": 30,
+  "reason": "reposição do turno da noite"
+}
+
+### estoque consolidado e itens com estoque baixo
+
+GET {{base}}/api/catalog/stock
+
+GET {{base}}/api/catalog/items?low_stock=true
+
+### ---------------------------------------------------------------- áreas
+
+GET {{base}}/api/delivery-areas?include_inactive=true
+
+POST {{base}}/api/delivery-areas
+Content-Type: application/json
+X-CSRF-Token: {{csrf}}
+Idempotency-Key: area-centro-2026-12-05
+
+{
+  "name": "Centro",
+  "cep_prefixes": "01000,20000",
+  "fee_cents": 500,
+  "eta_min_minutes": 25,
+  "eta_max_minutes": 40,
+  "min_order_cents": 3000,
+  "active": true
+}
+
+### ---------------------------------------------------------------- settings
+
+# Guarde a ETag devolvida e use If-Match ao atualizar.
+GET {{base}}/api/settings
+
+PUT {{base}}/api/settings
+Content-Type: application/json
+X-CSRF-Token: {{csrf}}
+If-Match: "v1"
+Idempotency-Key: settings-2026-12-05-1
+
+{
+  "store_name": "Entregaí Demo",
+  "pix_key": "demo@entrega.local",
+  "pix_holder": "Entregaí Demo LTDA",
+  "min_order_cents": 3000,
+  "prep_time_min": 35,
+  "open_override": "open"
+}
+
+### ---------------------------------------------------------------- pedidos
+
+GET {{base}}/api/orders?status=open&limit=20
+
+GET {{base}}/api/orders?status=paid_confirmed&oldest=true
+
+# @name pedido
+GET {{base}}/api/orders/1
+
+### avançar preparo (use a ETag atual)
+
+PATCH {{base}}/api/orders/1/status
+Content-Type: application/json
+X-CSRF-Token: {{csrf}}
+If-Match: "v1"
+Idempotency-Key: pedido-1-preparando-2026-12-05
+
+{
+  "status": "preparing",
+  "note": "confirmado na cozinha"
+}
+
+### cancelar pedido (devolve estoque quando aplicável)
+
+POST {{base}}/api/orders/1/cancel
+Content-Type: application/json
+X-CSRF-Token: {{csrf}}
+Idempotency-Key: pedido-1-cancelar-2026-12-05
+
+{
+  "reason": "cliente desistiu"
+}
+
+### ---------------------------------------------------------------- pagamentos
+
+GET {{base}}/api/payments?status=pending&limit=20
+
+GET {{base}}/api/payments/1
+
+### baixar comprovante (binário; salve como arquivo)
+
+GET {{base}}/api/payments/1/receipt
+
+### aprovar pagamento (admin + step-up; único caminho para paid_confirmed)
+
+POST {{base}}/api/payments/1/approve
+X-CSRF-Token: {{csrf}}
+Idempotency-Key: pagamento-1-aprovar-2026-12-05
+
+### recusar comprovante (pedido volta a awaiting_payment)
+
+POST {{base}}/api/payments/1/reject
+Content-Type: application/json
+X-CSRF-Token: {{csrf}}
+Idempotency-Key: pagamento-1-recusar-2026-12-05
+
+{
+  "reason": "valor divergente do pedido"
+}
+
+### ---------------------------------------------------------------- conversas
+
+GET {{base}}/api/conversations?mode=human&limit=20
+
+GET {{base}}/api/conversations/1
+
+GET {{base}}/api/conversations/1/messages?limit=50
+
+### assumir conversa (modo humano)
+
+PATCH {{base}}/api/conversations/1/mode
+Content-Type: application/json
+X-CSRF-Token: {{csrf}}
+Idempotency-Key: conversa-1-humano-2026-12-05
+
+{
+  "mode": "human",
+  "note": "cliente pediu atendimento"
+}
+
+### responder manualmente (somente modo humano e WhatsApp conectado)
+
+POST {{base}}/api/conversations/1/messages
+Content-Type: application/json
+X-CSRF-Token: {{csrf}}
+Idempotency-Key: conversa-1-msg-2026-12-05
+
+{
+  "body": "Olá! Já estou verificando seu pedido."
+}
+
+### marcar como lida
+
+POST {{base}}/api/conversations/1/read
+X-CSRF-Token: {{csrf}}
+
+### ---------------------------------------------------------------- clientes
+
+GET {{base}}/api/customers?search=5511&limit=20
+
+GET {{base}}/api/customers/1
+
+PATCH {{base}}/api/customers/1/tier
+Content-Type: application/json
+X-CSRF-Token: {{csrf}}
+Idempotency-Key: cliente-1-tier-2026-12-05
+
+{
+  "tier": "trusted"
+}
+
+GET {{base}}/api/blocks?active_only=true
+
+POST {{base}}/api/blocks
+Content-Type: application/json
+X-CSRF-Token: {{csrf}}
+Idempotency-Key: bloqueio-1-2026-12-05
+
+{
+  "customer_id": 1,
+  "reason": "abuso reiterado",
+  "duration_hours": 24
+}
+
+DELETE {{base}}/api/blocks/1
+X-CSRF-Token: {{csrf}}
+
+### ---------------------------------------------------------------- métricas
+
+GET {{base}}/api/metrics/overview
+
+GET {{base}}/api/metrics/daily?days=30
+
+GET {{base}}/api/metrics/top-items?days=30&limit=10
+
+GET {{base}}/api/metrics/llm?days=14
+
+### ---------------------------------------------------------------- auditoria/usuários
+
+GET {{base}}/api/audit?limit=50
+
+GET {{base}}/api/audit?actor_type=human&action=payment.approve
+
+GET {{base}}/api/users
+
+POST {{base}}/api/users
+Content-Type: application/json
+X-CSRF-Token: {{csrf}}
+Idempotency-Key: usuario-operador-2026-12-05
+
+{
+  "email": "operador@entrega.local",
+  "name": "Operador",
+  "password": "TroqueEstaSenha!2026",
+  "role": "operator"
+}
+
+### desativar usuário
+
+DELETE {{base}}/api/users/2
+X-CSRF-Token: {{csrf}}
+Idempotency-Key: usuario-2-desativar-2026-12-05
+
+### ---------------------------------------------------------------- SSE
+
+# Requer sessão; use curl -N ou um cliente que suporte stream.
+GET {{base}}/api/events
+Accept: text/event-stream
+
+### OpenAPI
+
+GET {{base}}/api/openapi.yaml

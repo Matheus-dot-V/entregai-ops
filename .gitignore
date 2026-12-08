@@ -1,0 +1,29 @@
+# Segredos e dados locais
+.env
+.env.*
+!.env.example
+
+# Binários
+bin/
+*.exe
+*.test
+*.out
+
+# Banco de dados e arquivos do SQLite
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Sessão do WhatsApp (fase futura)
+whatsapp-session/
+
+# Comprovantes e mídia
+uploads/
+
+# Cobertura e ferramentas
+coverage/
+coverage.out
+.idea/
+.vscode/
+.DS_Store

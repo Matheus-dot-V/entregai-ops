@@ -1,0 +1,711 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visão geral — Entregaí Ops v2</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'canvas': '#F7F6F2',
+            'surface': '#FFFFFF',
+            'ink': '#20252B',
+            'muted': '#59636E',
+            'divider': '#D9DDD9',
+            'outline': '#748087',
+            'primary': '#2457B8',
+            'primary-hover': '#1E499D',
+            'primary-pressed': '#1B4087',
+            'primary-soft': '#EAF0FB',
+            'success': '#286B50',
+            'success-soft': '#E8F3EC',
+            'attention': '#8B5B11',
+            'attention-soft': '#FBF1DB',
+            'danger': '#A3483D',
+            'danger-soft': '#F8E9E5',
+            'inverse-muted': '#C5CED0',
+            'inverse-accent': '#B5CCFF',
+          },
+          borderRadius: { 'badge': '4px', 'control': '8px', 'panel': '10px' },
+          spacing: { 'xs': '4px', 'sm': '8px', 'md': '16px', 'lg': '24px', 'xl': '32px' },
+          fontFamily: {
+            'page': ['"Geist"', 'system-ui', 'sans-serif'],
+            'section': ['"Geist"', 'system-ui', 'sans-serif'],
+            'body': ['"Geist"', 'system-ui', 'sans-serif'],
+            'label': ['"Geist"', 'system-ui', 'sans-serif'],
+            'meta': ['"Geist"', 'system-ui', 'sans-serif'],
+            'data': ['"Geist Mono"', 'monospace'],
+            'metric': ['"Geist Mono"', 'monospace'],
+          },
+          fontSize: {
+            'page': ['32px', { lineHeight: '1.2', letterSpacing: '-0.02em', fontWeight: '600' }],
+            'page-small': ['28px', { lineHeight: '1.2', letterSpacing: '-0.02em', fontWeight: '600' }],
+            'section': ['22px', { lineHeight: '1.3', fontWeight: '600' }],
+            'body': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+            'label': ['14px', { lineHeight: '1.4', fontWeight: '600' }],
+            'meta': ['14px', { lineHeight: '1.4', fontWeight: '400' }],
+            'data': ['14px', { lineHeight: '1.5', fontWeight: '500' }],
+            'metric': ['32px', { lineHeight: '1.2', fontWeight: '600' }],
+          },
+          transitionDuration: { 'feedback': '120ms', 'open-panel': '180ms' },
+          transitionTimingFunction: { 'feedback': 'ease-out', 'open-panel': 'ease-out' },
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    @media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body class="bg-canvas text-ink font-body antialiased min-h-screen">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <div id="mobile-nav-backdrop" class="fixed inset-0 bg-ink/40 z-40 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation (5 unified responsive destinations) -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 w-[240px] bg-surface border-r border-divider flex flex-col justify-between min-h-screen -translate-x-full lg:translate-x-0 lg:static transition-transform duration-open-panel ease-open-panel shrink-0">
+      <div>
+        <div class="px-lg py-lg border-b border-divider flex items-center justify-between">
+          <a href="VisaoGeral.html" class="flex items-center gap-sm rounded-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0">
+              <path d="M4 17C7 17 8 7 12 7C16 7 17 14 20 14" stroke="#2457B8" stroke-width="2" stroke-linecap="round"></path>
+              <circle cx="4" cy="17" r="2" fill="#20252B"></circle>
+              <circle cx="20" cy="14" r="2" fill="#2457B8"></circle>
+            </svg>
+            <span class="font-section text-section tracking-tight text-ink">entrega<span class="text-primary">í</span> <span class="font-meta text-meta text-muted font-normal">Ops</span></span>
+          </a>
+          <button id="close-mobile-nav" type="button" aria-label="Fechar menu" class="lg:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded-control text-muted hover:bg-canvas">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Navegação principal" class="p-md space-y-xs">
+          <a href="VisaoGeral.html" aria-current="page" class="flex items-center gap-sm min-h-[44px] px-md py-sm rounded-control bg-primary-soft text-primary border-l-2 border-primary font-label text-label">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Visão geral</span>
+          </a>
+          <a href="Conversas.html" class="flex items-center justify-between min-h-[44px] px-md py-sm rounded-control text-ink hover:bg-canvas font-label text-label">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[20px] text-muted" aria-hidden="true">chat</span>
+              <span>Conversas</span>
+            </span>
+            <span id="nav-chats-count" class="px-sm py-xs rounded-badge bg-attention-soft text-attention font-data text-data tabular-nums">3</span>
+          </a>
+          <a href="Pedidos.html" class="flex items-center justify-between min-h-[44px] px-md py-sm rounded-control text-ink hover:bg-canvas font-label text-label">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[20px] text-muted" aria-hidden="true">receipt_long</span>
+              <span>Pedidos</span>
+            </span>
+            <span id="nav-pending-count" class="px-sm py-xs rounded-badge bg-canvas border border-divider text-ink font-data text-data tabular-nums">03</span>
+          </a>
+          <a href="AreaFrete.html" class="flex items-center gap-sm min-h-[44px] px-md py-sm rounded-control text-ink hover:bg-canvas font-label text-label">
+            <span class="material-symbols-outlined text-[20px] text-muted" aria-hidden="true">distance</span>
+            <span>Área &amp; frete</span>
+          </a>
+          <a href="Configuracoes.html" class="flex items-center justify-between min-h-[44px] px-md py-sm rounded-control text-ink hover:bg-canvas font-label text-label">
+            <span class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[20px] text-muted" aria-hidden="true">settings</span>
+              <span>Configurações</span>
+            </span>
+            <span id="nav-sec-badge" class="hidden px-sm py-xs rounded-badge bg-attention-soft text-attention font-data text-data tabular-nums">1</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-md border-t border-divider space-y-sm bg-canvas">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label text-ink">Cantina do Bairro</span>
+          <span class="font-data text-data text-muted tabular-nums">19h42</span>
+        </div>
+        <div class="flex items-center gap-sm">
+          <span class="w-8 h-8 rounded-full bg-primary-soft text-primary font-label text-label flex items-center justify-center shrink-0">AP</span>
+          <div class="min-w-0">
+            <p class="font-label text-label text-ink truncate">Ana Paula</p>
+            <p class="font-meta text-meta text-muted truncate">Operadora · Turno noite</p>
+          </div>
+        </div>
+        <a href="Configuracoes.html?aba=seguranca" class="pt-xs border-t border-divider flex items-center justify-between hover:opacity-80">
+          <span class="font-meta text-meta text-muted">Guardião</span>
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-badge bg-success-soft text-success font-label text-label">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+            Proteção ativa
+          </span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="bg-surface border-b border-divider px-md lg:px-xl py-sm flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm min-w-0">
+          <button id="open-mobile-nav" type="button" aria-label="Abrir menu de navegação" class="lg:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded-control border border-divider text-ink hover:bg-canvas shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <nav aria-label="Caminho atual" class="flex items-center gap-xs font-meta text-meta text-muted truncate">
+            <span class="hidden sm:inline">Operação</span>
+            <span class="hidden sm:inline" aria-hidden="true">/</span>
+            <span class="font-label text-label text-ink">Visão geral</span>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-xs sm:gap-sm justify-end shrink-0">
+          <button type="button" id="btn-toggle-store" class="inline-flex items-center gap-xs min-h-[44px] px-sm py-xs rounded-control bg-success-soft text-success font-label text-label whitespace-nowrap hover:opacity-90">
+            <span id="store-status-dot" class="w-2.5 h-2.5 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+            <span id="store-status-text">Aberta</span>
+          </button>
+
+          <a href="Configuracoes.html?aba=whatsapp" id="hdr-wa-badge" class="hidden md:inline-flex items-center gap-xs min-h-[44px] px-sm py-xs rounded-control bg-success-soft text-success font-label text-label whitespace-nowrap">
+            WhatsApp conectado
+          </a>
+
+          <button type="button" id="btn-open-demo" aria-label="Cenários de demonstração" class="inline-flex items-center justify-center gap-xs min-h-[44px] min-w-[44px] px-sm py-xs rounded-control bg-canvas border border-outline text-ink font-label text-label hover:bg-primary-soft hover:text-primary whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+            <span class="hidden sm:inline">Demonstração</span>
+          </button>
+
+          <button type="button" id="btn-notifications" aria-label="Notificações do turno" class="relative inline-flex items-center justify-center w-[44px] h-[44px] rounded-control border border-divider bg-surface text-ink hover:bg-canvas shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span id="notif-dot" class="absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-attention" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" id="btn-operator" aria-label="Perfil do operador: Ana Paula" class="hidden sm:flex w-[44px] h-[44px] rounded-full bg-primary-soft text-primary font-label text-label items-center justify-center shrink-0">AP</button>
+        </div>
+      </header>
+
+      <!-- Critical Global Failure Banner (WhatsApp disconnected or AI budget) -->
+      <div id="global-critical-banner" class="hidden bg-danger-soft border-b border-danger/30 px-md lg:px-xl py-sm text-danger flex flex-col sm:flex-row sm:items-center sm:justify-between gap-sm" role="alert">
+        <div class="flex items-center gap-sm font-label text-label">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warning</span>
+          <span id="global-critical-text">Conexão com WhatsApp interrompida — mensagens novas não estão entrando no turno.</span>
+        </div>
+        <a href="Configuracoes.html?aba=whatsapp" class="inline-flex items-center justify-center min-h-[44px] px-md py-xs bg-surface border border-danger text-danger rounded-control font-label text-label hover:bg-canvas shrink-0">Verificar integração</a>
+      </div>
+
+      <div id="global-ai-banner" class="hidden bg-attention-soft border-b border-attention/30 px-md lg:px-xl py-sm text-attention flex flex-col sm:flex-row sm:items-center sm:justify-between gap-sm" role="status">
+        <div class="flex items-center gap-sm font-label text-label">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">smart_toy</span>
+          <span>Atendimento automático temporariamente limitado · Fila encaminhada para operador humano.</span>
+        </div>
+        <a href="Conversas.html" class="font-label text-label text-attention underline min-h-[44px] inline-flex items-center shrink-0">Abrir fila</a>
+      </div>
+
+      <!-- Main Content -->
+      <main class="flex-1 w-full max-w-[1440px] mx-auto px-md lg:px-xl py-lg lg:py-xl flex flex-col gap-lg">
+        <!-- Page Title & Primary Action (NO demo clutter here) -->
+        <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
+          <div>
+            <h1 class="font-page text-page-small lg:text-page text-ink">Bom trabalho, equipe.</h1>
+            <p class="font-body text-body text-muted mt-xs">Aqui está o que precisa de atenção antes da próxima onda de pedidos.</p>
+          </div>
+          <a href="Conversas.html" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-md py-sm bg-primary text-surface rounded-control font-label text-label hover:bg-primary-hover active:bg-primary-pressed active:translate-y-[1px] transition-colors duration-feedback ease-feedback shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+            <span>Abrir conversa</span>
+          </a>
+        </section>
+
+        <div id="status-announcer" role="status" aria-live="polite" class="sr-only"></div>
+
+        <!-- KPI Strip (Order 2 on mobile so Human Queue comes first; Order 1 on lg desktop) -->
+        <section aria-label="Indicadores do turno" class="order-2 lg:order-1 bg-surface border border-divider rounded-panel overflow-hidden">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-divider">
+            <a href="Conversas.html?status=aberta" class="p-lg hover:bg-canvas transition-colors duration-feedback ease-feedback flex flex-col justify-between gap-xs">
+              <span class="font-label text-label text-muted">Conversas abertas</span>
+              <div class="flex items-baseline justify-between gap-sm">
+                <span id="kpi-open-chats" class="font-metric text-metric text-ink tabular-nums">12</span>
+                <span id="kpi-chats-attention" class="font-meta text-meta text-attention">3 precisam de atenção</span>
+              </div>
+            </a>
+
+            <a href="Pedidos.html?atalho=em-andamento" class="p-lg hover:bg-canvas transition-colors duration-feedback ease-feedback flex flex-col justify-between gap-xs">
+              <span class="font-label text-label text-muted">Pedidos em andamento</span>
+              <div class="flex items-baseline justify-between gap-sm">
+                <span id="kpi-active-orders" class="font-metric text-metric text-ink tabular-nums">28</span>
+                <span class="font-data text-data text-muted tabular-nums">+6 desde 18h</span>
+              </div>
+            </a>
+
+            <a href="Pedidos.html?pagamento=pendente" class="p-lg hover:bg-canvas transition-colors duration-feedback ease-feedback flex flex-col justify-between gap-xs">
+              <span class="font-label text-label text-muted">Pagamentos pendentes</span>
+              <div class="flex items-baseline justify-between gap-sm">
+                <span id="kpi-pending-count" class="font-metric text-metric text-ink tabular-nums">03</span>
+                <span id="kpi-pending-total" class="font-data text-data text-attention tabular-nums">R$ 279,40 em análise</span>
+              </div>
+            </a>
+
+            <a href="Configuracoes.html?aba=seguranca&amp;acao=bloqueado" class="p-lg hover:bg-canvas transition-colors duration-feedback ease-feedback flex flex-col justify-between gap-xs">
+              <span class="font-label text-label text-muted">Mensagens bloqueadas</span>
+              <div class="flex items-baseline justify-between gap-sm">
+                <span id="kpi-blocked-count" class="font-metric text-metric text-ink tabular-nums">07</span>
+                <span class="font-meta text-meta text-muted">últimas 24 horas</span>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- Simplified 12-Column Grid: Single Human Queue (7 cols, no duplicate chat list) + Shift Summary & Guardião (5 cols) -->
+        <div class="order-1 lg:order-2 grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+          <!-- Left 7 cols: Single Priority Human Queue -->
+          <section aria-labelledby="heading-human-queue" class="lg:col-span-7 bg-surface border border-divider rounded-panel overflow-hidden">
+            <div class="px-lg py-md border-b border-divider flex flex-wrap items-center justify-between gap-sm">
+              <div>
+                <h2 id="heading-human-queue" class="font-section text-section text-ink">Ações exigindo olhar</h2>
+                <p class="font-meta text-meta text-muted">Ordenado pela pendência aberta há mais tempo</p>
+              </div>
+              <span id="queue-count-badge" class="inline-flex items-center px-sm py-xs rounded-badge bg-attention-soft text-attention font-data text-data tabular-nums">03 pendentes</span>
+            </div>
+
+            <ul id="human-queue-list" class="divide-y divide-divider"></ul>
+          </section>
+
+          <!-- Right 5 cols: Shift Operations Summary + Guardião -->
+          <div class="lg:col-span-5 flex flex-col gap-lg">
+            <!-- Shift Summary -->
+            <section aria-labelledby="heading-shift-summary" class="bg-surface border border-divider rounded-panel overflow-hidden">
+              <div class="px-lg py-md border-b border-divider flex items-center justify-between gap-sm">
+                <h2 id="heading-shift-summary" class="font-section text-section text-ink">Andamento da cozinha</h2>
+                <a href="Pedidos.html" class="font-label text-label text-primary underline hover:text-primary-hover">Ver pedidos</a>
+              </div>
+              <ul class="divide-y divide-divider" id="kitchen-summary-list">
+                <li class="px-lg py-md flex items-center justify-between gap-md min-h-[52px]">
+                  <div class="min-w-0">
+                    <span class="font-label text-label text-ink block"><span class="font-data tabular-nums">#DEL-1047</span> · Pedro Lima</span>
+                    <span class="font-meta text-meta text-muted">Preparo previsto até <span class="font-data tabular-nums">19h55</span></span>
+                  </div>
+                  <span class="inline-flex items-center px-sm py-xs rounded-badge bg-canvas border border-divider text-ink font-label text-label shrink-0">Em preparo</span>
+                </li>
+                <li class="px-lg py-md flex items-center justify-between gap-md min-h-[52px]">
+                  <div class="min-w-0">
+                    <span class="font-label text-label text-ink block"><span class="font-data tabular-nums">#DEL-1046</span> · Ana Reis</span>
+                    <span class="font-meta text-meta text-muted">Saiu às <span class="font-data tabular-nums">19h31</span></span>
+                  </div>
+                  <span class="inline-flex items-center px-sm py-xs rounded-badge bg-primary-soft text-primary font-label text-label shrink-0">Saiu para entrega</span>
+                </li>
+              </ul>
+            </section>
+
+            <!-- Guardião ativo -->
+            <section aria-labelledby="heading-guardian" class="bg-ink text-canvas rounded-panel p-lg space-y-md">
+              <div class="flex items-center justify-between gap-sm">
+                <h2 id="heading-guardian" class="font-section text-section text-canvas">Guardião ativo</h2>
+                <span class="inline-flex items-center gap-xs px-sm py-xs rounded-badge bg-success-soft text-success font-label text-label">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                  Proteção ativa
+                </span>
+              </div>
+              <div class="space-y-xs font-meta text-meta text-inverse-muted">
+                <p><span class="font-data text-canvas tabular-nums">99,2%</span> de disponibilidade nas últimas 24 horas</p>
+                <p id="guardian-summary-line">Perfil Novo: <span class="text-canvas font-data tabular-nums">6 msg/min</span> · <span class="font-data text-canvas tabular-nums">1 caso em revisão</span></p>
+              </div>
+              <div>
+                <a href="Configuracoes.html?aba=seguranca" class="inline-flex items-center gap-xs min-h-[44px] font-label text-label text-inverse-accent underline hover:text-canvas">
+                  <span>Gerenciar segurança e bloqueios</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Shared Pix Payment Review Dialog (#DEL-1048 Mariana Costa) -->
+  <dialog id="pix-review-dialog" aria-labelledby="pix-dialog-title" class="p-0 rounded-panel bg-surface text-ink border border-divider shadow-[0_4px_16px_rgb(32_37_43_/_10%)] w-[calc(100%-32px)] max-w-lg backdrop:bg-ink/40">
+    <div class="flex items-start justify-between gap-md p-lg border-b border-divider">
+      <div>
+        <div class="flex items-center gap-sm flex-wrap">
+          <h2 id="pix-dialog-title" class="font-section text-section text-ink">Mariana Costa · <span class="font-data tabular-nums">#DEL-1048</span></h2>
+          <span id="pix-status-badge" class="inline-flex items-center gap-xs px-sm py-xs rounded-badge bg-attention-soft text-attention font-label text-label">Comprovante recebido</span>
+        </div>
+        <p class="font-meta text-meta text-muted mt-xs">Comprovante enviado às 19h36 via WhatsApp · Pix</p>
+      </div>
+      <button id="btn-close-pix-dialog" type="button" aria-label="Fechar revisão" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-control text-muted hover:bg-canvas">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <div class="p-lg space-y-md">
+      <!-- Simulated Receipt Preview -->
+      <div class="p-md bg-canvas rounded-control border border-divider space-y-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label text-ink">Prévia do comprovante recebido</span>
+          <span class="font-data text-data text-muted">ID E2E1823612020261206</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-md pt-xs border-t border-divider">
+          <div>
+            <span class="block font-meta text-meta text-muted">Valor do pedido</span>
+            <span class="font-data text-data text-ink font-semibold tabular-nums">R$ 84,70</span>
+          </div>
+          <div>
+            <span class="block font-meta text-meta text-muted">Valor conferido</span>
+            <span id="pix-checked-value" class="font-data text-data text-ink font-semibold tabular-nums">A conferir</span>
+          </div>
+          <div>
+            <span class="block font-meta text-meta text-muted">Origem</span>
+            <span id="pix-source-label" class="font-label text-label text-ink">Comprovante no WhatsApp</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="pix-divergence-alert" class="hidden p-md rounded-control bg-attention-soft border border-attention/30 text-attention space-y-sm" role="alert">
+        <div class="flex items-center justify-between gap-sm">
+          <span class="font-label text-label">Divergência: R$ 4,70 a menos</span>
+          <span class="font-data text-data tabular-nums">R$ 80,00 / R$ 84,70</span>
+        </div>
+        <p class="font-meta text-meta">O pedido permanece em revisão até o complemento ou recusa.</p>
+        <button type="button" id="btn-pix-request-diff" class="min-h-[44px] px-md py-xs bg-surface text-ink border border-outline rounded-control font-label text-label hover:bg-canvas">Solicitar complemento de R$ 4,70</button>
+      </div>
+
+      <div id="pix-rejected-box" class="hidden p-md rounded-control bg-danger-soft text-danger space-y-xs" role="alert">
+        <span class="font-label text-label block">Comprovante recusado · Valor não localizado no extrato</span>
+        <span class="font-meta text-meta block">Cliente notificada no WhatsApp às 19h42.</span>
+      </div>
+
+      <div id="pix-confirmed-box" class="hidden p-md rounded-control bg-success-soft text-success space-y-xs">
+        <div class="flex items-center gap-xs font-label text-label">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+          <span>Pagamento confirmado · Aprovado por Ana Paula às 19h42</span>
+        </div>
+        <p class="font-meta text-meta">Entrega: <span id="pix-delivery-stage" class="font-semibold">Ainda não informado</span></p>
+      </div>
+
+      <div class="space-y-sm">
+        <p class="font-label text-label text-ink">Conferência no extrato bancário</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-sm">
+          <button type="button" id="btn-sim-exact" class="min-h-[44px] px-sm py-sm rounded-control border border-outline bg-surface text-ink font-label text-label hover:bg-canvas text-left">
+            <span class="block">R$ 84,70</span>
+            <span class="block font-meta text-meta text-muted">Integral</span>
+          </button>
+          <button type="button" id="btn-sim-partial" class="min-h-[44px] px-sm py-sm rounded-control border border-outline bg-surface text-ink font-label text-label hover:bg-canvas text-left">
+            <span class="block">R$ 80,00</span>
+            <span class="block font-meta text-meta text-muted">Divergência</span>
+          </button>
+          <button type="button" id="btn-sim-reject" class="min-h-[44px] px-sm py-sm rounded-control border border-danger/50 bg-surface text-danger font-label text-label hover:bg-danger-soft text-left">
+            <span class="block">Recusar</span>
+            <span class="block font-meta text-meta text-danger/80">Não localizado</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-sm p-lg border-t border-divider bg-canvas">
+      <button type="button" id="btn-pix-back" class="inline-flex items-center justify-center min-h-[44px] px-md py-sm bg-surface text-ink border border-outline rounded-control font-label text-label hover:bg-canvas">Voltar à conferência</button>
+      <button type="button" id="btn-pix-confirm" disabled class="inline-flex items-center justify-center min-h-[44px] px-md py-sm bg-primary text-surface rounded-control font-label text-label hover:bg-primary-hover disabled:opacity-50 disabled:pointer-events-none">Confirmar recebimento de R$ 84,70</button>
+    </div>
+  </dialog>
+
+  <!-- Shared Cancelation Review Dialog (#DEL-1045 João Oliveira) -->
+  <dialog id="cancel-review-dialog" aria-labelledby="cancel-dialog-title" class="p-0 rounded-panel bg-surface text-ink border border-divider shadow-[0_4px_16px_rgb(32_37_43_/_10%)] w-[calc(100%-32px)] max-w-lg backdrop:bg-ink/40">
+    <div class="flex items-start justify-between gap-md p-lg border-b border-divider">
+      <div>
+        <h2 id="cancel-dialog-title" class="font-section text-section text-ink">João Oliveira · <span class="font-data tabular-nums">#DEL-1045</span></h2>
+        <p class="font-meta text-meta text-muted mt-xs">Solicitou cancelamento às 19h24 (há 18 min)</p>
+      </div>
+      <button id="btn-close-cancel-dialog" type="button" aria-label="Fechar" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-control text-muted hover:bg-canvas">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div class="p-lg space-y-md">
+      <div class="p-md bg-canvas rounded-control border border-divider space-y-xs">
+        <div class="flex justify-between"><span class="font-meta text-meta text-muted">Itens</span><span class="font-label text-label text-ink">1x Pizza Margherita grande · 1x Água</span></div>
+        <div class="flex justify-between"><span class="font-meta text-meta text-muted">Pagamento</span><span class="font-data text-data text-success">R$ 72,50 · Confirmado</span></div>
+        <div class="flex justify-between"><span class="font-meta text-meta text-muted">Situação na cozinha</span><span class="font-label text-label text-ink">Em preparo (não saiu para entrega)</span></div>
+      </div>
+      <div id="cancel-result-banner" class="hidden p-md rounded-control font-label text-label"></div>
+    </div>
+    <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-sm p-lg border-t border-divider bg-canvas">
+      <button type="button" id="btn-keep-order" class="inline-flex items-center justify-center min-h-[44px] px-md py-sm bg-surface text-ink border border-outline rounded-control font-label text-label hover:bg-canvas">Manter pedido</button>
+      <button type="button" id="btn-confirm-cancel" class="inline-flex items-center justify-center min-h-[44px] px-md py-sm bg-danger text-surface rounded-control font-label text-label hover:opacity-90">Cancelar pedido e estornar R$ 72,50</button>
+    </div>
+  </dialog>
+
+  <!-- Centralized Demo Controls Dialog (keeps operational header clean) -->
+  <dialog id="demo-controls-dialog" aria-labelledby="demo-dialog-title" class="p-0 rounded-panel bg-surface text-ink border border-divider shadow-[0_4px_16px_rgb(32_37_43_/_10%)] w-[calc(100%-32px)] max-w-md backdrop:bg-ink/40">
+    <div class="flex items-center justify-between p-md border-b border-divider">
+      <h2 id="demo-dialog-title" class="font-section text-section text-ink">Cenários de demonstração</h2>
+      <button id="btn-close-demo" type="button" aria-label="Fechar" class="w-[44px] h-[44px] inline-flex items-center justify-center rounded-control text-muted hover:bg-canvas">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div class="p-md space-y-sm">
+      <button type="button" id="demo-joao-msg" class="w-full min-h-[44px] px-md py-sm text-left rounded-control border border-outline bg-surface font-label text-label hover:bg-canvas">Simular nova msg de João (19h41)</button>
+      <button type="button" id="demo-kitchen" class="w-full min-h-[44px] px-md py-sm text-left rounded-control border border-outline bg-surface font-label text-label hover:bg-canvas">Cozinha: iniciar preparo (#DEL-1048)</button>
+      <button type="button" id="demo-toggle-wa" class="w-full min-h-[44px] px-md py-sm text-left rounded-control border border-outline bg-surface font-label text-label hover:bg-canvas">Alternar queda do WhatsApp</button>
+      <button type="button" id="demo-toggle-ai" class="w-full min-h-[44px] px-md py-sm text-left rounded-control border border-outline bg-surface font-label text-label hover:bg-canvas">Alternar limite de orçamento da IA</button>
+      <button type="button" id="demo-reset" class="w-full min-h-[44px] px-md py-sm text-left rounded-control border border-danger/40 bg-danger-soft text-danger font-label text-label">Reiniciar todos os dados de demonstração</button>
+    </div>
+  </dialog>
+
+  <!-- Notifications Dialog -->
+  <dialog id="notifications-dialog" aria-labelledby="notif-title" class="p-0 rounded-panel bg-surface text-ink border border-divider shadow-[0_4px_16px_rgb(32_37_43_/_10%)] w-[calc(100%-32px)] max-w-md backdrop:bg-ink/40">
+    <div class="flex items-center justify-between p-md border-b border-divider">
+      <h2 id="notif-title" class="font-section text-section text-ink">Notificações do turno</h2>
+      <button id="btn-close-notif" type="button" aria-label="Fechar" class="w-[44px] h-[44px] inline-flex items-center justify-center rounded-control text-muted hover:bg-canvas">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <ul id="notif-list" class="divide-y divide-divider"></ul>
+  </dialog>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'entregai_ops_v2';
+      function defaultState() {
+        return {
+          storeOpen: true, whatsappConnected: true, aiLimited: false, ordersSyncError: false,
+          marianaStatus: 'pendente', marianaChecked: null, marianaKitchenStarted: false,
+          carlosStatus: 'pendente', beatrizStatus: 'pendente',
+          joaoAssumed: false, joaoNewMessage: false, joaoCancelDecision: 'pendente',
+          rafaelConfirmed: false,
+          securityReviewResolved: false,
+          chatReplies: { joao: [], mariana: [], rafael: [], pedro: [] },
+          guardianConfig: { newPerMin: 6, newBurst: 3, knownPerMin: 15, knownBurst: 6, blockHours: 24, dedupEnabled: true, humanReviewEnabled: true, allowlist: ['+55 11 98111-2200'] },
+          freightBands: [
+            { id: 'b1', name: 'Centro expandido', desc: 'Até 3 km', maxKm: 3.0, fee: 5.90, eta: '25–35 min' },
+            { id: 'b2', name: 'Zona norte', desc: 'Acima de 3 até 6 km', maxKm: 6.0, fee: 9.90, eta: '35–50 min' },
+            { id: 'b3', name: 'Área estendida', desc: 'Acima de 6 até 9 km', maxKm: 9.0, fee: 14.90, eta: '50–70 min' }
+          ],
+          freightHistory: ['18h05 · Ana Paula ativou tabela padrão do turno (3 faixas).']
+        };
+      }
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) return Object.assign(defaultState(), JSON.parse(raw));
+        } catch (e) {}
+        return defaultState();
+      }
+      function saveState(st) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (e) {} }
+
+      var state = loadState();
+      var sidebar = document.getElementById('app-sidebar');
+      var backdrop = document.getElementById('mobile-nav-backdrop');
+      document.getElementById('open-mobile-nav').addEventListener('click', function () { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); });
+      function closeNav() { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); }
+      document.getElementById('close-mobile-nav').addEventListener('click', closeNav);
+      backdrop.addEventListener('click', closeNav);
+
+      function fmtBRL(v) { return 'R$ ' + v.toFixed(2).replace('.', ','); }
+
+      function render() {
+        // Store & Global Banners
+        var btnStore = document.getElementById('btn-toggle-store');
+        var dotStore = document.getElementById('store-status-dot');
+        var txtStore = document.getElementById('store-status-text');
+        if (state.storeOpen) {
+          btnStore.className = 'inline-flex items-center gap-xs min-h-[44px] px-sm py-xs rounded-control bg-success-soft text-success font-label text-label whitespace-nowrap hover:opacity-90';
+          dotStore.className = 'w-2.5 h-2.5 rounded-full bg-success shrink-0';
+          txtStore.textContent = window.innerWidth < 640 ? 'Aberta' : 'Loja aberta';
+        } else {
+          btnStore.className = 'inline-flex items-center gap-xs min-h-[44px] px-sm py-xs rounded-control bg-attention-soft text-attention font-label text-label whitespace-nowrap hover:opacity-90';
+          dotStore.className = 'w-2.5 h-2.5 rounded-full bg-attention shrink-0';
+          txtStore.textContent = window.innerWidth < 640 ? 'Pausada' : 'Loja pausada';
+        }
+
+        var waBadge = document.getElementById('hdr-wa-badge');
+        var waBanner = document.getElementById('global-critical-banner');
+        waBadge.textContent = state.whatsappConnected ? 'WhatsApp conectado' : 'WhatsApp desconectado';
+        waBadge.className = 'hidden md:inline-flex items-center gap-xs min-h-[44px] px-sm py-xs rounded-control font-label text-label ' +
+          (state.whatsappConnected ? 'bg-success-soft text-success' : 'bg-danger-soft text-danger');
+        waBanner.classList.toggle('hidden', state.whatsappConnected);
+        document.getElementById('global-ai-banner').classList.toggle('hidden', !state.aiLimited);
+
+        // Pending payments math
+        var pendingCount = 0; var pendingSum = 0;
+        if (state.marianaStatus !== 'confirmado') { pendingCount++; pendingSum += 84.70; }
+        if (state.carlosStatus !== 'confirmado') { pendingCount++; pendingSum += 112.00; }
+        if (state.beatrizStatus !== 'confirmado') { pendingCount++; pendingSum += 82.70; }
+
+        var padCount = (pendingCount < 10 ? '0' : '') + pendingCount;
+        document.getElementById('nav-pending-count').textContent = padCount;
+        document.getElementById('kpi-pending-count').textContent = padCount;
+        document.getElementById('kpi-pending-total').textContent = fmtBRL(pendingSum) + ' em análise';
+
+        // Security badge
+        document.getElementById('nav-sec-badge').classList.toggle('hidden', state.securityReviewResolved);
+        document.getElementById('guardian-summary-line').innerHTML = 'Perfil Novo: <span class="text-canvas font-data tabular-nums">' + state.guardianConfig.newPerMin + ' msg/min</span> · <span class="font-data text-canvas tabular-nums">' + (state.securityReviewResolved ? '0 casos em revisão' : '1 caso em revisão') + '</span>';
+
+        // Queue items (sorted by longest wait)
+        var queueItems = [];
+        if (state.joaoCancelDecision === 'pendente') {
+          queueItems.push({
+            id: 'joao',
+            title: 'Intervir no cancelamento · <span class="font-data tabular-nums">#DEL-1045</span>',
+            wait: 'há 18 min',
+            meta: 'João Oliveira · R$ 72,50 · ' + (state.joaoAssumed ? 'Ana Paula · IA pausada' : 'Sem responsável'),
+            highlight: true,
+            actions: '<button type="button" id="btn-open-cancel-joao" class="inline-flex items-center justify-center min-h-[44px] px-md py-sm bg-surface text-ink border border-outline rounded-control font-label text-label hover:bg-canvas shrink-0">Decidir cancelamento</button>' +
+              '<a href="Conversas.html?cliente=joao" class="inline-flex items-center justify-center min-h-[44px] px-sm font-label text-label text-primary underline shrink-0">Conversa</a>'
+          });
+        }
+        if (state.marianaStatus !== 'confirmado') {
+          queueItems.push({
+            id: 'mariana',
+            title: 'Validar pagamento · <span class="font-data tabular-nums">#DEL-1048</span>',
+            wait: 'há 6 min',
+            meta: 'Mariana Costa · <span class="font-data text-ink font-semibold tabular-nums">R$ 84,70</span>' + (state.marianaStatus === 'divergente' ? ' · Divergência R$ 4,70' : (state.marianaStatus === 'recusado' ? ' · Recusado' : '')),
+            highlight: true,
+            actions: '<button type="button" id="btn-open-mariana-pix" class="inline-flex items-center justify-center min-h-[44px] px-md py-sm bg-primary text-surface rounded-control font-label text-label hover:bg-primary-hover active:bg-primary-pressed shrink-0">Conferir o Pix</button>'
+          });
+        }
+        if (!state.rafaelConfirmed) {
+          queueItems.push({
+            id: 'rafael',
+            title: 'Confirmar endereço · <span class="font-data tabular-nums">#DEL-1049</span>',
+            wait: 'há 3 min',
+            meta: 'Rafael Souza · <span class="font-data tabular-nums">R$ 64,50</span> · Portão azul, 412',
+            highlight: false,
+            actions: '<button type="button" id="btn-confirm-rafael" class="inline-flex items-center justify-center min-h-[44px] px-md py-sm bg-surface text-ink border border-outline rounded-control font-label text-label hover:bg-canvas shrink-0">Confirmar endereço</button>'
+          });
+        }
+
+        document.getElementById('nav-chats-count').textContent = String(queueItems.length);
+        document.getElementById('kpi-chats-attention').textContent = queueItems.length + ' precisam de atenção';
+        document.getElementById('queue-count-badge').textContent = (queueItems.length < 10 ? '0' : '') + queueItems.length + ' pendentes';
+
+        var qList = document.getElementById('human-queue-list');
+        if (queueItems.length === 0) {
+          qList.innerHTML = '<li class="p-xl text-center space-y-sm">' +
+            '<p class="font-body text-body text-ink font-semibold">Nenhuma ação pendente.</p>' +
+            '<p class="font-meta text-meta text-muted">Todas as pendências humanas deste turno foram resolvidas.</p>' +
+            '<a href="Conversas.html" class="inline-flex items-center justify-center min-h-[44px] px-md py-sm bg-surface text-primary border border-outline rounded-control font-label text-label hover:bg-canvas">Ver todas as conversas</a>' +
+            '</li>';
+        } else {
+          qList.innerHTML = queueItems.map(function (q) {
+            return '<li class="p-md sm:p-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md ' + (q.highlight ? 'border-l-4 border-attention bg-attention-soft/20' : '') + '">' +
+              '<div class="min-w-0 flex-1 space-y-xs">' +
+                '<div class="flex flex-wrap items-center justify-between sm:justify-start gap-x-sm gap-y-xs">' +
+                  '<span class="font-label text-label text-ink">' + q.title + '</span>' +
+                  '<span class="font-data text-data text-attention tabular-nums shrink-0">' + q.wait + '</span>' +
+                '</div>' +
+                '<p class="font-meta text-meta text-muted break-words">' + q.meta + '</p>' +
+              '</div>' +
+              '<div class="flex items-center gap-sm flex-wrap shrink-0">' + q.actions + '</div>' +
+              '</li>';
+          }).join('');
+        }
+
+        var btnPix = document.getElementById('btn-open-mariana-pix');
+        if (btnPix) btnPix.addEventListener('click', function () { renderPixDialog(); document.getElementById('pix-review-dialog').showModal(); });
+        var btnCancel = document.getElementById('btn-open-cancel-joao');
+        if (btnCancel) btnCancel.addEventListener('click', function () { renderCancelDialog(); document.getElementById('cancel-review-dialog').showModal(); });
+        var btnRafael = document.getElementById('btn-confirm-rafael');
+        if (btnRafael) btnRafael.addEventListener('click', function () {
+          state.rafaelConfirmed = true; saveState(state);
+          document.getElementById('status-announcer').textContent = 'Endereço de Rafael Souza (#DEL-1049) confirmado.';
+          render();
+        });
+
+        // Notifications list
+        var notifs = [];
+        if (!state.whatsappConnected) notifs.push('Alerta crítico: WhatsApp desconectado.');
+        if (state.joaoCancelDecision === 'pendente') notifs.push('João Oliveira (#DEL-1045) aguarda cancelamento há 18 min.');
+        if (state.marianaStatus !== 'confirmado') notifs.push('Mariana Costa (#DEL-1048) enviou Pix de R$ 84,70.');
+        notifs.push('Pedro Lima (#DEL-1047) tem preparo previsto até 19h55.');
+        document.getElementById('notif-dot').classList.toggle('hidden', notifs.length === 0);
+        document.getElementById('notif-list').innerHTML = notifs.map(function (n) {
+          return '<li class="p-md font-meta text-meta text-ink">' + n + '</li>';
+        }).join('');
+      }
+
+      // Pix Dialog
+      var pixDialog = document.getElementById('pix-review-dialog');
+      function renderPixDialog() {
+        var checkedEl = document.getElementById('pix-checked-value');
+        var sourceEl = document.getElementById('pix-source-label');
+        var badgeEl = document.getElementById('pix-status-badge');
+        var divAlert = document.getElementById('pix-divergence-alert');
+        var rejBox = document.getElementById('pix-rejected-box');
+        var confBox = document.getElementById('pix-confirmed-box');
+        var btnConfirm = document.getElementById('btn-pix-confirm');
+        divAlert.classList.add('hidden'); rejBox.classList.add('hidden'); confBox.classList.add('hidden');
+
+        if (state.marianaStatus === 'confirmado') {
+          checkedEl.textContent = 'R$ 84,70'; sourceEl.textContent = 'Extrato bancário';
+          badgeEl.textContent = 'Pagamento confirmado'; badgeEl.className = 'inline-flex items-center px-sm py-xs rounded-badge bg-success-soft text-success font-label text-label';
+          confBox.classList.remove('hidden');
+          document.getElementById('pix-delivery-stage').textContent = state.marianaKitchenStarted ? 'Em preparo' : 'Ainda não informado';
+          btnConfirm.disabled = true; btnConfirm.textContent = 'Pagamento confirmado';
+        } else if (state.marianaStatus === 'recusado') {
+          checkedEl.textContent = 'Não localizado'; sourceEl.textContent = 'Extrato bancário';
+          badgeEl.textContent = 'Recusado'; badgeEl.className = 'inline-flex items-center px-sm py-xs rounded-badge bg-danger-soft text-danger font-label text-label';
+          rejBox.classList.remove('hidden'); btnConfirm.disabled = true; btnConfirm.textContent = 'Confirmar recebimento de R$ 84,70';
+        } else if (state.marianaStatus === 'divergente' || state.marianaChecked === 80.00) {
+          checkedEl.textContent = 'R$ 80,00'; sourceEl.textContent = 'Extrato bancário';
+          badgeEl.textContent = 'Em revisão'; badgeEl.className = 'inline-flex items-center px-sm py-xs rounded-badge bg-attention-soft text-attention font-label text-label';
+          divAlert.classList.remove('hidden'); btnConfirm.disabled = true; btnConfirm.textContent = 'Confirmar recebimento de R$ 84,70';
+        } else if (state.marianaChecked === 84.70) {
+          checkedEl.textContent = 'R$ 84,70'; sourceEl.textContent = 'Extrato bancário';
+          badgeEl.textContent = 'Comprovante recebido'; badgeEl.className = 'inline-flex items-center px-sm py-xs rounded-badge bg-attention-soft text-attention font-label text-label';
+          btnConfirm.disabled = false; btnConfirm.textContent = 'Confirmar recebimento de R$ 84,70';
+        } else {
+          checkedEl.textContent = 'A conferir'; sourceEl.textContent = 'Comprovante no WhatsApp';
+          badgeEl.textContent = 'Comprovante recebido'; badgeEl.className = 'inline-flex items-center px-sm py-xs rounded-badge bg-attention-soft text-attention font-label text-label';
+          btnConfirm.disabled = true; btnConfirm.textContent = 'Confirmar recebimento de R$ 84,70';
+        }
+      }
+
+      document.getElementById('btn-close-pix-dialog').addEventListener('click', function () { pixDialog.close(); });
+      document.getElementById('btn-pix-back').addEventListener('click', function () { pixDialog.close(); });
+      document.getElementById('btn-sim-exact').addEventListener('click', function () { state.marianaStatus = 'pendente'; state.marianaChecked = 84.70; saveState(state); renderPixDialog(); render(); });
+      document.getElementById('btn-sim-partial').addEventListener('click', function () { state.marianaStatus = 'divergente'; state.marianaChecked = 80.00; saveState(state); renderPixDialog(); render(); });
+      document.getElementById('btn-sim-reject').addEventListener('click', function () { state.marianaStatus = 'recusado'; state.marianaChecked = null; saveState(state); renderPixDialog(); render(); });
+      document.getElementById('btn-pix-request-diff').addEventListener('click', function () {
+        state.chatReplies.mariana.push({ author: 'Operador · Ana Paula', type: 'operator', time: '19h42', text: 'Mariana, identificamos R$ 80,00 no Pix. Pode enviar o complemento de R$ 4,70 para liberarmos o #DEL-1048?' });
+        saveState(state);
+        document.getElementById('status-announcer').textContent = 'Solicitação de complemento enviada no chat de Mariana.';
+        pixDialog.close();
+      });
+      document.getElementById('btn-pix-confirm').addEventListener('click', function () {
+        state.marianaStatus = 'confirmado'; state.marianaChecked = 84.70; saveState(state); renderPixDialog(); render();
+        document.getElementById('status-announcer').textContent = 'Pagamento confirmado para #DEL-1048.';
+      });
+
+      // Cancel Dialog
+      var cancelDialog = document.getElementById('cancel-review-dialog');
+      function renderCancelDialog() {
+        var b = document.getElementById('cancel-result-banner');
+        b.classList.add('hidden');
+        if (state.joaoCancelDecision === 'cancelado') {
+          b.className = 'p-md rounded-control bg-danger-soft text-danger font-label text-label';
+          b.textContent = 'Pedido #DEL-1045 cancelado e estorno de R$ 72,50 registrado por Ana Paula.';
+          b.classList.remove('hidden');
+        } else if (state.joaoCancelDecision === 'mantido') {
+          b.className = 'p-md rounded-control bg-success-soft text-success font-label text-label';
+          b.textContent = 'Pedido #DEL-1045 mantido em preparo por Ana Paula.';
+          b.classList.remove('hidden');
+        }
+      }
+      document.getElementById('btn-close-cancel-dialog').addEventListener('click', function () { cancelDialog.close(); });
+      document.getElementById('btn-confirm-cancel').addEventListener('click', function () {
+        state.joaoCancelDecision = 'cancelado'; state.joaoAssumed = true;
+        state.chatReplies.joao.push({ author: 'Operador · Ana Paula', type: 'operator', time: '19h42', text: 'João, cancelei seu pedido #DEL-1045 antes da saída e registrei o estorno de R$ 72,50.' });
+        saveState(state); renderCancelDialog(); render();
+      });
+      document.getElementById('btn-keep-order').addEventListener('click', function () {
+        state.joaoCancelDecision = 'mantido'; state.joaoAssumed = true;
+        saveState(state); renderCancelDialog(); render();
+      });
+
+      // Store & Modals
+      document.getElementById('btn-toggle-store').addEventListener('click', function () { state.storeOpen = !state.storeOpen; saveState(state); render(); });
+      document.getElementById('btn-open-demo').addEventListener('click', function () { document.getElementById('demo-controls-dialog').showModal(); });
+      document.getElementById('btn-close-demo').addEventListener('click', function () { document.getElementById('demo-controls-dialog').close(); });
+      document.getElementById('btn-notifications').addEventListener('click', function () { document.getElementById('notifications-dialog').showModal(); });
+      document.getElementById('btn-close-notif').addEventListener('click', function () { document.getElementById('notifications-dialog').close(); });
+
+      document.getElementById('demo-joao-msg').addEventListener('click', function () { state.joaoNewMessage = true; saveState(state); render(); document.getElementById('demo-controls-dialog').close(); });
+      document.getElementById('demo-kitchen').addEventListener('click', function () { state.marianaKitchenStarted = !state.marianaKitchenStarted; saveState(state); render(); document.getElementById('demo-controls-dialog').close(); });
+      document.getElementById('demo-toggle-wa').addEventListener('click', function () { state.whatsappConnected = !state.whatsappConnected; saveState(state); render(); document.getElementById('demo-controls-dialog').close(); });
+      document.getElementById('demo-toggle-ai').addEventListener('click', function () { state.aiLimited = !state.aiLimited; saveState(state); render(); document.getElementById('demo-controls-dialog').close(); });
+      document.getElementById('demo-reset').addEventListener('click', function () { state = defaultState(); saveState(state); render(); document.getElementById('demo-controls-dialog').close(); });
+
+      render();
+    })();
+  </script>
+</body></html>

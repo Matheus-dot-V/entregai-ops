@@ -1,0 +1,1150 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Área &amp; frete — Entregaí Ops v2</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'canvas': '#F7F6F2', 'surface': '#FFFFFF', 'ink': '#20252B', 'muted': '#59636E',
+            'divider': '#D9DDD9', 'outline': '#748087', 'primary': '#2457B8', 'primary-hover': '#1E499D',
+            'primary-pressed': '#1B4087', 'primary-soft': '#EAF0FB', 'success': '#286B50', 'success-soft': '#E8F3EC',
+            'attention': '#8B5B11', 'attention-soft': '#FBF1DB', 'danger': '#A3483D', 'danger-soft': '#F8E9E5',
+          },
+          borderRadius: { 'badge': '4px', 'control': '8px', 'panel': '10px' },
+          spacing: { 'xs': '4px', 'sm': '8px', 'md': '16px', 'lg': '24px', 'xl': '32px' },
+          fontFamily: {
+            'page': ['"Geist"', 'system-ui', 'sans-serif'], 'section': ['"Geist"', 'system-ui', 'sans-serif'],
+            'body': ['"Geist"', 'system-ui', 'sans-serif'], 'label': ['"Geist"', 'system-ui', 'sans-serif'],
+            'meta': ['"Geist"', 'system-ui', 'sans-serif'], 'data': ['"Geist Mono"', 'monospace'],
+          },
+          fontSize: {
+            'page': ['32px', { lineHeight: '1.2', letterSpacing: '-0.02em', fontWeight: '600' }],
+            'page-small': ['28px', { lineHeight: '1.2', letterSpacing: '-0.02em', fontWeight: '600' }],
+            'section': ['22px', { lineHeight: '1.3', fontWeight: '600' }],
+            'body': ['16px', { lineHeight: '1.5', fontWeight: '400' }],
+            'label': ['14px', { lineHeight: '1.4', fontWeight: '600' }],
+            'meta': ['14px', { lineHeight: '1.4', fontWeight: '400' }],
+            'data': ['14px', { lineHeight: '1.5', fontWeight: '500' }],
+          },
+          transitionDuration: { 'feedback': '120ms', 'open-panel': '180ms' },
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    input[type="range"] { accent-color: #2457B8; }
+    .svg-handle { cursor: grab; }
+    .svg-handle:active { cursor: grabbing; }
+    .svg-mid-handle { cursor: copy; opacity: 0.75; }
+    .svg-mid-handle:hover { opacity: 1; }
+    .svg-bairro-badge { cursor: grab; }
+    .svg-bairro-badge:active { cursor: grabbing; }
+    @media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body class="bg-canvas text-ink font-body antialiased min-h-screen" data-initial-method="raios">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <div id="mobile-nav-backdrop" class="fixed inset-0 bg-ink/40 z-40 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation (5 unified destinations) -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 w-[240px] bg-surface border-r border-divider flex flex-col justify-between min-h-screen -translate-x-full lg:translate-x-0 lg:static transition-transform duration-open-panel ease-open-panel shrink-0">
+      <div>
+        <div class="px-lg py-lg border-b border-divider flex items-center justify-between">
+          <a href="VisaoGeral.html" class="flex items-center gap-sm rounded-control">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0">
+              <path d="M4 17C7 17 8 7 12 7C16 7 17 14 20 14" stroke="#2457B8" stroke-width="2" stroke-linecap="round"></path>
+              <circle cx="4" cy="17" r="2" fill="#20252B"></circle>
+              <circle cx="20" cy="14" r="2" fill="#2457B8"></circle>
+            </svg>
+            <span class="font-section text-section tracking-tight text-ink">entrega<span class="text-primary">í</span> <span class="font-meta text-meta text-muted font-normal">Ops</span></span>
+          </a>
+          <button id="close-mobile-nav" type="button" aria-label="Fechar menu" class="lg:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded-control text-muted hover:bg-canvas"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span></button>
+        </div>
+        <nav aria-label="Navegação principal" class="p-md space-y-xs">
+          <a href="VisaoGeral.html" class="flex items-center gap-sm min-h-[44px] px-md py-sm rounded-control text-ink hover:bg-canvas font-label text-label"><span class="material-symbols-outlined text-[20px] text-muted" aria-hidden="true">dashboard</span><span>Visão geral</span></a>
+          <a href="Conversas.html" class="flex items-center justify-between min-h-[44px] px-md py-sm rounded-control text-ink hover:bg-canvas font-label text-label"><span class="flex items-center gap-sm"><span class="material-symbols-outlined text-[20px] text-muted" aria-hidden="true">chat</span><span>Conversas</span></span><span class="px-sm py-xs rounded-badge bg-attention-soft text-attention font-data text-data tabular-nums">3</span></a>
+          <a href="Pedidos.html" class="flex items-center justify-between min-h-[44px] px-md py-sm rounded-control text-ink hover:bg-canvas font-label text-label"><span class="flex items-center gap-sm"><span class="material-symbols-outlined text-[20px] text-muted" aria-hidden="true">receipt_long</span><span>Pedidos</span></span><span class="px-sm py-xs rounded-badge bg-canvas border border-divider text-ink font-data text-data tabular-nums">03</span></a>
+          <a href="AreaFrete.html" aria-current="page" class="flex items-center gap-sm min-h-[44px] px-md py-sm rounded-control bg-primary-soft text-primary border-l-2 border-primary font-label text-label"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">distance</span><span>Área &amp; frete</span></a>
+          <a href="Configuracoes.html" class="flex items-center gap-sm min-h-[44px] px-md py-sm rounded-control text-ink hover:bg-canvas font-label text-label"><span class="material-symbols-outlined text-[20px] text-muted" aria-hidden="true">settings</span><span>Configurações</span></a>
+        </nav>
+      </div>
+      <div class="p-md border-t border-divider space-y-sm bg-canvas">
+        <div class="flex items-center justify-between"><span class="font-label text-label text-ink">Cantina do Bairro</span><span class="font-data text-data text-muted tabular-nums">19h42</span></div>
+        <div class="flex items-center gap-sm"><span class="w-8 h-8 rounded-full bg-primary-soft text-primary font-label text-label flex items-center justify-center shrink-0">AP</span><div class="min-w-0"><p class="font-label text-label text-ink truncate">Ana Paula</p><p class="font-meta text-meta text-muted truncate">Operadora · Turno noite</p></div></div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-surface border-b border-divider px-md lg:px-xl py-sm flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm min-w-0">
+          <button id="open-mobile-nav" type="button" aria-label="Abrir menu" class="lg:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded-control border border-divider text-ink shrink-0"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span></button>
+          <nav aria-label="Caminho atual" class="flex items-center gap-xs font-meta text-meta text-muted truncate">
+            <span class="hidden sm:inline">Operação</span><span class="hidden sm:inline" aria-hidden="true">/</span><span class="font-label text-label text-ink">Área &amp; frete</span>
+          </nav>
+        </div>
+        <div class="flex items-center gap-xs sm:gap-sm shrink-0">
+          <span id="publish-status-chip" class="inline-flex items-center px-sm py-xs rounded-badge bg-success-soft text-success font-label text-label whitespace-nowrap">Publicado no turno</span>
+          <span class="hidden sm:flex w-[44px] h-[44px] rounded-full bg-primary-soft text-primary font-label text-label items-center justify-center shrink-0">AP</span>
+        </div>
+      </header>
+
+      <main class="flex-1 w-full max-w-[1440px] mx-auto px-md lg:px-xl py-lg flex flex-col gap-md">
+        <!-- Page Heading + Publish Bar -->
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-md">
+          <div>
+            <h1 class="font-page text-page-small lg:text-page text-ink">Área &amp; frete</h1>
+            <p class="font-body text-body text-muted mt-xs">Configure faixas, desenhe bloqueios ou cadastre bairros — tudo integrado ao simulador no mapa.</p>
+          </div>
+          <div id="draft-actions-bar" class="flex items-center gap-sm flex-wrap shrink-0">
+            <span id="draft-diff-summary" class="hidden px-sm py-xs rounded-badge bg-attention-soft text-attention font-meta text-meta"></span>
+            <button type="button" id="btn-discard-draft" class="hidden min-h-[44px] px-md py-sm bg-surface text-ink border border-outline rounded-control font-label text-label hover:bg-canvas">Descartar</button>
+            <button type="button" id="btn-publish-rules" disabled class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md py-sm bg-primary text-surface rounded-control font-label text-label hover:bg-primary-hover disabled:bg-canvas disabled:text-muted disabled:border disabled:border-divider disabled:pointer-events-none">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+              <span id="btn-publish-label">Tudo salvo</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="status-announcer" role="status" aria-live="polite" class="sr-only"></div>
+
+        <!-- Mobile Quick View Switcher (keeps Map & Controls 1 tap apart on small screens) -->
+        <div id="mobile-view-switch" class="lg:hidden grid grid-cols-2 gap-xs p-xs bg-surface border border-divider rounded-control">
+          <button type="button" data-mobile-view="controls" class="mobile-view-btn min-h-[44px] rounded-control font-label text-label bg-primary-soft text-primary">Editar regras</button>
+          <button type="button" data-mobile-view="map" class="mobile-view-btn min-h-[44px] rounded-control font-label text-label bg-surface text-ink">Ver mapa</button>
+        </div>
+
+        <!-- 12-Col Layout: Left 5 cols (Compact Accordion Controls) + Right 7 cols (Sync-Zoom Pan Map) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+
+          <!-- LEFT 5 COLS: Visual Delimitation Panel -->
+          <div id="col-controls" class="lg:col-span-5 space-y-md min-w-0">
+            <section aria-label="Configurar delimitação" class="bg-surface border border-divider rounded-panel p-md space-y-md">
+              <!-- Unified Precedence Banner (makes WhatsApp rule order explicit) -->
+              <div class="px-sm py-xs rounded-control bg-canvas border border-divider flex items-center justify-between gap-sm flex-wrap">
+                <div class="font-meta text-meta text-ink">
+                  <span class="font-label">Prioridade ativa:</span>
+                  <span>Bloqueios → Exceções → Raios</span>
+                </div>
+                <label class="inline-flex items-center gap-xs cursor-pointer font-meta text-meta text-primary">
+                  <input id="chk-bairros-override" type="checkbox" class="w-4 h-4 rounded text-primary">
+                  <span>Usar Bairros/CEP</span>
+                </label>
+              </div>
+
+              <!-- Method Tabs -->
+              <div class="grid grid-cols-3 gap-xs" role="tablist" aria-label="Método de delimitação">
+                <button type="button" role="tab" data-method="raios" class="method-tab min-h-[44px] px-sm py-xs rounded-control font-label text-label bg-primary-soft text-primary text-center">Raios (km)</button>
+                <button type="button" role="tab" data-method="desenho" class="method-tab min-h-[44px] px-sm py-xs rounded-control font-label text-label bg-surface text-ink border border-divider hover:bg-canvas text-center">Desenhar</button>
+                <button type="button" role="tab" data-method="bairros" class="method-tab min-h-[44px] px-sm py-xs rounded-control font-label text-label bg-surface text-ink border border-divider hover:bg-canvas text-center">Bairros / CEP</button>
+              </div>
+
+              <!-- MODE 1: Compact Accordion Concentric Rings (all bands + add button fit above fold!) -->
+              <div id="panel-method-raios" class="space-y-sm">
+                <div class="flex flex-wrap items-center gap-xs">
+                  <span class="font-meta text-meta text-muted mr-xs">Modelos:</span>
+                  <button type="button" data-preset="vizinhanca" class="preset-btn min-h-[44px] px-sm py-xs bg-canvas text-ink border border-divider rounded-control font-label text-label hover:bg-primary-soft hover:text-primary">Vizinhança (1,5/3)</button>
+                  <button type="button" data-preset="padrao" class="preset-btn min-h-[44px] px-sm py-xs bg-canvas text-ink border border-divider rounded-control font-label text-label hover:bg-primary-soft hover:text-primary">Padrão (3/6/9)</button>
+                  <button type="button" data-preset="amplo" class="preset-btn min-h-[44px] px-sm py-xs bg-canvas text-ink border border-divider rounded-control font-label text-label hover:bg-primary-soft hover:text-primary">Amplo (4/8/12)</button>
+                </div>
+
+                <!-- Accordion Band List -->
+                <div id="bands-editor-list" class="space-y-xs"></div>
+
+                <button type="button" id="btn-add-band" class="w-full min-h-[44px] px-md py-xs bg-surface text-primary border border-outline border-dashed rounded-control font-label text-label hover:bg-primary-soft inline-flex items-center justify-center gap-xs">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_circle_outline</span>
+                  <span>Adicionar faixa de distância</span>
+                </button>
+              </div>
+
+              <!-- MODE 2: Draw & Edit Polygons (draggable vertices + editable name/fee) -->
+              <div id="panel-method-desenho" class="hidden space-y-md">
+                <p class="font-meta text-meta text-muted">Desenhe no mapa ou <strong>arraste os pontos brancos</strong> de uma área existente para ajustar o contorno.</p>
+
+                <div id="draw-idle-controls" class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+                  <button type="button" id="btn-start-draw-block" class="min-h-[44px] px-md py-sm rounded-control border border-danger bg-danger-soft text-danger font-label text-label hover:opacity-90 flex items-center justify-center gap-xs">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">block</span>
+                    <span>+ Bloquear área</span>
+                  </button>
+                  <button type="button" id="btn-start-draw-zone" class="min-h-[44px] px-md py-sm rounded-control border border-primary bg-primary-soft text-primary font-label text-label hover:opacity-90 flex items-center justify-center gap-xs">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pentagon</span>
+                    <span>+ Zona especial</span>
+                  </button>
+                </div>
+
+                <div id="draw-active-box" class="hidden p-md rounded-control bg-attention-soft border border-attention/40 space-y-sm">
+                  <div class="flex items-center justify-between gap-sm">
+                    <span id="draw-mode-label" class="font-label text-label text-attention">Desenhando área</span>
+                    <span id="draw-points-count" class="font-data text-data text-attention tabular-nums">0 pontos</span>
+                  </div>
+                  <p class="font-meta text-meta text-ink">Clique no mapa para marcar cantos. Clique no ponto <strong>1</strong> ou em <strong>Concluir</strong> para fechar.</p>
+                  <div class="flex flex-wrap gap-xs">
+                    <button type="button" id="btn-draw-undo" class="min-h-[44px] px-sm py-xs bg-surface text-ink border border-outline rounded-control font-label text-label">Desfazer ponto</button>
+                    <button type="button" id="btn-draw-finish" disabled class="min-h-[44px] px-md py-xs bg-primary text-surface rounded-control font-label text-label disabled:opacity-50">Concluir área</button>
+                    <button type="button" id="btn-draw-cancel" class="min-h-[44px] px-sm py-xs bg-surface text-muted border border-divider rounded-control font-label text-label">Cancelar</button>
+                  </div>
+                </div>
+
+                <div class="space-y-xs">
+                  <span class="block font-label text-label text-ink">Regiões desenhadas (editáveis)</span>
+                  <ul id="polygons-list" class="divide-y divide-divider border border-divider rounded-control bg-canvas"></ul>
+                </div>
+              </div>
+
+              <!-- MODE 3: Neighborhoods / CEPs (inline fee edit + map pin placement + search integration) -->
+              <div id="panel-method-bairros" class="hidden space-y-md">
+                <p class="font-meta text-meta text-muted">Cadastre bairros ou prefixos de CEP com taxa própria, edição direta e posição no mapa.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-xs">
+                  <input id="input-add-bairro" type="text" placeholder="Ex.: Mooca ou 03104" class="sm:col-span-6 min-h-[44px] px-sm py-xs bg-surface text-ink border border-outline rounded-control font-body text-body">
+                  <input id="input-add-bairro-fee" type="text" value="8,90" aria-label="Taxa do bairro" class="sm:col-span-3 min-h-[44px] px-sm py-xs bg-surface text-ink border border-outline rounded-control font-data text-data">
+                  <button type="button" id="btn-add-bairro" class="sm:col-span-3 min-h-[44px] px-sm py-xs bg-primary text-surface rounded-control font-label text-label hover:bg-primary-hover">Incluir</button>
+                </div>
+                <div id="placing-bairro-banner" class="hidden p-sm rounded-control bg-primary-soft text-primary font-label text-label flex items-center justify-between gap-sm">
+                  <span id="placing-bairro-label">Clique no mapa para posicionar o bairro</span>
+                  <button type="button" id="btn-cancel-place-bairro" class="underline">Cancelar</button>
+                </div>
+                <ul id="bairros-list" class="divide-y divide-divider border border-divider rounded-control bg-surface"></ul>
+              </div>
+            </section>
+
+            <!-- Compact Audit History -->
+            <section aria-labelledby="heading-rule-history" class="bg-surface border border-divider rounded-panel p-md space-y-xs">
+              <h2 id="heading-rule-history" class="font-label text-label text-ink">Histórico publicado</h2>
+              <ul id="rule-history-list" class="space-y-xs font-meta text-meta text-muted"></ul>
+            </section>
+          </div>
+
+          <!-- RIGHT 7 COLS: Sync-Zoom & Pan Vector Map + Full Test Bar -->
+          <div id="col-map" class="hidden lg:block lg:col-span-7 space-y-md min-w-0">
+            <section aria-label="Mapa interativo e simulador de entrega" class="bg-surface border border-divider rounded-panel overflow-hidden">
+              <!-- Instant Test Toolbar -->
+              <div class="p-md border-b border-divider space-y-sm">
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-sm">
+                  <label class="flex-1 relative flex items-center">
+                    <span class="sr-only">Testar CEP, bairro ou endereço</span>
+                    <span class="material-symbols-outlined text-[20px] text-muted absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+                    <input id="input-test-address" list="test-address-suggestions" type="text" value="05435-020" placeholder="Digite CEP (8 dígitos), bairro ou clique no mapa…" class="w-full min-h-[44px] pl-10 pr-10 py-sm bg-surface text-ink border border-outline rounded-control font-body text-body placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none">
+                    <button type="button" id="btn-clear-test" aria-label="Limpar busca" class="absolute right-2 w-[32px] h-[32px] inline-flex items-center justify-center rounded-control text-muted hover:text-ink hover:bg-canvas"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span></button>
+                    <datalist id="test-address-suggestions"></datalist>
+                  </label>
+                  <label class="flex items-center gap-xs shrink-0">
+                    <span class="font-meta text-meta text-muted whitespace-nowrap">Pedido R$</span>
+                    <input id="input-test-order" type="text" value="50,00" aria-label="Valor do pedido para simular frete grátis ou mínimo" class="w-24 min-h-[44px] px-sm py-sm bg-surface text-ink border border-outline rounded-control font-data text-data text-right tabular-nums">
+                  </label>
+                  <button type="button" id="btn-run-test" class="min-h-[44px] px-md py-sm bg-surface text-ink border border-outline rounded-control font-label text-label hover:bg-canvas shrink-0">Testar</button>
+                  <button type="button" id="btn-center-store" class="min-h-[44px] px-sm py-sm bg-surface text-muted border border-divider rounded-control font-label text-label hover:bg-canvas shrink-0 inline-flex items-center justify-center gap-xs">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">my_location</span>
+                    <span class="hidden xl:inline">Loja</span>
+                  </button>
+                </div>
+                <p id="test-address-error" class="hidden font-meta text-meta text-danger">Informe os 8 dígitos do CEP (ex.: 05435-020) ou um bairro cadastrado.</p>
+
+                <div class="flex flex-wrap items-center gap-xs">
+                  <span class="font-meta text-meta text-muted mr-xs">Testar rápido:</span>
+                  <button type="button" data-test="centro" class="quick-test min-h-[44px] px-sm py-xs rounded-control bg-canvas border border-divider font-meta text-meta text-ink hover:bg-primary-soft">Centro (2,2 km)</button>
+                  <button type="button" data-test="pinheiros" class="quick-test min-h-[44px] px-sm py-xs rounded-control bg-canvas border border-divider font-meta text-meta text-ink hover:bg-primary-soft">05435-020 (4,5 km)</button>
+                  <button type="button" data-test="bloqueio" class="quick-test min-h-[44px] px-sm py-xs rounded-control bg-canvas border border-divider font-meta text-meta text-ink hover:bg-danger-soft">Área bloqueada</button>
+                  <button type="button" data-test="fora" class="quick-test min-h-[44px] px-sm py-xs rounded-control bg-canvas border border-divider font-meta text-meta text-ink hover:bg-danger-soft">10,5 km (fora)</button>
+                </div>
+              </div>
+
+              <!-- Live Test Result Strip -->
+              <div id="sim-result-box" class="px-md py-sm border-b border-divider bg-success-soft text-success flex flex-col gap-xs">
+                <div class="flex items-center gap-sm flex-wrap">
+                  <span id="sim-result-icon" class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">check_circle</span>
+                  <span id="sim-result-title" class="font-label text-label">Entrega disponível · Zona norte</span>
+                  <span id="sim-preview-tag" class="hidden px-sm py-xs rounded-badge bg-attention-soft text-attention font-label text-label">Prévia não salva</span>
+                </div>
+                <span id="sim-result-meta" class="font-data text-data tabular-nums">4,5 km · Taxa: R$ 9,90 · Mín. R$ 35,00 · Grátis ≥ R$ 120,00 · 35–50 min</span>
+              </div>
+
+              <!-- Interactive Pan + Synchronized Zoom Map -->
+              <div class="relative w-full h-[380px] sm:h-[520px] bg-[#EFECE4] overflow-hidden select-none">
+                <svg id="urban-map-svg" viewBox="0 0 760 520" preserveAspectRatio="xMidYMid slice" class="w-full h-full cursor-crosshair" aria-label="Mapa interativo da área de entrega">
+                  <defs>
+                    <pattern id="city-blocks" width="38" height="38" patternUnits="userSpaceOnUse">
+                      <rect width="38" height="38" fill="#EFECE4" />
+                      <path d="M 38 0 L 0 0 0 38" fill="none" stroke="#E2DFD5" stroke-width="1.2" />
+                    </pattern>
+                  </defs>
+                  <rect width="760" height="520" fill="#EFECE4" />
+
+                  <!-- Synchronized World Group: base streets + rings + polygons + pins ALL scale & pan together -->
+                  <g id="map-world">
+                    <rect x="-400" y="-400" width="1560" height="1320" fill="url(#city-blocks)" />
+
+                    <!-- Parks -->
+                    <path d="M 465 340 Q 520 320 555 365 Q 535 425 470 405 Z" fill="#DDE8DB" stroke="#C6D6C3" stroke-width="1" />
+                    <path d="M 95 250 Q 150 225 170 280 Q 130 315 90 290 Z" fill="#DDE8DB" stroke="#C6D6C3" stroke-width="1" />
+                    <text x="512" y="374" text-anchor="middle" fill="#506B54" font-size="13" font-family="Geist">Parque Ibirapuera</text>
+
+                    <!-- Rio Pinheiros & Marginal Barrier -->
+                    <path d="M 40 480 C 120 390 155 290 165 215 C 175 140 230 85 330 25" fill="none" stroke="#CBDCEB" stroke-width="18" stroke-linecap="round" />
+                    <path d="M 28 475 C 110 385 145 288 156 212 C 166 135 222 80 322 20" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="10 4" opacity="0.85" />
+                    <path d="M 52 485 C 132 395 166 294 176 218 C 186 144 240 90 340 30" fill="none" stroke="#FFFFFF" stroke-width="4" opacity="0.85" />
+
+                    <!-- Main Arterial Avenues -->
+                    <path d="M 110 310 L 680 185" fill="none" stroke="#FFFFFF" stroke-width="6" />
+                    <path d="M 110 310 L 680 185" fill="none" stroke="#E5D7B8" stroke-width="2" />
+                    <path d="M 320 60 L 420 470" fill="none" stroke="#FFFFFF" stroke-width="6" />
+                    <path d="M 320 60 L 420 470" fill="none" stroke="#E5D7B8" stroke-width="2" />
+                    <path d="M 240 160 L 620 330" fill="none" stroke="#FFFFFF" stroke-width="5" />
+                    <path d="M 150 220 L 430 245 L 610 110" fill="none" stroke="#FFFFFF" stroke-width="5" />
+
+                    <!-- Bridges across Marginal -->
+                    <path d="M 145 270 L 205 260" fill="none" stroke="#748087" stroke-width="4" stroke-linecap="round" />
+                    <path d="M 175 165 L 235 178" fill="none" stroke="#748087" stroke-width="4" stroke-linecap="round" />
+
+                    <!-- Neighborhood Labels (13-14px readable) -->
+                    <text x="380" y="232" text-anchor="middle" fill="#59636E" font-size="13" font-family="Geist" font-weight="600">Pinheiros</text>
+                    <text x="295" y="180" text-anchor="middle" fill="#59636E" font-size="13" font-family="Geist" font-weight="600">Vila Madalena</text>
+                    <text x="495" y="268" text-anchor="middle" fill="#59636E" font-size="13" font-family="Geist" font-weight="600">Jardins</text>
+                    <text x="425" y="130" text-anchor="middle" fill="#59636E" font-size="13" font-family="Geist" font-weight="600">Perdizes</text>
+                    <text x="585" y="145" text-anchor="middle" fill="#59636E" font-size="13" font-family="Geist" font-weight="600">Centro</text>
+                    <text x="510" y="68" text-anchor="middle" fill="#59636E" font-size="13" font-family="Geist" font-weight="600">Santana</text>
+                    <text x="125" y="345" text-anchor="middle" fill="#59636E" font-size="13" font-family="Geist" font-weight="600">Butantã</text>
+                    <text x="395" y="368" text-anchor="middle" fill="#59636E" font-size="13" font-family="Geist" font-weight="600">Itaim Bibi</text>
+                    <text x="160" y="128" transform="rotate(-58 160 128)" fill="#4D7396" font-size="12" font-family="Geist Mono">Marginal Pinheiros</text>
+
+                    <!-- Dynamic Delivery Layers -->
+                    <g id="map-layer-rings"></g>
+                    <g id="map-layer-bairros"></g>
+                    <g id="map-layer-polygons"></g>
+                    <g id="map-layer-drawing"></g>
+
+                    <!-- Store Origin Marker -->
+                    <g id="map-store-marker" transform="translate(380, 260)">
+                      <circle r="16" fill="#20252B" fill-opacity="0.12" />
+                      <circle r="8" fill="#20252B" stroke="#FFFFFF" stroke-width="2.5" />
+                      <rect x="-60" y="-36" width="120" height="22" rx="6" fill="#20252B" />
+                      <text x="0" y="-21" text-anchor="middle" fill="#FFFFFF" font-size="12" font-family="Geist" font-weight="600">Cantina do Bairro</text>
+                    </g>
+
+                    <!-- Tested Customer Pin -->
+                    <g id="map-layer-pin"></g>
+                  </g>
+                </svg>
+
+                <!-- Map Zoom Controls -->
+                <div class="absolute top-3 left-3 z-20 flex flex-col bg-surface border border-divider rounded-control shadow-sm overflow-hidden">
+                  <button type="button" id="btn-zoom-in" aria-label="Aproximar mapa" class="w-[44px] h-[44px] flex items-center justify-center text-ink hover:bg-canvas border-b border-divider font-label text-body">+</button>
+                  <button type="button" id="btn-zoom-out" aria-label="Afastar mapa" class="w-[44px] h-[44px] flex items-center justify-center text-ink hover:bg-canvas font-label text-body">−</button>
+                </div>
+
+                <!-- Map Hint Pill -->
+                <div class="pointer-events-none absolute bottom-3 left-3 z-20 px-sm py-xs rounded-control bg-surface/95 border border-divider font-meta text-meta text-ink shadow-sm">
+                  <span id="map-hint-text">Clique em uma rua para testar ou arraste para mover o mapa</span>
+                </div>
+              </div>
+
+              <!-- Dynamic Map Legend -->
+              <div id="map-legend" class="px-md py-sm border-t border-divider bg-canvas flex flex-wrap items-center gap-md font-meta text-meta text-ink"></div>
+            </section>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'entregai_ops_v2';
+      var CENTER_X = 380;
+      var CENTER_Y = 260;
+      var BASE_PX_PER_KM = 23;
+      var RING_COLORS = ['#2457B8', '#286B50', '#8B5B11', '#59636E'];
+
+      var zoomScale = 1.0;
+      var panX = 0;
+      var panY = 0;
+
+      function defaultFreight() {
+        return {
+          bairrosOverrideActive: false,
+          freightBands: [
+            { id: 'b1', name: 'Centro expandido', maxKm: 3.0, fee: 5.90, minOrder: 25.00, freeAbove: 0, eta: '25–35 min' },
+            { id: 'b2', name: 'Zona norte', maxKm: 6.0, fee: 9.90, minOrder: 35.00, freeAbove: 120.00, eta: '35–50 min' },
+            { id: 'b3', name: 'Área estendida', maxKm: 9.0, fee: 14.90, minOrder: 50.00, freeAbove: 0, eta: '50–70 min' }
+          ],
+          polygons: [
+            {
+              id: 'p1',
+              name: 'Marginal / Ponte',
+              kind: 'block',
+              fee: 0,
+              eta: '30–45 min',
+              active: true,
+              pts: [[-9.2, -3.5], [-5.6, -4.4], [-5.2, 1.2], [-8.8, 2.0]]
+            }
+          ],
+          bairros: [
+            { id: 'n1', name: 'Pinheiros', fee: 7.90, blocked: false, dx: 0.2, dy: 2.3 },
+            { id: 'n2', name: 'Vila Madalena', fee: 8.90, blocked: false, dx: -2.2, dy: -4.8 },
+            { id: 'n3', name: 'Jardins', fee: 9.90, blocked: false, dx: 5.2, dy: 0.6 },
+            { id: 'n4', name: 'Marginal (Trecho)', fee: 0, blocked: true, dx: -8.2, dy: -2.0 }
+          ],
+          freightHistory: ['18h05 · Ana Paula ativou tabela padrão do turno (3 faixas).']
+        };
+      }
+
+      function loadRoot() {
+        try { var r = localStorage.getItem(STORAGE_KEY); if (r) return JSON.parse(r); } catch (e) {}
+        return {};
+      }
+      function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+      var root = loadRoot();
+      var def = defaultFreight();
+      var published = {
+        bairrosOverrideActive: root.bairrosOverrideActive !== undefined ? root.bairrosOverrideActive : def.bairrosOverrideActive,
+        freightBands: root.freightBands || def.freightBands,
+        polygons: root.polygons || def.polygons,
+        bairros: root.bairros || def.bairros,
+        freightHistory: root.freightHistory || def.freightHistory
+      };
+      var draft = clone(published);
+      var hasChanges = false;
+
+      var params = new URLSearchParams(window.location.search);
+      var initialMethod = params.get('modo') || document.body.getAttribute('data-initial-method') || 'raios';
+      var activeMethod = initialMethod;
+      if (activeMethod === 'bairros') { draft.bairrosOverrideActive = true; published.bairrosOverrideActive = true; }
+
+      var expandedBandId = draft.freightBands[1] ? draft.freightBands[1].id : draft.freightBands[0].id;
+      var drawMode = null;
+      var drawPoints = [];
+      var drawHoverKm = null;
+      var placingBairroId = null;
+      var draggingVertex = null; // { polyId, ptIdx }
+      var draggingBairroId = null;
+      var panning = null; // { startClientX, startClientY, origPanX, origPanY, moved }
+
+      var testPoint = { dx: 4.0, dy: 2.1, label: '05435-020' };
+      if (activeMethod === 'desenho') {
+        testPoint = { dx: -7.0, dy: -1.2, label: 'Área bloqueada (Marginal)' };
+        document.getElementById('input-test-address').value = 'Área bloqueada (Marginal)';
+      } else if (activeMethod === 'bairros') {
+        testPoint = { dx: 1.8, dy: 1.4, label: 'Pinheiros' };
+        document.getElementById('input-test-address').value = 'Pinheiros';
+      }
+
+      var sidebar = document.getElementById('app-sidebar');
+      var backdrop = document.getElementById('mobile-nav-backdrop');
+      document.getElementById('open-mobile-nav').addEventListener('click', function () { sidebar.classList.remove('-translate-x-full'); backdrop.classList.remove('hidden'); });
+      function closeNav() { sidebar.classList.add('-translate-x-full'); backdrop.classList.add('hidden'); }
+      document.getElementById('close-mobile-nav').addEventListener('click', closeNav);
+      backdrop.addEventListener('click', closeNav);
+
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function fmtBRL(v) { return 'R$ ' + Number(v || 0).toFixed(2).replace('.', ','); }
+      function parseBRL(s) { return parseFloat(String(s).replace(/[^\d,\.]/g, '').replace(',', '.')) || 0; }
+      function kmToWorld(dx, dy) { return [CENTER_X + dx * BASE_PX_PER_KM, CENTER_Y + dy * BASE_PX_PER_KM]; }
+      function screenToKm(clientX, clientY) {
+        var svg = document.getElementById('urban-map-svg');
+        var rect = svg.getBoundingClientRect();
+        var sx = ((clientX - rect.left) / rect.width) * 760;
+        var sy = ((clientY - rect.top) / rect.height) * 520;
+        // Invert: sx = CENTER_X + panX + (wx - CENTER_X) * zoomScale
+        var wx = CENTER_X + (sx - CENTER_X - panX) / zoomScale;
+        var wy = CENTER_Y + (sy - CENTER_Y - panY) / zoomScale;
+        return [(wx - CENTER_X) / BASE_PX_PER_KM, (wy - CENTER_Y) / BASE_PX_PER_KM];
+      }
+
+      function pointInPoly(pt, poly) {
+        var x = pt[0], y = pt[1], inside = false;
+        for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+          var xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
+          var intersect = ((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi + 1e-12) + xi);
+          if (intersect) inside = !inside;
+        }
+        return inside;
+      }
+
+      // Unified single precedence rule (works identically regardless of active tab!)
+      function evaluatePoint(dx, dy, customLabel, orderValue) {
+        var km = Math.sqrt(dx * dx + dy * dy);
+        var ord = Number(orderValue || 0);
+        // 1. Blocked & special polygons
+        for (var i = 0; i < draft.polygons.length; i++) {
+          var p = draft.polygons[i];
+          if (p.active && p.pts.length >= 3 && pointInPoly([dx, dy], p.pts)) {
+            if (p.kind === 'block') return { ok: false, kind: 'blocked', title: 'Não entrega · Área bloqueada (' + p.name + ')', meta: km.toFixed(1).replace('.', ',') + ' km · Excluída por polígono' };
+            return { ok: true, kind: 'ok', title: 'Entrega disponível · Zona especial (' + p.name + ')', meta: km.toFixed(1).replace('.', ',') + ' km · Taxa: ' + fmtBRL(p.fee) + ' · ' + (p.eta || '30–45 min') };
+          }
+        }
+        // 2. Neighborhood / CEP exceptions (when enabled — matches typed label OR nearby map pin)
+        if (draft.bairrosOverrideActive) {
+          var bMatch = null;
+          if (customLabel) {
+            var low = customLabel.toLowerCase();
+            bMatch = draft.bairros.find(function (b) { return low.indexOf(b.name.toLowerCase()) !== -1; });
+          }
+          if (!bMatch) {
+            bMatch = draft.bairros.find(function (b) {
+              return Math.hypot(dx - (b.dx || 0), dy - (b.dy || 0)) <= 1.2;
+            });
+          }
+          if (bMatch && bMatch.blocked) return { ok: false, kind: 'blocked', title: 'Não entrega · Bairro bloqueado (' + bMatch.name + ')', meta: km.toFixed(1).replace('.', ',') + ' km · Região não atendida' };
+          if (bMatch) return { ok: true, kind: 'ok', title: 'Entrega disponível · Bairro ' + bMatch.name, meta: km.toFixed(1).replace('.', ',') + ' km · Taxa fixa: ' + fmtBRL(bMatch.fee) + ' · 30–45 min' };
+        }
+        // 3. Distance bands sorted ascending
+        var sorted = draft.freightBands.slice().sort(function (a, b) { return a.maxKm - b.maxKm; });
+        for (var j = 0; j < sorted.length; j++) {
+          var band = sorted[j];
+          if (km <= band.maxKm) {
+            if (ord > 0 && band.minOrder > 0 && ord < band.minOrder) {
+              return { ok: false, kind: 'min', title: 'Pedido mínimo não atingido · ' + band.name, meta: km.toFixed(1).replace('.', ',') + ' km · Mín. ' + fmtBRL(band.minOrder) + ' (faltam ' + fmtBRL(band.minOrder - ord) + ')' };
+            }
+            var isFree = ord > 0 && band.freeAbove > 0 && ord >= band.freeAbove;
+            var feeTxt = isFree ? ('Grátis (≥ ' + fmtBRL(band.freeAbove) + ')') : fmtBRL(band.fee);
+            var minTxt = band.minOrder ? (' · Mín. ' + fmtBRL(band.minOrder)) : '';
+            var freeTxt = (!isFree && band.freeAbove > 0) ? (' · Grátis ≥ ' + fmtBRL(band.freeAbove)) : '';
+            return { ok: true, kind: 'ok', title: 'Entrega disponível · ' + band.name, meta: km.toFixed(1).replace('.', ',') + ' km · Taxa: ' + feeTxt + minTxt + freeTxt + ' · ' + band.eta };
+          }
+        }
+        var maxR = sorted.length ? sorted[sorted.length - 1].maxKm : 9;
+        return { ok: false, kind: 'out', title: 'Fora da área ativa', meta: km.toFixed(1).replace('.', ',') + ' km · Acima de ' + String(maxR).replace('.', ',') + ' km' };
+      }
+
+      function computeDraftDiff() {
+        var diffs = [];
+        if (JSON.stringify(draft.freightBands) !== JSON.stringify(published.freightBands)) diffs.push('faixas');
+        if (JSON.stringify(draft.polygons) !== JSON.stringify(published.polygons)) diffs.push('áreas desenhadas');
+        if (JSON.stringify(draft.bairros) !== JSON.stringify(published.bairros)) diffs.push('bairros/CEP');
+        if (draft.bairrosOverrideActive !== published.bairrosOverrideActive) diffs.push('prioridade');
+        return diffs.length ? ('Pendente: ' + diffs.join(', ')) : '';
+      }
+
+      function markChanged() {
+        hasChanges = JSON.stringify(draft) !== JSON.stringify(published);
+        var btnPub = document.getElementById('btn-publish-rules');
+        var lblPub = document.getElementById('btn-publish-label');
+        var btnDisc = document.getElementById('btn-discard-draft');
+        var chip = document.getElementById('publish-status-chip');
+        var diffEl = document.getElementById('draft-diff-summary');
+        btnPub.disabled = !hasChanges;
+        lblPub.textContent = hasChanges ? 'Salvar e publicar' : 'Tudo salvo';
+        btnDisc.classList.toggle('hidden', !hasChanges);
+        var diffTxt = hasChanges ? computeDraftDiff() : '';
+        diffEl.textContent = diffTxt;
+        diffEl.classList.toggle('hidden', !diffTxt);
+        chip.textContent = hasChanges ? 'Prévia não publicada' : 'Publicado no turno';
+        chip.className = 'inline-flex items-center px-sm py-xs rounded-badge font-label text-label whitespace-nowrap ' +
+          (hasChanges ? 'bg-attention-soft text-attention' : 'bg-success-soft text-success');
+        document.getElementById('chk-bairros-override').checked = !!draft.bairrosOverrideActive;
+        renderSuggestions();
+        renderSimulation();
+      }
+
+      function renderMap() {
+        // Synchronized zoom & pan transform applied to the ENTIRE urban world + layers!
+        var world = document.getElementById('map-world');
+        world.setAttribute('transform', 'translate(' + (CENTER_X + panX) + ',' + (CENTER_Y + panY) + ') scale(' + zoomScale + ') translate(' + (-CENTER_X) + ',' + (-CENTER_Y) + ')');
+
+        var sorted = draft.freightBands.slice().sort(function (a, b) { return a.maxKm - b.maxKm; });
+        var ringsHtml = '';
+        var ringOpacity = draft.bairrosOverrideActive && activeMethod === 'bairros' ? 0.35 : 1;
+        for (var i = sorted.length - 1; i >= 0; i--) {
+          var b = sorted[i];
+          var rPx = b.maxKm * BASE_PX_PER_KM;
+          var col = RING_COLORS[i % RING_COLORS.length];
+          ringsHtml += '<circle cx="' + CENTER_X + '" cy="' + CENTER_Y + '" r="' + rPx + '" fill="' + col + '" fill-opacity="' + (activeMethod === 'bairros' ? '0.03' : '0.08') + '" stroke="' + col + '" stroke-width="2" stroke-opacity="' + ringOpacity + '" />';
+          if (activeMethod !== 'bairros') {
+            ringsHtml += '<rect x="' + (CENTER_X - 36) + '" y="' + (CENTER_Y - rPx - 11) + '" width="72" height="22" rx="4" fill="#FFFFFF" stroke="' + col + '" stroke-width="1" />' +
+              '<text x="' + CENTER_X + '" y="' + (CENTER_Y - rPx + 4) + '" text-anchor="middle" fill="' + col + '" font-size="12" font-family="Geist Mono" font-weight="600">' + String(b.maxKm).replace('.', ',') + ' km</text>';
+          }
+        }
+        document.getElementById('map-layer-rings').innerHTML = ringsHtml;
+
+        // Bairros badges (draggable + clickable + pin anchor dot)
+        var bairrosHtml = '';
+        if (draft.bairrosOverrideActive || activeMethod === 'bairros') {
+          bairrosHtml = draft.bairros.map(function (b) {
+            var p = kmToWorld(b.dx || 1.5, b.dy || 1.5);
+            var bg = b.blocked ? '#F8E9E5' : '#E8F3EC';
+            var fg = b.blocked ? '#A3483D' : '#286B50';
+            var txt = esc(b.name) + ' · ' + (b.blocked ? 'Bloqueado' : fmtBRL(b.fee));
+            var w = Math.max(116, txt.length * 7.2 + 18);
+            return '<g class="svg-bairro-badge" data-bairro-id="' + b.id + '" transform="translate(' + p[0] + ',' + p[1] + ')">' +
+              '<circle cx="0" cy="14" r="4" fill="' + fg + '" stroke="#FFFFFF" stroke-width="1.5" />' +
+              '<rect x="' + (-w / 2) + '" y="-14" width="' + w + '" height="24" rx="6" fill="' + bg + '" stroke="' + fg + '" stroke-width="1.2" />' +
+              '<text x="0" y="2" text-anchor="middle" fill="' + fg + '" font-size="12" font-family="Geist" font-weight="600">' + txt + '</text>' +
+              '</g>';
+          }).join('');
+        }
+        document.getElementById('map-layer-bairros').innerHTML = bairrosHtml;
+
+        // Polygons + draggable vertex handles + midpoint insert handles in desenho mode
+        var polysHtml = draft.polygons.filter(function (p) { return p.active && p.pts.length >= 3; }).map(function (p) {
+          var isBlock = p.kind === 'block';
+          var c = isBlock ? '#A3483D' : '#2457B8';
+          var ptsArr = p.pts.map(function (pt) { return kmToWorld(pt[0], pt[1]); });
+          var ptsStr = ptsArr.map(function (xy) { return xy[0].toFixed(1) + ',' + xy[1].toFixed(1); }).join(' ');
+          var cx = ptsArr.reduce(function (s, xy) { return s + xy[0]; }, 0) / ptsArr.length;
+          var minY = ptsArr.reduce(function (m, xy) { return Math.min(m, xy[1]); }, 9999);
+          var midHandles = activeMethod === 'desenho' ? ptsArr.map(function (xy, idx) {
+            var next = ptsArr[(idx + 1) % ptsArr.length];
+            var mx = (xy[0] + next[0]) / 2;
+            var my = (xy[1] + next[1]) / 2;
+            return '<circle class="svg-mid-handle" data-poly-id="' + p.id + '" data-edge-idx="' + idx + '" cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" r="5" fill="#FFFFFF" stroke="' + c + '" stroke-width="1.5" stroke-dasharray="2 2" />';
+          }).join('') : '';
+          var handles = activeMethod === 'desenho' ? ptsArr.map(function (xy, idx) {
+            return '<circle class="svg-handle" data-poly-id="' + p.id + '" data-pt-idx="' + idx + '" cx="' + xy[0] + '" cy="' + xy[1] + '" r="7" fill="#FFFFFF" stroke="' + c + '" stroke-width="2.5" />';
+          }).join('') : '';
+          var lblText = esc(p.name) + (isBlock ? '' : (' · ' + fmtBRL(p.fee)));
+          var lblW = Math.max(120, lblText.length * 7.2 + 16);
+          var lblHtml = activeMethod === 'bairros' ? '' :
+            '<rect x="' + (cx - lblW / 2) + '" y="' + (minY - 28) + '" width="' + lblW + '" height="22" rx="4" fill="' + c + '" />' +
+            '<text x="' + cx + '" y="' + (minY - 13) + '" text-anchor="middle" fill="#FFFFFF" font-size="12" font-family="Geist" font-weight="600">' + lblText + '</text>';
+          return '<polygon points="' + ptsStr + '" fill="' + c + '" fill-opacity="' + (activeMethod === 'bairros' ? '0.08' : '0.20') + '" stroke="' + c + '" stroke-width="2.2" ' + (isBlock ? 'stroke-dasharray="6 4"' : '') + ' />' +
+            lblHtml + midHandles + handles;
+        }).join('');
+        document.getElementById('map-layer-polygons').innerHTML = polysHtml;
+
+        // Active drawing preview + dashed rubber-band line to cursor
+        var drawHtml = '';
+        if (drawMode && drawPoints.length > 0) {
+          var dc = drawMode === 'block' ? '#A3483D' : '#2457B8';
+          var dArr = drawPoints.map(function (pt) { return kmToWorld(pt[0], pt[1]); });
+          var dStr = dArr.map(function (xy) { return xy[0].toFixed(1) + ',' + xy[1].toFixed(1); }).join(' ');
+          drawHtml += '<polyline points="' + dStr + '" fill="' + dc + '" fill-opacity="0.14" stroke="' + dc + '" stroke-width="2.5" stroke-dasharray="5 4" />';
+          if (drawHoverKm) {
+            var lastXY = dArr[dArr.length - 1];
+            var hovXY = kmToWorld(drawHoverKm[0], drawHoverKm[1]);
+            drawHtml += '<line x1="' + lastXY[0].toFixed(1) + '" y1="' + lastXY[1].toFixed(1) + '" x2="' + hovXY[0].toFixed(1) + '" y2="' + hovXY[1].toFixed(1) + '" stroke="' + dc + '" stroke-width="1.8" stroke-dasharray="3 3" opacity="0.75" />';
+          }
+          drawHtml += dArr.map(function (xy, idx) {
+            var snapRing = (idx === 0 && drawPoints.length >= 3 && drawHoverKm && Math.hypot((drawHoverKm[0] - drawPoints[0][0]) * BASE_PX_PER_KM, (drawHoverKm[1] - drawPoints[0][1]) * BASE_PX_PER_KM) < 18);
+            return (snapRing ? '<circle cx="' + xy[0] + '" cy="' + xy[1] + '" r="13" fill="none" stroke="' + dc + '" stroke-width="2" />' : '') +
+              '<circle cx="' + xy[0] + '" cy="' + xy[1] + '" r="8" fill="' + dc + '" stroke="#FFFFFF" stroke-width="2" />' +
+              '<text x="' + xy[0] + '" y="' + (xy[1] + 4) + '" text-anchor="middle" fill="#FFFFFF" font-size="11" font-family="Geist Mono" font-weight="600">' + (idx + 1) + '</text>';
+          }).join('');
+        }
+        document.getElementById('map-layer-drawing').innerHTML = drawHtml;
+
+        // Tested Pin + Measurement Line
+        var orderVal = parseBRL(document.getElementById('input-test-order').value);
+        var pinXY = kmToWorld(testPoint.dx, testPoint.dy);
+        var res = evaluatePoint(testPoint.dx, testPoint.dy, testPoint.label, orderVal);
+        var pinColor = res.ok ? '#286B50' : '#A3483D';
+        var kmVal = Math.sqrt(testPoint.dx * testPoint.dx + testPoint.dy * testPoint.dy).toFixed(1).replace('.', ',') + ' km';
+        var midX = (CENTER_X + pinXY[0]) / 2;
+        var midY = (CENTER_Y + pinXY[1]) / 2;
+        document.getElementById('map-layer-pin').innerHTML =
+          '<line x1="' + CENTER_X + '" y1="' + CENTER_Y + '" x2="' + pinXY[0] + '" y2="' + pinXY[1] + '" stroke="' + pinColor + '" stroke-width="2" stroke-dasharray="5 4" />' +
+          '<rect x="' + (midX - 30) + '" y="' + (midY - 11) + '" width="60" height="22" rx="4" fill="#FFFFFF" stroke="' + pinColor + '" stroke-width="1" />' +
+          '<text x="' + midX + '" y="' + (midY + 4) + '" text-anchor="middle" fill="' + pinColor + '" font-size="12" font-family="Geist Mono" font-weight="600">' + kmVal + '</text>' +
+          '<circle cx="' + pinXY[0] + '" cy="' + pinXY[1] + '" r="9" fill="' + pinColor + '" stroke="#FFFFFF" stroke-width="2.5" />';
+
+        // Legend
+        var leg = sorted.map(function (b, idx) {
+          var col = RING_COLORS[idx % RING_COLORS.length];
+          return '<span class="inline-flex items-center gap-xs"><span class="w-3 h-3 rounded-full inline-block" style="background:' + col + '"></span><span>' + b.name + ' (≤ ' + String(b.maxKm).replace('.', ',') + ' km · ' + fmtBRL(b.fee) + ')</span></span>';
+        });
+        if (draft.polygons.some(function (p) { return p.active && p.kind === 'block'; })) {
+          leg.push('<span class="inline-flex items-center gap-xs"><span class="w-3 h-3 rounded-badge inline-block bg-danger"></span><span>Área bloqueada</span></span>');
+        }
+        document.getElementById('map-legend').innerHTML = leg.join('');
+      }
+
+      function renderSimulation() {
+        var orderVal = parseBRL(document.getElementById('input-test-order').value);
+        var res = evaluatePoint(testPoint.dx, testPoint.dy, testPoint.label, orderVal);
+        var box = document.getElementById('sim-result-box');
+        var icon = document.getElementById('sim-result-icon');
+        document.getElementById('sim-preview-tag').classList.toggle('hidden', !hasChanges);
+        if (res.ok) {
+          box.className = 'px-md py-sm border-b border-divider bg-success-soft text-success flex flex-col gap-xs';
+          icon.textContent = 'check_circle';
+        } else {
+          box.className = 'px-md py-sm border-b border-divider bg-danger-soft text-danger flex flex-col gap-xs';
+          icon.textContent = 'cancel';
+        }
+        document.getElementById('sim-result-title').textContent = res.title;
+        document.getElementById('sim-result-meta').textContent = res.meta;
+      }
+
+      function renderBandsEditor() {
+        var sorted = draft.freightBands.slice().sort(function (a, b) { return a.maxKm - b.maxKm; });
+        draft.freightBands = sorted;
+        var list = document.getElementById('bands-editor-list');
+
+        list.innerHTML = sorted.map(function (b, idx) {
+          var col = RING_COLORS[idx % RING_COLORS.length];
+          var prevKm = idx === 0 ? 0 : sorted[idx - 1].maxKm;
+          var minSlider = idx === 0 ? 0.5 : +(prevKm + 0.5).toFixed(1);
+          var maxSlider = idx < sorted.length - 1 ? +(sorted[idx + 1].maxKm - 0.5).toFixed(1) : 15;
+          var rangeLabel = String(prevKm).replace('.', ',') + '–' + String(b.maxKm).replace('.', ',') + ' km';
+          var isExpanded = expandedBandId === b.id;
+          var orig = published.freightBands.find(function (x) { return x.id === b.id; });
+          var changedNote = (orig && orig.fee !== b.fee) ? (' (era ' + fmtBRL(orig.fee) + ')') : '';
+
+          if (!isExpanded) {
+            return '<button type="button" data-band-expand="' + b.id + '" class="w-full text-left px-md py-sm min-h-[52px] rounded-control border border-divider bg-canvas hover:bg-primary-soft/40 flex items-center justify-between gap-sm">' +
+              '<div class="flex items-center gap-sm min-w-0">' +
+                '<span class="w-3.5 h-3.5 rounded-full shrink-0" style="background:' + col + '"></span>' +
+                '<div class="min-w-0">' +
+                  '<span class="font-label text-label text-ink block truncate">' + esc(b.name) + '</span>' +
+                  '<span class="font-meta text-meta text-muted">' + rangeLabel + ' · Mín. ' + fmtBRL(b.minOrder || 0) + (b.freeAbove > 0 ? (' · Grátis ≥ ' + fmtBRL(b.freeAbove)) : '') + ' · ' + b.eta + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="flex items-center gap-sm shrink-0">' +
+                '<span class="font-data text-data text-ink font-semibold tabular-nums">' + fmtBRL(b.fee) + '</span>' +
+                '<span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">expand_more</span>' +
+              '</div>' +
+            '</button>';
+          }
+
+          return '<div class="p-md rounded-control border-2 border-primary/40 bg-canvas space-y-sm">' +
+            '<div class="flex items-center justify-between gap-sm">' +
+              '<div class="flex items-center gap-sm flex-1 min-w-0">' +
+                '<span class="w-3.5 h-3.5 rounded-full shrink-0" style="background:' + col + '"></span>' +
+                '<input type="text" data-band-name="' + b.id + '" value="' + esc(b.name) + '" aria-label="Nome da faixa" class="w-full min-h-[44px] px-sm py-xs bg-surface text-ink border border-divider rounded-control font-label text-label">' +
+              '</div>' +
+              (sorted.length > 1 ? '<button type="button" data-band-rm="' + b.id + '" aria-label="Remover faixa" class="w-[44px] h-[44px] inline-flex items-center justify-center rounded-control text-muted hover:text-danger hover:bg-danger-soft"><span class="material-symbols-outlined text-[20px]">delete</span></button>' : '') +
+            '</div>' +
+            '<div class="space-y-xs">' +
+              '<div class="flex items-center justify-between font-meta text-meta"><span class="text-muted">Intervalo sem sobreposição</span><span class="font-data text-ink font-semibold tabular-nums">De ' + rangeLabel + '</span></div>' +
+              '<div class="flex items-center gap-xs">' +
+                '<button type="button" data-km-step="-0.5" data-min="' + minSlider + '" data-max="' + maxSlider + '" data-band-id="' + b.id + '" aria-label="Diminuir raio" class="w-[44px] h-[44px] bg-surface border border-outline rounded-control font-label text-label hover:bg-canvas shrink-0">-</button>' +
+                '<input type="range" min="' + minSlider + '" max="' + maxSlider + '" step="0.5" value="' + b.maxKm + '" data-band-range="' + b.id + '" aria-label="Raio da faixa" class="flex-1 h-2 rounded-lg cursor-pointer">' +
+                '<button type="button" data-km-step="0.5" data-min="' + minSlider + '" data-max="' + maxSlider + '" data-band-id="' + b.id + '" aria-label="Aumentar raio" class="w-[44px] h-[44px] bg-surface border border-outline rounded-control font-label text-label hover:bg-canvas shrink-0">+</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="grid grid-cols-2 sm:grid-cols-4 gap-xs">' +
+              '<label class="flex flex-col gap-xs"><span class="font-meta text-meta text-muted">Taxa (R$)<span class="text-attention">' + changedNote + '</span></span><input type="text" data-band-fee="' + b.id + '" value="' + b.fee.toFixed(2).replace('.', ',') + '" class="min-h-[44px] px-sm py-xs bg-surface text-ink border border-outline rounded-control font-data text-data tabular-nums"></label>' +
+              '<label class="flex flex-col gap-xs"><span class="font-meta text-meta text-muted">Ped. mín.</span><input type="text" data-band-min="' + b.id + '" value="' + Number(b.minOrder || 0).toFixed(2).replace('.', ',') + '" class="min-h-[44px] px-sm py-xs bg-surface text-ink border border-outline rounded-control font-data text-data tabular-nums"></label>' +
+              '<label class="flex flex-col gap-xs"><span class="font-meta text-meta text-muted">Grátis ≥</span><input type="text" data-band-free="' + b.id + '" value="' + Number(b.freeAbove || 0).toFixed(2).replace('.', ',') + '" class="min-h-[44px] px-sm py-xs bg-surface text-ink border border-outline rounded-control font-data text-data tabular-nums"></label>' +
+              '<label class="flex flex-col gap-xs"><span class="font-meta text-meta text-muted">Prazo</span><input type="text" data-band-eta="' + b.id + '" value="' + b.eta + '" class="min-h-[44px] px-sm py-xs bg-surface text-ink border border-outline rounded-control font-data text-data"></label>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        list.querySelectorAll('[data-band-expand]').forEach(function (btn) {
+          btn.addEventListener('click', function () { expandedBandId = this.getAttribute('data-band-expand'); renderBandsEditor(); });
+        });
+        list.querySelectorAll('[data-band-name]').forEach(function (inp) {
+          inp.addEventListener('input', function () { var b = draft.freightBands.find(function (x) { return x.id === this.getAttribute('data-band-name'); }.bind(this)); if (b) { b.name = this.value; markChanged(); renderMap(); } });
+        });
+        list.querySelectorAll('[data-band-range]').forEach(function (rng) {
+          rng.addEventListener('input', function () { var b = draft.freightBands.find(function (x) { return x.id === this.getAttribute('data-band-range'); }.bind(this)); if (b) { b.maxKm = parseFloat(this.value); renderBandsEditor(); markChanged(); renderMap(); } });
+        });
+        list.querySelectorAll('[data-km-step]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = this.getAttribute('data-band-id');
+            var step = parseFloat(this.getAttribute('data-km-step'));
+            var mn = parseFloat(this.getAttribute('data-min'));
+            var mx = parseFloat(this.getAttribute('data-max'));
+            var b = draft.freightBands.find(function (x) { return x.id === id; });
+            if (b) { b.maxKm = Math.max(mn, Math.min(mx, +(b.maxKm + step).toFixed(1))); renderBandsEditor(); markChanged(); renderMap(); }
+          });
+        });
+        list.querySelectorAll('[data-band-fee]').forEach(function (inp) {
+          inp.addEventListener('input', function () { var b = draft.freightBands.find(function (x) { return x.id === this.getAttribute('data-band-fee'); }.bind(this)); if (b) { b.fee = parseBRL(this.value); markChanged(); renderMap(); } });
+        });
+        list.querySelectorAll('[data-band-min]').forEach(function (inp) {
+          inp.addEventListener('input', function () { var b = draft.freightBands.find(function (x) { return x.id === this.getAttribute('data-band-min'); }.bind(this)); if (b) { b.minOrder = parseBRL(this.value); markChanged(); } });
+        });
+        list.querySelectorAll('[data-band-free]').forEach(function (inp) {
+          inp.addEventListener('input', function () { var b = draft.freightBands.find(function (x) { return x.id === this.getAttribute('data-band-free'); }.bind(this)); if (b) { b.freeAbove = parseBRL(this.value); markChanged(); } });
+        });
+        list.querySelectorAll('[data-band-eta]').forEach(function (inp) {
+          inp.addEventListener('input', function () { var b = draft.freightBands.find(function (x) { return x.id === this.getAttribute('data-band-eta'); }.bind(this)); if (b) { b.eta = this.value; markChanged(); } });
+        });
+        list.querySelectorAll('[data-band-rm]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = this.getAttribute('data-band-rm');
+            draft.freightBands = draft.freightBands.filter(function (x) { return x.id !== id; });
+            expandedBandId = draft.freightBands[0].id;
+            renderBandsEditor(); markChanged(); renderMap();
+          });
+        });
+      }
+
+      function renderDrawAssistant() {
+        var isDrawing = drawMode !== null;
+        document.getElementById('draw-idle-controls').classList.toggle('hidden', isDrawing);
+        document.getElementById('draw-active-box').classList.toggle('hidden', !isDrawing);
+        document.getElementById('draw-mode-label').textContent = drawMode === 'block' ? 'Desenhando área bloqueada' : 'Desenhando zona especial';
+        document.getElementById('draw-points-count').textContent = drawPoints.length + ' ponto(s)';
+        document.getElementById('btn-draw-finish').disabled = drawPoints.length < 3;
+        document.getElementById('map-hint-text').textContent = isDrawing
+          ? 'Clique no mapa para marcar cantos (ou no ponto 1 para fechar)'
+          : (activeMethod === 'desenho' ? 'Arraste os pontos brancos, clique no meio da linha para criar canto ou 2x para remover' : 'Clique no mapa para testar ou arraste selos de bairro');
+
+        var ul = document.getElementById('polygons-list');
+        if (draft.polygons.length === 0) {
+          ul.innerHTML = '<li class="p-md font-meta text-meta text-muted text-center">Nenhuma área desenhada ainda.</li>';
+        } else {
+          ul.innerHTML = draft.polygons.map(function (p) {
+            return '<li class="p-sm space-y-xs">' +
+              '<div class="flex items-center justify-between gap-xs">' +
+                '<input type="text" data-poly-name="' + p.id + '" value="' + esc(p.name) + '" aria-label="Nome da área" class="flex-1 min-h-[44px] px-sm py-xs bg-surface border border-divider rounded-control font-label text-label text-ink">' +
+                '<button type="button" data-poly-focus="' + p.id + '" aria-label="Focar no mapa" class="w-[44px] h-[44px] inline-flex items-center justify-center bg-surface border border-divider rounded-control text-muted hover:text-primary shrink-0"><span class="material-symbols-outlined text-[18px]">center_focus_strong</span></button>' +
+                '<button type="button" data-poly-toggle="' + p.id + '" class="min-h-[44px] px-sm py-xs bg-surface border border-divider rounded-control font-label text-label shrink-0">' + (p.active ? 'Ativa' : 'Pausada') + '</button>' +
+                '<button type="button" data-poly-rm="' + p.id + '" aria-label="Remover" class="w-[44px] h-[44px] inline-flex items-center justify-center rounded-control text-muted hover:text-danger shrink-0"><span class="material-symbols-outlined text-[20px]">delete</span></button>' +
+              '</div>' +
+              '<div class="flex flex-wrap items-center justify-between gap-xs font-meta text-meta">' +
+                '<span class="' + (p.kind === 'block' ? 'text-danger' : 'text-primary') + '">' + (p.kind === 'block' ? 'Área bloqueada (não entrega)' : 'Zona especial · Taxa e prazo:') + '</span>' +
+                (p.kind === 'zone' ? '<div class="flex items-center gap-xs"><input type="text" data-poly-fee="' + p.id + '" value="' + Number(p.fee).toFixed(2).replace('.', ',') + '" aria-label="Taxa da zona" class="w-20 min-h-[36px] px-sm py-xs bg-surface border border-outline rounded-control font-data text-data text-right"><input type="text" data-poly-eta="' + p.id + '" value="' + esc(p.eta || '30–45 min') + '" aria-label="Prazo da zona" class="w-28 min-h-[36px] px-sm py-xs bg-surface border border-outline rounded-control font-data text-data"></div>' : '') +
+              '</div>' +
+            '</li>';
+          }).join('');
+          ul.querySelectorAll('[data-poly-name]').forEach(function (inp) { inp.addEventListener('input', function () { var p = draft.polygons.find(function (x) { return x.id === this.getAttribute('data-poly-name'); }.bind(this)); if (p) { p.name = this.value; markChanged(); renderMap(); } }); });
+          ul.querySelectorAll('[data-poly-fee]').forEach(function (inp) { inp.addEventListener('input', function () { var p = draft.polygons.find(function (x) { return x.id === this.getAttribute('data-poly-fee'); }.bind(this)); if (p) { p.fee = parseBRL(this.value); markChanged(); renderMap(); } }); });
+          ul.querySelectorAll('[data-poly-eta]').forEach(function (inp) { inp.addEventListener('input', function () { var p = draft.polygons.find(function (x) { return x.id === this.getAttribute('data-poly-eta'); }.bind(this)); if (p) { p.eta = this.value; markChanged(); } }); });
+          ul.querySelectorAll('[data-poly-focus]').forEach(function (b) { b.addEventListener('click', function () { var p = draft.polygons.find(function (x) { return x.id === this.getAttribute('data-poly-focus'); }.bind(this)); if (p && p.pts.length) { var cxKm = p.pts.reduce(function (s, pt) { return s + pt[0]; }, 0) / p.pts.length; var cyKm = p.pts.reduce(function (s, pt) { return s + pt[1]; }, 0) / p.pts.length; panX = -cxKm * BASE_PX_PER_KM; panY = -cyKm * BASE_PX_PER_KM; setMobileView('map'); renderMap(); } }); });
+          ul.querySelectorAll('[data-poly-toggle]').forEach(function (b) { b.addEventListener('click', function () { var p = draft.polygons.find(function (x) { return x.id === this.getAttribute('data-poly-toggle'); }.bind(this)); if (p) { p.active = !p.active; renderDrawAssistant(); markChanged(); renderMap(); } }); });
+          ul.querySelectorAll('[data-poly-rm]').forEach(function (b) { b.addEventListener('click', function () { var id = this.getAttribute('data-poly-rm'); draft.polygons = draft.polygons.filter(function (x) { return x.id !== id; }); renderDrawAssistant(); markChanged(); renderMap(); }); });
+        }
+      }
+
+      function renderBairros() {
+        document.getElementById('placing-bairro-banner').classList.toggle('hidden', !placingBairroId);
+        var ul = document.getElementById('bairros-list');
+        ul.innerHTML = draft.bairros.map(function (b) {
+          return '<li class="p-sm flex flex-wrap items-center justify-between gap-xs min-h-[52px]">' +
+            '<div class="min-w-0 flex-1"><span class="font-label text-label text-ink block truncate">' + esc(b.name) + '</span>' +
+              (b.blocked ? '<span class="font-meta text-meta text-danger">Bloqueado</span>' : '<span class="font-meta text-meta text-success">Atendido</span>') +
+            '</div>' +
+            '<div class="flex items-center gap-xs shrink-0">' +
+              (!b.blocked ? '<input type="text" data-bairro-fee="' + b.id + '" value="' + Number(b.fee).toFixed(2).replace('.', ',') + '" aria-label="Taxa de ' + b.name + '" class="w-20 min-h-[44px] px-xs py-xs bg-canvas border border-outline rounded-control font-data text-data text-right">' : '') +
+              '<button type="button" data-bairro-pos="' + b.id + '" aria-label="Posicionar no mapa" class="w-[44px] h-[44px] inline-flex items-center justify-center rounded-control border border-divider bg-canvas text-ink hover:bg-primary-soft"><span class="material-symbols-outlined text-[18px]">pin_drop</span></button>' +
+              '<button type="button" data-bairro-blk="' + b.id + '" class="min-h-[44px] px-sm py-xs bg-canvas border border-divider rounded-control font-label text-label">' + (b.blocked ? 'Liberar' : 'Bloquear') + '</button>' +
+              '<button type="button" data-bairro-rm="' + b.id + '" aria-label="Remover" class="w-[44px] h-[44px] inline-flex items-center justify-center text-muted hover:text-danger"><span class="material-symbols-outlined text-[20px]">delete</span></button>' +
+            '</div>' +
+          '</li>';
+        }).join('');
+        ul.querySelectorAll('[data-bairro-fee]').forEach(function (inp) { inp.addEventListener('input', function () { var item = draft.bairros.find(function (x) { return x.id === this.getAttribute('data-bairro-fee'); }.bind(this)); if (item) { item.fee = parseBRL(this.value); markChanged(); renderMap(); } }); });
+        ul.querySelectorAll('[data-bairro-pos]').forEach(function (btn) { btn.addEventListener('click', function () { placingBairroId = this.getAttribute('data-bairro-pos'); var item = draft.bairros.find(function (x) { return x.id === placingBairroId; }); document.getElementById('placing-bairro-label').textContent = 'Clique no mapa para posicionar ' + (item ? item.name : ''); renderBairros(); setMobileView('map'); }); });
+        ul.querySelectorAll('[data-bairro-blk]').forEach(function (btn) { btn.addEventListener('click', function () { var item = draft.bairros.find(function (x) { return x.id === this.getAttribute('data-bairro-blk'); }.bind(this)); if (item) { item.blocked = !item.blocked; renderBairros(); markChanged(); renderMap(); } }); });
+        ul.querySelectorAll('[data-bairro-rm]').forEach(function (btn) { btn.addEventListener('click', function () { var id = this.getAttribute('data-bairro-rm'); draft.bairros = draft.bairros.filter(function (x) { return x.id !== id; }); renderBairros(); markChanged(); renderMap(); }); });
+      }
+
+      function renderSuggestions() {
+        var dl = document.getElementById('test-address-suggestions');
+        if (!dl) return;
+        var items = ['01310-100', '05435-020', '08000-000', 'Área bloqueada (Marginal)'];
+        draft.bairros.forEach(function (b) { items.push(b.name); });
+        dl.innerHTML = items.map(function (it) { return '<option value="' + esc(it) + '"></option>'; }).join('');
+      }
+
+      function setMobileView(view) {
+        var colC = document.getElementById('col-controls');
+        var colM = document.getElementById('col-map');
+        if (view === 'map') {
+          colC.classList.add('hidden', 'lg:block');
+          colM.classList.remove('hidden');
+        } else {
+          colC.classList.remove('hidden');
+          colM.classList.add('hidden', 'lg:block');
+        }
+        document.querySelectorAll('.mobile-view-btn').forEach(function (btn) {
+          var act = btn.getAttribute('data-mobile-view') === view;
+          btn.className = 'mobile-view-btn min-h-[44px] rounded-control font-label text-label ' + (act ? 'bg-primary-soft text-primary' : 'bg-surface text-ink');
+        });
+      }
+      document.querySelectorAll('.mobile-view-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { setMobileView(this.getAttribute('data-mobile-view')); });
+      });
+
+      function renderHistory() {
+        document.getElementById('rule-history-list').innerHTML = published.freightHistory.map(function (h) { return '<li>' + h + '</li>'; }).join('');
+      }
+
+      function setActiveMethod(m) {
+        activeMethod = m;
+        ['raios', 'desenho', 'bairros'].forEach(function (k) { document.getElementById('panel-method-' + k).classList.toggle('hidden', k !== m); });
+        document.querySelectorAll('.method-tab').forEach(function (b) {
+          var act = b.getAttribute('data-method') === m;
+          b.className = 'method-tab min-h-[44px] px-sm py-xs rounded-control font-label text-label text-center ' + (act ? 'bg-primary-soft text-primary' : 'bg-surface text-ink border border-divider hover:bg-canvas');
+        });
+        renderDrawAssistant(); renderSimulation(); renderMap();
+      }
+
+      document.querySelectorAll('.method-tab').forEach(function (t) {
+        t.addEventListener('click', function () { setActiveMethod(this.getAttribute('data-method')); });
+      });
+
+      document.getElementById('chk-bairros-override').addEventListener('change', function () {
+        draft.bairrosOverrideActive = this.checked;
+        markChanged(); renderMap();
+      });
+
+      // Map Pointer Events: Drag Vertex Handles, Insert Midpoints, Drag Bairros, Pan Map, or Click to Place Pin / Draw
+      var svgEl = document.getElementById('urban-map-svg');
+      svgEl.addEventListener('pointerdown', function (e) {
+        var mid = e.target.closest('.svg-mid-handle');
+        if (mid) {
+          var pid = mid.getAttribute('data-poly-id');
+          var eidx = parseInt(mid.getAttribute('data-edge-idx'), 10);
+          var poly = draft.polygons.find(function (x) { return x.id === pid; });
+          if (poly) {
+            var a = poly.pts[eidx];
+            var b = poly.pts[(eidx + 1) % poly.pts.length];
+            poly.pts.splice(eidx + 1, 0, [+((a[0] + b[0]) / 2).toFixed(2), +((a[1] + b[1]) / 2).toFixed(2)]);
+            draggingVertex = { polyId: pid, ptIdx: eidx + 1 };
+            svgEl.setPointerCapture(e.pointerId);
+            markChanged(); renderMap();
+          }
+          return;
+        }
+        var handle = e.target.closest('.svg-handle');
+        if (handle) {
+          draggingVertex = { polyId: handle.getAttribute('data-poly-id'), ptIdx: parseInt(handle.getAttribute('data-pt-idx'), 10) };
+          svgEl.setPointerCapture(e.pointerId);
+          return;
+        }
+        var bBadge = e.target.closest('.svg-bairro-badge');
+        if (bBadge && !drawMode && !placingBairroId) {
+          draggingBairroId = bBadge.getAttribute('data-bairro-id');
+          panning = { startX: e.clientX, startY: e.clientY, origPanX: panX, origPanY: panY, moved: false };
+          svgEl.setPointerCapture(e.pointerId);
+          return;
+        }
+        panning = { startX: e.clientX, startY: e.clientY, origPanX: panX, origPanY: panY, moved: false };
+        svgEl.setPointerCapture(e.pointerId);
+      });
+
+      svgEl.addEventListener('dblclick', function (e) {
+        var handle = e.target.closest('.svg-handle');
+        if (!handle) return;
+        var poly = draft.polygons.find(function (x) { return x.id === handle.getAttribute('data-poly-id'); });
+        var idx = parseInt(handle.getAttribute('data-pt-idx'), 10);
+        if (poly && poly.pts.length > 3) {
+          poly.pts.splice(idx, 1);
+          markChanged(); renderMap();
+        }
+      });
+
+      svgEl.addEventListener('pointermove', function (e) {
+        if (draggingVertex) {
+          var kmPt = screenToKm(e.clientX, e.clientY);
+          var poly = draft.polygons.find(function (x) { return x.id === draggingVertex.polyId; });
+          if (poly) {
+            poly.pts[draggingVertex.ptIdx] = [+(kmPt[0]).toFixed(2), +(kmPt[1]).toFixed(2)];
+            markChanged(); renderMap();
+          }
+          return;
+        }
+        if (draggingBairroId) {
+          var dxB = e.clientX - panning.startX;
+          var dyB = e.clientY - panning.startY;
+          if (Math.abs(dxB) > 3 || Math.abs(dyB) > 3) {
+            panning.moved = true;
+            var kmB = screenToKm(e.clientX, e.clientY);
+            var itemB = draft.bairros.find(function (x) { return x.id === draggingBairroId; });
+            if (itemB) {
+              itemB.dx = +(kmB[0]).toFixed(2);
+              itemB.dy = +(kmB[1]).toFixed(2);
+              markChanged(); renderMap();
+            }
+          }
+          return;
+        }
+        if (drawMode && drawPoints.length > 0 && !panning) {
+          drawHoverKm = screenToKm(e.clientX, e.clientY);
+          renderMap();
+          return;
+        }
+        if (panning) {
+          var dx = e.clientX - panning.startX;
+          var dy = e.clientY - panning.startY;
+          if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+            panning.moved = true;
+            var rect = svgEl.getBoundingClientRect();
+            panX = panning.origPanX + (dx / rect.width) * 760;
+            panY = panning.origPanY + (dy / rect.height) * 520;
+            renderMap();
+          }
+        }
+      });
+
+      svgEl.addEventListener('wheel', function (e) {
+        e.preventDefault();
+        var delta = e.deltaY < 0 ? 0.12 : -0.12;
+        zoomScale = Math.max(0.65, Math.min(2.2, +(zoomScale + delta).toFixed(2)));
+        renderMap();
+      }, { passive: false });
+
+      function finishDrawPolygon() {
+        if (drawPoints.length < 3) return;
+        draft.polygons.push({
+          id: 'p' + Date.now(),
+          name: drawMode === 'block' ? ('Bloqueio #' + (draft.polygons.length + 1)) : ('Zona especial #' + (draft.polygons.length + 1)),
+          kind: drawMode,
+          fee: drawMode === 'block' ? 0 : 7.50,
+          eta: '30–45 min',
+          active: true,
+          pts: drawPoints.slice()
+        });
+        drawMode = null; drawPoints = []; drawHoverKm = null;
+        renderDrawAssistant(); markChanged(); renderMap();
+      }
+
+      svgEl.addEventListener('pointerup', function (e) {
+        if (draggingVertex) { draggingVertex = null; return; }
+        if (draggingBairroId) {
+          var bid = draggingBairroId;
+          var bMoved = panning && panning.moved;
+          draggingBairroId = null; panning = null;
+          if (!bMoved) {
+            var bItem = draft.bairros.find(function (x) { return x.id === bid; });
+            if (bItem) {
+              testPoint = { dx: bItem.dx, dy: bItem.dy, label: bItem.name };
+              document.getElementById('input-test-address').value = bItem.name;
+              renderSimulation(); renderMap();
+            }
+          }
+          return;
+        }
+        var wasMoved = panning && panning.moved;
+        panning = null;
+        if (wasMoved) return;
+
+        var kmPt = screenToKm(e.clientX, e.clientY);
+        if (placingBairroId) {
+          var item = draft.bairros.find(function (x) { return x.id === placingBairroId; });
+          if (item) { item.dx = kmPt[0]; item.dy = kmPt[1]; }
+          placingBairroId = null;
+          renderBairros(); markChanged(); renderMap();
+          return;
+        }
+        if (drawMode) {
+          if (drawPoints.length >= 3) {
+            var p0 = drawPoints[0];
+            var distToFirstPx = Math.sqrt(Math.pow((kmPt[0] - p0[0]) * BASE_PX_PER_KM, 2) + Math.pow((kmPt[1] - p0[1]) * BASE_PX_PER_KM, 2));
+            if (distToFirstPx < 18) { finishDrawPolygon(); return; }
+          }
+          drawPoints.push(kmPt);
+          renderDrawAssistant(); renderMap();
+        } else {
+          testPoint = { dx: kmPt[0], dy: kmPt[1], label: '' };
+          document.getElementById('test-address-error').classList.add('hidden');
+          document.getElementById('input-test-address').value = 'Ponto no mapa (' + Math.sqrt(kmPt[0]*kmPt[0] + kmPt[1]*kmPt[1]).toFixed(1).replace('.', ',') + ' km)';
+          renderSimulation(); renderMap();
+        }
+      });
+
+      document.querySelectorAll('.preset-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var p = this.getAttribute('data-preset');
+          if (p === 'vizinhanca') {
+            draft.freightBands = [{ id: 'b1', name: 'Entorno imediato', maxKm: 1.5, fee: 4.50, minOrder: 20, eta: '20–30 min' }, { id: 'b2', name: 'Vizinhança', maxKm: 3.0, fee: 6.90, minOrder: 30, eta: '25–40 min' }];
+          } else if (p === 'padrao') {
+            draft.freightBands = [{ id: 'b1', name: 'Centro expandido', maxKm: 3.0, fee: 5.90, minOrder: 25, eta: '25–35 min' }, { id: 'b2', name: 'Zona norte', maxKm: 6.0, fee: 9.90, minOrder: 35, eta: '35–50 min' }, { id: 'b3', name: 'Área estendida', maxKm: 9.0, fee: 14.90, minOrder: 50, eta: '50–70 min' }];
+          } else {
+            draft.freightBands = [{ id: 'b1', name: 'Raio curto', maxKm: 4.0, fee: 6.90, minOrder: 25, eta: '25–35 min' }, { id: 'b2', name: 'Raio médio', maxKm: 8.0, fee: 11.90, minOrder: 40, eta: '40–55 min' }, { id: 'b3', name: 'Raio amplo', maxKm: 12.0, fee: 17.90, minOrder: 60, eta: '55–75 min' }];
+          }
+          expandedBandId = draft.freightBands[0].id;
+          renderBandsEditor(); markChanged(); renderMap();
+        });
+      });
+
+      document.getElementById('btn-add-band').addEventListener('click', function () {
+        var maxCurrent = draft.freightBands.reduce(function (m, x) { return Math.max(m, x.maxKm); }, 3);
+        var newId = 'b' + Date.now();
+        draft.freightBands.push({ id: newId, name: 'Nova faixa', maxKm: Math.min(15, maxCurrent + 2), fee: 16.90, minOrder: 55, eta: '55–75 min' });
+        expandedBandId = newId;
+        renderBandsEditor(); markChanged(); renderMap();
+      });
+
+      document.getElementById('btn-start-draw-block').addEventListener('click', function () { drawMode = 'block'; drawPoints = []; drawHoverKm = null; renderDrawAssistant(); renderMap(); setMobileView('map'); });
+      document.getElementById('btn-start-draw-zone').addEventListener('click', function () { drawMode = 'zone'; drawPoints = []; drawHoverKm = null; renderDrawAssistant(); renderMap(); setMobileView('map'); });
+      document.getElementById('btn-draw-undo').addEventListener('click', function () { drawPoints.pop(); renderDrawAssistant(); renderMap(); });
+      document.getElementById('btn-draw-cancel').addEventListener('click', function () { drawMode = null; drawPoints = []; drawHoverKm = null; renderDrawAssistant(); renderMap(); });
+      document.getElementById('btn-draw-finish').addEventListener('click', finishDrawPolygon);
+
+      document.getElementById('btn-add-bairro').addEventListener('click', function () {
+        var nm = document.getElementById('input-add-bairro').value.trim();
+        if (!nm) return;
+        var offsetIdx = draft.bairros.length;
+        draft.bairros.unshift({ id: 'n' + Date.now(), name: nm, fee: parseBRL(document.getElementById('input-add-bairro-fee').value), blocked: false, dx: 2.0 + (offsetIdx % 3) * 1.4, dy: -2.2 - (offsetIdx % 2) * 1.5 });
+        document.getElementById('input-add-bairro').value = '';
+        draft.bairrosOverrideActive = true;
+        renderBairros(); markChanged(); renderMap();
+      });
+      document.getElementById('btn-cancel-place-bairro').addEventListener('click', function () { placingBairroId = null; renderBairros(); });
+
+      function runAddressTest(q) {
+        var errEl = document.getElementById('test-address-error');
+        errEl.classList.add('hidden');
+        var raw = String(q || '').trim();
+        var s = raw.toLowerCase();
+        var digits = raw.replace(/\D/g, '');
+        if (/^[\d\-]+$/.test(raw) && digits.length !== 8) {
+          errEl.classList.remove('hidden');
+          return;
+        }
+        // Check registered bairros first!
+        var matchedBairro = draft.bairros.find(function (b) { return s.indexOf(b.name.toLowerCase()) !== -1; });
+        if (matchedBairro) {
+          testPoint = { dx: matchedBairro.dx || 2.0, dy: matchedBairro.dy || -2.0, label: matchedBairro.name };
+        } else if (s.indexOf('01310') !== -1 || s.indexOf('centro') !== -1) {
+          testPoint = { dx: 1.8, dy: -1.25, label: '01310-100 · Centro' };
+        } else if (s.indexOf('05435') !== -1 || s.indexOf('pinheiros') !== -1) {
+          testPoint = { dx: 4.0, dy: 2.1, label: '05435-020' };
+        } else if (s.indexOf('marginal') !== -1 || s.indexOf('bloque') !== -1) {
+          testPoint = { dx: -7.0, dy: -1.2, label: 'Trecho Marginal / Ponte' };
+        } else if (s.indexOf('08000') !== -1 || s.indexOf('fora') !== -1) {
+          testPoint = { dx: 7.4, dy: -7.45, label: '10,5 km · Fora da área' };
+        } else if (digits.length === 8) {
+          var dist = 2.0 + (parseInt(digits.slice(-2), 10) % 9);
+          testPoint = { dx: +(dist * 0.7).toFixed(2), dy: +(-dist * 0.7).toFixed(2), label: digits.slice(0,5) + '-' + digits.slice(5) };
+        } else {
+          errEl.classList.remove('hidden');
+          return;
+        }
+        renderSimulation(); renderMap();
+      }
+
+      document.getElementById('btn-run-test').addEventListener('click', function () { runAddressTest(document.getElementById('input-test-address').value); });
+      document.getElementById('btn-clear-test').addEventListener('click', function () {
+        var inp = document.getElementById('input-test-address');
+        inp.value = '';
+        document.getElementById('test-address-error').classList.add('hidden');
+        inp.focus();
+      });
+      document.getElementById('input-test-order').addEventListener('input', function () { renderSimulation(); renderMap(); });
+      document.querySelectorAll('.quick-test').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var k = this.getAttribute('data-test');
+          var mapVal = { centro: '01310-100', pinheiros: '05435-020', bloqueio: 'Área bloqueada (Marginal)', fora: '08000-000 (fora)' };
+          document.getElementById('input-test-address').value = mapVal[k];
+          runAddressTest(k);
+        });
+      });
+
+      document.getElementById('btn-zoom-in').addEventListener('click', function () { zoomScale = Math.min(1.8, +(zoomScale + 0.15).toFixed(2)); renderMap(); });
+      document.getElementById('btn-zoom-out').addEventListener('click', function () { zoomScale = Math.max(0.65, +(zoomScale - 0.15).toFixed(2)); renderMap(); });
+      document.getElementById('btn-center-store').addEventListener('click', function () { zoomScale = 1.0; panX = 0; panY = 0; renderMap(); });
+
+      document.getElementById('btn-discard-draft').addEventListener('click', function () { draft = clone(published); renderBandsEditor(); renderDrawAssistant(); renderBairros(); markChanged(); renderMap(); });
+      document.getElementById('btn-publish-rules').addEventListener('click', function () {
+        published = clone(draft);
+        published.freightHistory.unshift('19h42 · Ana Paula publicou novas áreas de entrega (' + published.freightBands.length + ' faixas).');
+        draft = clone(published);
+        var r = loadRoot(); r.bairrosOverrideActive = published.bairrosOverrideActive; r.freightBands = published.freightBands; r.polygons = published.polygons; r.bairros = published.bairros; r.freightHistory = published.freightHistory;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(r)); } catch (e) {}
+        renderHistory(); markChanged(); renderMap();
+      });
+
+      renderBandsEditor();
+      renderDrawAssistant();
+      renderBairros();
+      renderHistory();
+      markChanged();
+      setActiveMethod(activeMethod);
+    })();
+  </script>
+</body></html>

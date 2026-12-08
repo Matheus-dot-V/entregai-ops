@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="shell-type" content="web_dashboard"/>
+<title>Visão geral · Entregaí Ops</title>
+<link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="assets/fonts.css?v=9" rel="stylesheet"/>
+<link href="assets/app.css?v=9" rel="stylesheet"/>
+<script src="assets/core.js?v=9" defer></script>
+<script src="assets/page-overview.js?v=9" defer></script>
+
+
+</head>
+<body class="bg-canvas text-ink font-body antialiased" data-page="overview">
+<div class="min-h-screen flex">
+<div id="mobile-nav-backdrop" class="fixed inset-0 bg-ink/40 z-40 hidden lg:hidden" aria-hidden="true"></div>
+<aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 w-[240px] bg-surface border-r border-divider flex flex-col justify-between -translate-x-full lg:translate-x-0 lg:static transition-transform duration-open-panel ease-open-panel">
+<div>
+<div class="px-lg py-lg border-b border-divider flex items-center justify-between">
+<a href="index.html" class="flex items-center gap-sm rounded-control">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0">
+<path d="M4 17C7 17 8 7 12 7C16 7 17 14 20 14" stroke="#2457B8" stroke-width="2" stroke-linecap="round"></path>
+<circle cx="4" cy="17" r="2" fill="#20252B"></circle>
+<circle cx="20" cy="14" r="2" fill="#2457B8"></circle>
+</svg>
+<span class="font-section text-section tracking-tight text-ink">entrega<span class="text-primary">í</span> <span class="font-meta text-meta text-muted font-normal">Ops</span></span>
+</a>
+<button id="close-mobile-nav" type="button" aria-label="Fechar menu" class="lg:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded-control text-muted hover:bg-canvas"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span></button>
+</div>
+<nav aria-label="Navegação principal" class="p-md space-y-xs">
+<a href="index.html" class="flex items-center justify-between min-h-[44px] px-md py-sm rounded-control bg-primary-soft text-primary border-l-2 border-primary font-label text-label" data-nav-item="overview" aria-current="page">
+<span class="flex items-center gap-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span><span>Visão geral</span></span>
+
+</a>
+<a href="conversas.html" class="flex items-center justify-between min-h-[44px] px-md py-sm rounded-control text-ink hover:bg-canvas font-label text-label" data-nav-item="conversations">
+<span class="flex items-center gap-sm"><span class="material-symbols-outlined text-[20px] text-muted" aria-hidden="true">chat</span><span>Conversas</span></span>
+<span data-badge="conversations" class="px-sm py-xs rounded-badge bg-attention-soft text-attention font-data text-data tabular-nums">—</span>
+</a>
+<a href="pedidos.html" class="flex items-center justify-between min-h-[44px] px-md py-sm rounded-control text-ink hover:bg-canvas font-label text-label" data-nav-item="orders">
+<span class="flex items-center gap-sm"><span class="material-symbols-outlined text-[20px] text-muted" aria-hidden="true">receipt_long</span><span>Pedidos</span></span>
+<span data-badge="orders" class="px-sm py-xs rounded-badge bg-canvas border border-divider text-ink font-data text-data tabular-nums">—</span>
+</a>
+<a href="area-frete.html" class="flex items-center justify-between min-h-[44px] px-md py-sm rounded-control text-ink hover:bg-canvas font-label text-label" data-nav-item="areas">
+<span class="flex items-center gap-sm"><span class="material-symbols-outlined text-[20px] text-muted" aria-hidden="true">distance</span><span>Área & frete</span></span>
+
+</a>
+<a href="configuracoes.html" class="flex items-center justify-between min-h-[44px] px-md py-sm rounded-control text-ink hover:bg-canvas font-label text-label" data-nav-item="settings">
+<span class="flex items-center gap-sm"><span class="material-symbols-outlined text-[20px] text-muted" aria-hidden="true">settings</span><span>Configurações</span></span>
+
+</a>
+</nav>
+</div>
+<div class="p-md border-t border-divider space-y-sm bg-canvas">
+<div class="flex items-center justify-between gap-sm">
+<span class="font-label text-label text-ink truncate" data-store-label>Loja</span>
+<span class="font-data text-data text-muted tabular-nums" data-side-clock>—</span>
+</div>
+<button type="button" class="flex items-center gap-sm text-left w-full rounded-control" data-password-btn title="Sessão e senha">
+<span class="w-8 h-8 rounded-full bg-primary-soft text-primary font-label text-label flex items-center justify-center shrink-0" data-user-avatar>—</span>
+<span class="min-w-0">
+<span class="block font-label text-label text-ink truncate" data-user-name>—</span>
+<span class="block font-meta text-meta text-muted truncate" data-user-role>—</span>
+</span>
+</button>
+<div class="pt-xs border-t border-divider flex items-center justify-between">
+<a href="configuracoes.html?aba=seguranca" class="inline-flex items-center justify-between w-full gap-sm rounded-control hover:opacity-80">
+<span class="font-meta text-meta text-muted">Guardião</span>
+<span class="inline-flex items-center gap-xs px-sm py-xs rounded-badge bg-success-soft text-success font-label text-label">
+<span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+<span data-guard-side-label>Proteção ativa</span>
+</span>
+</a>
+</div>
+</div>
+</aside>
+<div class="flex-1 flex flex-col min-w-0">
+<header class="bg-surface border-b border-divider px-md lg:px-xl py-sm flex items-center justify-between gap-md">
+<div class="flex items-center gap-sm min-w-0">
+<button id="open-mobile-nav" type="button" aria-label="Abrir menu de navegação" class="lg:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded-control border border-divider text-ink hover:bg-canvas"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span></button>
+<nav aria-label="Caminho atual" class="flex items-center gap-xs font-meta text-meta text-muted truncate">
+<a href="index.html" class="hidden sm:inline hover:text-ink">Operação</a>
+<span class="hidden sm:inline" aria-hidden="true">/</span>
+<span class="font-label text-label text-ink truncate">Visão geral</span>
+</nav>
+</div>
+<div class="flex items-center gap-xs sm:gap-sm flex-wrap justify-end">
+<span data-store-badge class="inline-flex items-center gap-xs px-sm py-xs rounded-badge bg-canvas border border-divider text-muted font-label text-[12px] sm:text-label">
+<span class="w-2 h-2 rounded-full bg-outline" aria-hidden="true"></span>
+<span data-store-label>Loja</span>
+</span>
+<span data-wa-pill class="hidden md:inline-flex items-center gap-xs px-sm py-xs rounded-badge bg-canvas border border-divider text-muted font-label text-label">
+<span class="w-2 h-2 rounded-full bg-outline" aria-hidden="true"></span>
+<span data-wa-label>WhatsApp</span>
+</span>
+<a href="configuracoes.html?aba=seguranca" class="hidden xl:inline-flex items-center gap-xs px-sm py-xs rounded-badge bg-success-soft text-success font-label text-label">
+<span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>Proteção ativa
+</a>
+<a href="conversas.html?filter=human" aria-label="Conversas com atenção humana" class="hidden sm:inline-flex relative items-center justify-center w-[44px] h-[44px] rounded-control border border-divider bg-surface text-ink hover:bg-canvas">
+<span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+<span class="hidden absolute top-2 right-2 w-2 h-2 rounded-full bg-danger ring-2 ring-surface" data-notify-dot></span>
+</a>
+<button type="button" aria-label="Sessão e senha" class="hidden sm:inline-flex w-[44px] h-[44px] rounded-full bg-primary-soft text-primary font-label text-label items-center justify-center shrink-0" data-password-btn>
+<span data-user-avatar>—</span>
+</button>
+<button type="button" aria-label="Sair" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-control text-muted hover:bg-canvas" data-logout-btn>
+<span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+</button>
+</div>
+</header>
+<main class="flex-1 w-full max-w-[1440px] mx-auto px-md lg:px-xl py-lg lg:py-xl flex flex-col gap-lg">
+<section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
+<div>
+<h1 class="font-page text-page-small lg:text-page text-ink text-balance">Bom trabalho, <span data-user-first-name>equipe</span>.</h1>
+<p class="font-body text-body text-muted mt-xs text-pretty max-w-3xl">Aqui está o que precisa de atenção antes da próxima onda de pedidos.</p>
+</div>
+<div class="flex items-center gap-sm flex-wrap shrink-0"><button id="refresh-btn" type="button" class="hidden sm:inline-flex inline-flex items-center justify-center gap-sm min-h-[44px] px-md py-sm bg-surface text-ink border border-outline rounded-control font-label text-label hover:bg-canvas transition-colors duration-feedback ease-feedback">Atualizar dados</button><a href="conversas.html" class="w-full sm:w-auto inline-flex items-center justify-center gap-sm min-h-[44px] px-md py-sm bg-primary text-surface rounded-control font-label text-label hover:bg-primary-hover active:bg-primary-pressed active:translate-y-[1px] transition-colors duration-feedback ease-feedback"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>Abrir conversa</a></div>
+</section>
+<div id="status-announcer" role="status" aria-live="polite" class="sr-only"></div>
+<div class="flex flex-col gap-lg">
+<section aria-label="Indicadores do turno" class="order-2 lg:order-1 lg:col-span-12 bg-surface border border-divider rounded-panel overflow-hidden">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-divider">
+<a href="conversas.html" class="p-lg hover:bg-canvas transition-colors duration-feedback ease-feedback flex flex-col justify-between gap-xs">
+<span class="font-label text-label text-muted">Conversas abertas</span>
+<div class="flex items-baseline justify-between gap-sm">
+<span id="kpi-conversations" class="font-metric text-metric text-ink tabular-nums">—</span>
+<span id="kpi-conversations-sub" class="font-meta text-meta text-attention">—</span>
+</div>
+</a>
+<a href="pedidos.html" class="p-lg hover:bg-canvas transition-colors duration-feedback ease-feedback flex flex-col justify-between gap-xs">
+<span class="font-label text-label text-muted">Pedidos em andamento</span>
+<div class="flex items-baseline justify-between gap-sm">
+<span id="kpi-orders" class="font-metric text-metric text-ink tabular-nums">—</span>
+<span id="kpi-orders-sub" class="font-meta text-meta text-muted font-data tabular-nums">—</span>
+</div>
+</a>
+<a href="pedidos.html?status=payment_review" class="p-lg hover:bg-canvas transition-colors duration-feedback ease-feedback flex flex-col justify-between gap-xs">
+<span class="font-label text-label text-muted">Pagamentos pendentes</span>
+<div class="flex items-baseline justify-between gap-sm">
+<span id="kpi-pending" class="font-metric text-metric text-ink tabular-nums">—</span>
+<span id="kpi-pending-sub" class="font-meta text-meta text-attention font-data tabular-nums">—</span>
+</div>
+</a>
+<a href="configuracoes.html?aba=seguranca" class="p-lg hover:bg-canvas transition-colors duration-feedback ease-feedback flex flex-col justify-between gap-xs">
+<span class="font-label text-label text-muted">Mensagens bloqueadas</span>
+<div class="flex items-baseline justify-between gap-sm">
+<span id="kpi-blocked" class="font-metric text-metric text-ink tabular-nums">—</span>
+<span id="kpi-blocked-sub" class="font-meta text-meta text-muted">hoje</span>
+</div>
+</a>
+</div>
+</section>
+<div class="order-1 lg:order-2 grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+<section aria-labelledby="heading-human-queue" class="order-1 lg:order-none lg:col-span-7 bg-surface border border-divider rounded-panel overflow-hidden">
+<div class="px-lg py-md border-b border-divider flex flex-wrap items-center justify-between gap-sm">
+<div>
+<h2 id="heading-human-queue" class="font-section text-section text-ink whitespace-nowrap">Ações exigindo olhar</h2>
+<p class="font-meta text-meta text-muted">Ordenado pela pendência aberta há mais tempo</p>
+</div>
+<span id="queue-count-badge" class="inline-flex items-center px-sm py-xs rounded-badge bg-attention-soft text-attention font-data text-data tabular-nums whitespace-nowrap shrink-0">— pendentes</span>
+</div>
+<ul id="human-queue-list" class="divide-y divide-divider">
+<li class="p-lg text-muted font-meta text-meta">Carregando pendências…</li>
+</ul>
+</section>
+<div class="order-2 lg:order-none lg:col-span-5 flex flex-col gap-lg">
+<section aria-labelledby="heading-kitchen" class="order-2 lg:order-none bg-surface border border-divider rounded-panel overflow-hidden">
+<div class="px-lg py-md border-b border-divider flex items-center justify-between gap-md">
+<div>
+<h2 id="heading-kitchen" class="font-section text-section text-ink">Andamento da cozinha</h2>
+<p class="font-meta text-meta text-muted">Pedidos confirmados em preparo ou em rota</p>
+</div>
+<a href="pedidos.html" class="font-label text-label text-primary underline hover:text-primary-hover px-xs py-xs rounded-control shrink-0">Ver pedidos</a>
+</div>
+<ul id="kitchen-list" class="divide-y divide-divider">
+<li class="px-lg py-md text-muted font-meta text-meta">Carregando pedidos…</li>
+</ul>
+</section>
+<section aria-labelledby="heading-guardian" class="order-3 lg:order-none bg-ink text-canvas rounded-panel p-lg space-y-md">
+<div class="flex items-center justify-between gap-sm">
+<h2 id="heading-guardian" class="font-section text-section text-canvas">Guardião ativo</h2>
+<span data-guard-pill class="inline-flex items-center gap-xs px-sm py-xs rounded-badge bg-success-soft text-success font-label text-label">
+<span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+<span data-guard-state>Proteção ativa</span>
+</span>
+</div>
+<div class="space-y-xs font-meta text-meta text-inverse-muted">
+<p><span id="guard-spent" class="font-data text-canvas tabular-nums">—</span> de <span id="guard-cap" class="font-data text-canvas tabular-nums">—</span> de orçamento de IA hoje</p>
+<svg class="h-1.5 w-full" viewBox="0 0 100 6" preserveAspectRatio="none" role="progressbar" aria-label="Orçamento de IA usado hoje" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+<rect width="100" height="6" rx="3" fill="#2A313A"></rect>
+<rect id="llm-budget-bar" width="0" height="6" rx="3" fill="#286B50"></rect>
+</svg>
+</div>
+<div class="divide-y divide-[#2A313A] font-meta text-meta">
+<div class="py-sm flex items-center justify-between gap-sm"><span class="text-inverse-muted">Provedor</span><span id="guard-provider" class="font-data text-canvas text-right">—</span></div>
+<div class="py-sm flex items-center justify-between gap-sm"><span class="text-inverse-muted">Fila de mensagens</span><span id="guard-queue" class="font-data text-canvas tabular-nums">—</span></div>
+<div class="py-sm flex items-center justify-between gap-sm"><span class="text-inverse-muted">Bloqueios hoje</span><span id="guard-blocked" class="font-data text-canvas tabular-nums">—</span></div>
+<div class="py-sm flex items-center justify-between gap-sm"><span class="text-inverse-muted">Conversas humanas</span><span id="guard-human" class="font-data text-canvas tabular-nums">—</span></div>
+</div>
+<div class="pt-xs">
+<a href="configuracoes.html?aba=seguranca" class="inline-flex items-center gap-xs font-label text-label text-inverse-accent underline hover:text-canvas rounded-control py-xs">
+Gerenciar segurança e bloqueios
+<span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+</a>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+<dialog id="pix-review-dialog" aria-labelledby="pix-dialog-title" class="p-0 rounded-panel bg-surface text-ink border border-divider shadow-[0_4px_16px_rgb(32_37_43_/_10%)] w-[calc(100%-32px)] max-w-lg">
+<div class="flex items-start justify-between gap-md p-lg border-b border-divider">
+<div class="min-w-0">
+<div class="flex items-center gap-sm flex-wrap">
+<h2 id="pix-dialog-title" class="font-section text-section text-ink">Revisão de pagamento</h2>
+<span id="pix-status-badge" class="inline-flex items-center gap-xs px-sm py-xs rounded-badge bg-attention-soft text-attention font-label text-label">Comprovante recebido</span>
+</div>
+<p id="pix-dialog-meta" class="font-meta text-meta text-muted mt-xs">Carregando comprovante…</p>
+</div>
+<button id="btn-close-pix-dialog" type="button" aria-label="Fechar revisão" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-control text-muted hover:bg-canvas shrink-0">
+<span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+</button>
+</div>
+<div class="p-lg space-y-md">
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-md p-md bg-canvas rounded-control border border-divider">
+<div>
+<span class="block font-meta text-meta text-muted">Valor do pedido</span>
+<span id="pix-order-value" class="font-data text-data text-ink font-semibold tabular-nums">—</span>
+</div>
+<div>
+<span class="block font-meta text-meta text-muted">Comprovante</span>
+<a id="pix-receipt-link" class="hidden font-label text-label text-primary underline hover:text-primary-hover" href="#" target="_blank" rel="noopener">Abrir arquivo</a>
+<span id="pix-no-receipt" class="font-label text-label text-muted">Sem anexo</span>
+</div>
+<div>
+<span class="block font-meta text-meta text-muted">Recebido em</span>
+<span id="pix-received-at" class="font-data text-data text-ink tabular-nums">—</span>
+</div>
+</div>
+<div id="pix-confirmed-box" class="hidden p-md rounded-control bg-success-soft text-success space-y-xs">
+<div class="flex items-center gap-xs font-label text-label">
+<span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+<span id="pix-confirmed-text">Pagamento aprovado.</span>
+</div>
+<p class="font-meta text-meta">O cliente foi notificado e o pedido avançou para “Pago confirmado”.</p>
+</div>
+<div id="pix-reject-box" class="hidden p-md rounded-control bg-danger-soft text-danger space-y-xs">
+<div class="flex items-center gap-xs font-label text-label">
+<span class="material-symbols-outlined text-[18px]" aria-hidden="true">cancel</span>
+<span id="pix-reject-text">Comprovante recusado.</span>
+</div>
+<p class="font-meta text-meta">O pedido voltou para “Aguardando pagamento” e o cliente pode reenviar.</p>
+</div>
+<div class="p-md rounded-control border border-divider space-y-xs">
+<p class="font-label text-label text-ink">Conferência humana obrigatória</p>
+<p class="font-meta text-meta text-muted">Confira o valor e o arquivo no extrato bancário antes de decidir. A aprovação exige step-up e fica registrada na auditoria.</p>
+<a id="pix-order-link" class="inline-flex items-center gap-xs font-label text-label text-primary underline hover:text-primary-hover" href="pedidos.html">Abrir pedido completo</a>
+</div>
+</div>
+<div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-sm p-lg border-t border-divider bg-canvas">
+<button type="button" id="btn-pix-back" class="inline-flex items-center justify-center min-h-[44px] px-md py-sm bg-surface text-ink border border-outline rounded-control font-label text-label hover:bg-canvas">Fechar</button>
+<div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-sm">
+<button type="button" id="pix-reject" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md py-sm bg-surface text-danger border border-danger/40 rounded-control font-label text-label hover:bg-danger-soft">Recusar</button>
+<button type="button" id="btn-pix-confirm" class="inline-flex items-center justify-center gap-xs min-h-[44px] px-md py-sm bg-primary text-surface rounded-control font-label text-label hover:bg-primary-hover disabled:opacity-50 disabled:pointer-events-none">Aprovar pagamento</button>
+</div>
+</div>
+</dialog>
+</body>
+</html>

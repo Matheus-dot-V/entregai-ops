@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-background":"#1b1c1a","status-positive-bg":"#E8F3EC","inverse-surface":"#30312e","primary-container":"#2457b8","secondary-fixed-dim":"#bdc7d4","primary-fixed-dim":"#b1c5ff","on-tertiary-container":"#d0d4dc","inverse-on-surface":"#f2f1ed","surface-dim":"#dbdad6","status-critical-bg":"#F8E9E5","on-tertiary-fixed-variant":"#42474e","on-secondary-container":"#5a646f","surface-container-highest":"#e3e2df","on-surface":"#1b1c1a","error":"#ba1a1a","surface-container-high":"#e9e8e4","on-tertiary-fixed":"#171c22","on-primary-fixed":"#001946","outline":"#737784","surface-tint":"#275abb","surface":"#faf9f5","on-error-container":"#93000a","on-tertiary":"#ffffff","secondary-container":"#d6e1ee","surface-paper":"#FFFFFF","status-warning-bg":"#FBF1DB","secondary-fixed":"#d9e3f0","primary":"#003f99","surface-container-lowest":"#ffffff","status-warning":"#8B5B11","surface-container":"#efeeea","surface-dark":"#20252B","background":"#faf9f5","on-secondary-fixed-variant":"#3e4852","tertiary":"#40454b","tertiary-fixed":"#dee3eb","on-surface-variant":"#434652","text-on-dark":"#F7F6F2","on-error":"#ffffff","inverse-primary":"#b1c5ff","tertiary-fixed-dim":"#c2c7cf","primary-fixed":"#dae2ff","on-primary-fixed-variant":"#00419e","error-container":"#ffdad6","surface-bright":"#faf9f5","on-primary-container":"#c6d4ff","line-mineral":"#D9DDD9","tertiary-container":"#575c63","status-critical":"#A3483D","outline-variant":"#c3c6d4","secondary":"#555f6a","on-secondary":"#ffffff","status-positive":"#286B50","on-secondary-fixed":"#131d26","surface-container-low":"#f5f4f0","on-primary":"#ffffff","surface-variant":"#e3e2df","text-muted-dark":"#C5CED0"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"margin":"1rem","margin-desktop":"2rem","space-xl":"2rem","gutter-desktop":"1.5rem","space-sm":"0.75rem","space-lg":"1.5rem","space-2xl":"3rem","margin-tablet":"1.5rem","gutter":"1rem","space-2xs":"0.25rem","space-md":"1rem","space-xs":"0.5rem"},"fontFamily":{"headline-panel":["Geist"],"body-strong":["Geist"],"headline-page":["Geist"],"mono-data-sm":["Geist Mono"],"body-metadata":["Geist"],"headline-section":["Geist"],"mono-data":["Geist Mono"],"body-metadata-strong":["Geist"],"mono-metric":["Geist Mono"],"body-default":["Geist"],"mono-metric-mobile":["Geist Mono"],"action-label":["Geist"],"headline-page-mobile":["Geist"]},"fontSize":{"headline-panel":["17px",{"lineHeight":"22px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-strong":["16px",{"lineHeight":"24px","fontWeight":"600"}],"headline-page":["32px",{"lineHeight":"38px","letterSpacing":"-0.02em","fontWeight":"600"}],"mono-data-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"body-metadata":["14px",{"lineHeight":"20px","fontWeight":"400"}],"headline-section":["22px",{"lineHeight":"28px","letterSpacing":"-0.015em","fontWeight":"600"}],"mono-data":["14px",{"lineHeight":"20px","fontWeight":"500"}],"body-metadata-strong":["14px",{"lineHeight":"20px","fontWeight":"500"}],"mono-metric":["28px",{"lineHeight":"34px","letterSpacing":"-0.02em","fontWeight":"600"}],"body-default":["16px",{"lineHeight":"24px","fontWeight":"400"}],"mono-metric-mobile":["22px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"action-label":["15px",{"lineHeight":"20px","fontWeight":"600"}],"headline-page-mobile":["26px",{"lineHeight":"32px","letterSpacing":"-0.02em","fontWeight":"600"}]}}}}</script></head><body class="bg-surface font-body-default text-body-default text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-60 bg-surface-paper z-50 flex flex-col justify-between border-r border-line-mineral select-none"><div class="flex flex-col"><div class="h-16 px-space-md flex items-center justify-between border-b border-line-mineral"><div class="flex items-center gap-space-xs"><img alt="Logotipo Entregaí Ops" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0f_dGLcnWqs7aEqkRR1ugPLXveLc7NShBQhfTXl8MMA8_7fhyJcRl3KnZLSGLOR5kOuQsBkp4cDiZV8xhlS7U5Y-neXj0nXl_WuFvHCHhIGyOwuoTqYNshinsr2lHuALvt2wB76vc_bdD9daG-U8MtlWiIlyjrG5riOU-CCIcu28pMUwkDBrwG3o31nYu0RmlQaTGDDRz2ep_a-W0RNEIqird_1bq21gpN6Xx92o"/><span class="font-headline-panel text-headline-panel tracking-tight text-on-surface">Entregaí<span class="text-primary-container font-bold ml-1">Ops</span></span></div></div><div class="px-space-md pt-space-md pb-space-xs"><p class="font-mono-data-sm text-mono-data-sm text-secondary uppercase tracking-wider">Operação Ativa</p></div><nav class="flex flex-col gap-1 px-space-xs" data-active-classes="bg-primary-container text-on-primary font-body-strong text-body-strong"><a class="flex items-center gap-space-xs px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-metadata-strong text-body-metadata-strong" data-path="visao-geral" href="#"><span class="material-symbols-outlined text-[20px]">space_dashboard</span><span>Visão geral</span></a><a aria-current="page" class="flex items-center justify-between px-space-sm py-2 rounded-lg transition-colors bg-primary-container text-on-primary font-body-strong text-body-strong" data-path="conversas" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[20px]">chat</span><span>Conversas</span></div><span class="font-mono-data-sm text-mono-data-sm bg-status-warning-bg text-status-warning px-1.5 py-0.5 rounded font-medium">3</span></a><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-metadata-strong text-body-metadata-strong" data-path="pedidos" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[20px]">moped</span><span>Pedidos</span></div><span class="font-mono-data-sm text-mono-data-sm bg-status-positive-bg text-status-positive px-1.5 py-0.5 rounded font-medium">12</span></a><a class="flex items-center gap-space-xs px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-metadata-strong text-body-metadata-strong" data-path="area-e-frete" href="#"><span class="material-symbols-outlined text-[20px]">share_location</span><span>Área & frete</span></a><a class="flex items-center gap-space-xs px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-metadata-strong text-body-metadata-strong" data-path="central-de-seguranca" href="#"><span class="material-symbols-outlined text-[20px]">shield</span><span>Segurança IA</span></a><a class="flex items-center gap-space-xs px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-metadata-strong text-body-metadata-strong" data-path="configuracoes" href="#"><span class="material-symbols-outlined text-[20px]">tune</span><span>Configurações</span></a></nav></div><div class="p-space-md border-t border-line-mineral bg-surface-container-low"><div class="flex items-center gap-2 mb-1"><span class="w-2 h-2 rounded-full bg-status-positive"></span><span class="font-mono-data-sm text-mono-data-sm font-medium text-status-positive">Guardião ativo · 99,2%</span></div><div class="flex items-center justify-between text-secondary font-mono-data-sm text-mono-data-sm"><span>Ambiente Seguro</span><span>v2.4.1</span></div></div></aside><div class="pl-60"><header class="fixed top-0 left-60 right-0 h-16 bg-surface/90 backdrop-blur-md border-b border-line-mineral z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-xs text-on-surface-variant font-body-metadata text-body-metadata"><span class="font-body-metadata-strong text-body-metadata-strong text-on-surface">Entregaí Ops</span><span class="text-outline-variant font-mono-data text-mono-data">/</span><span class="text-secondary font-body-metadata text-body-metadata">Terminal de Supervisão</span></div><div class="flex items-center gap-space-md"><div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-status-positive-bg text-status-positive border border-status-positive/20"><span class="w-2 h-2 rounded-full bg-status-positive"></span><span class="font-mono-data-sm text-mono-data-sm font-semibold uppercase tracking-wider">Loja aberta</span></div><button class="relative p-2 text-secondary hover:text-on-surface transition-colors rounded hover:bg-surface-container" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-status-critical ring-2 ring-surface"></span></button><div class="h-5 w-px bg-line-mineral"></div><div class="flex items-center gap-space-xs"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-line-mineral" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMPR_siin-laeeXHrg-gXSuW4NVrFHfydXSxxnMCmjawoO6fpn4guZtcuJGweCk00IBRNjkskR3-CXgmj667DcAU_3eUDz7pA8jhkRb59JGnAiqQjTz1tW0w_JYNntCg5lUdyMTW0PydcTY-oURCQQNjHO7jzdy-6sFwq4J0GINRo0BmMCAxaeCUFY3HvNjzvk_efOKLLoUehjnXMj-6u_F2S8aENnM4yDR75QFN8"/><div class="hidden md:flex flex-col text-left leading-none"><span class="font-body-metadata-strong text-body-metadata-strong text-on-surface">Mariana Silva</span><span class="font-mono-data-sm text-mono-data-sm text-secondary mt-0.5">Operador Líder</span></div></div></div></header><main class="relative w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<div class="flex flex-col lg:flex-row h-[calc(100vh-4rem)] overflow-hidden">
+<!-- COLUNA 1: Fila de Conversas e Canais (Filtros & Feed) -->
+<section class="w-full lg:w-[380px] flex-shrink-0 flex flex-col bg-surface-container-low border-r border-line-mineral overflow-hidden">
+<!-- Topo: Conexões de WhatsApp / Status de Canais -->
+<div class="p-space-md border-b border-line-mineral bg-surface-paper">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-mono-data-sm text-mono-data-sm uppercase tracking-wider text-secondary">Gateways Conectados</span>
+<span class="flex items-center gap-1.5 font-mono-data-sm text-mono-data-sm text-status-positive">
+<span class="w-1.5 h-1.5 rounded-full bg-status-positive"></span> Online
+          </span>
+</div>
+<div class="flex items-center gap-space-xs">
+<div class="flex-1 flex items-center justify-between px-2.5 py-1.5 rounded bg-surface-container-low border border-line-mineral">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-status-positive">phone_iphone</span>
+<span class="font-mono-data-sm text-mono-data-sm text-on-surface">whatsmeow</span>
+</div>
+<span class="font-mono-data-sm text-mono-data-sm text-secondary font-medium">Primário</span>
+</div>
+<div class="flex-1 flex items-center justify-between px-2.5 py-1.5 rounded bg-surface-container-low border border-line-mineral opacity-80">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-status-positive">hub</span>
+<span class="font-mono-data-sm text-mono-data-sm text-on-surface">Z-API</span>
+</div>
+<span class="font-mono-data-sm text-mono-data-sm text-secondary">Standby</span>
+</div>
+</div>
+</div>
+<!-- Barra de Busca Operacional e Controles de Filtro -->
+<div class="p-space-sm border-b border-line-mineral bg-surface">
+<div class="relative mb-2">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-[18px] text-secondary">search</span>
+<input class="w-full h-10 pl-9 pr-3 rounded-lg bg-surface-paper border border-line-mineral text-on-surface placeholder:text-secondary font-body-metadata text-body-metadata focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" placeholder="Buscar cliente, telefone ou ID do pedido..." type="text"/>
+</div>
+<div class="flex items-center gap-1 overflow-x-auto pb-1 scrollbar-none">
+<button class="px-2.5 py-1 rounded-md text-mono-data-sm font-mono-data-sm bg-primary-container text-on-primary font-medium shadow-sm flex-shrink-0">Todos (18)</button>
+<button class="px-2.5 py-1 rounded-md text-mono-data-sm font-mono-data-sm bg-surface-paper hover:bg-surface-container text-status-warning border border-status-warning/30 font-medium flex items-center gap-1 flex-shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-status-warning"></span>
+            Atenção humana (3)
+          </button>
+<button class="px-2.5 py-1 rounded-md text-mono-data-sm font-mono-data-sm bg-surface-paper hover:bg-surface-container text-secondary border border-line-mineral flex items-center gap-1 flex-shrink-0">
+            Em IA (11)
+          </button>
+<button class="px-2.5 py-1 rounded-md text-mono-data-sm font-mono-data-sm bg-surface-paper hover:bg-surface-container text-secondary border border-line-mineral flex-shrink-0">Finalizados</button>
+</div>
+</div>
+<!-- Lista Rolável de Conversas -->
+<div class="flex-1 overflow-y-auto divide-y divide-line-mineral/60">
+<!-- Item 1: Bruno Costa (Selecionado Ativo) -->
+<article class="p-space-sm bg-surface-paper relative border-l-4 border-primary-container cursor-pointer transition-colors shadow-sm">
+<div class="flex items-start justify-between mb-1">
+<div class="flex items-center gap-1.5">
+<span class="font-body-strong text-body-strong text-on-surface">Bruno Costa</span>
+<span class="font-mono-data-sm text-mono-data-sm px-1.5 py-0.5 rounded bg-status-warning-bg text-status-warning font-semibold">PIX Pendente</span>
+</div>
+<span class="font-mono-data-sm text-mono-data-sm text-secondary">19:42</span>
+</div>
+<div class="flex items-center justify-between text-secondary font-mono-data-sm text-mono-data-sm mb-1.5">
+<span class="text-on-surface-variant font-medium">Pedido #DEL-1048</span>
+<span>+55 11 98421-9920</span>
+</div>
+<p class="font-body-metadata text-body-metadata text-on-surface line-clamp-1">
+<span class="font-medium text-primary-container">Cliente:</span> Acabei de pagar via chave aleatória, segue o comprovante!
+          </p>
+</article>
+<!-- Item 2: Sofia Alcantara -->
+<article class="p-space-sm bg-surface-container-low hover:bg-surface-paper cursor-pointer transition-colors">
+<div class="flex items-start justify-between mb-1">
+<div class="flex items-center gap-1.5">
+<span class="font-body-strong text-body-strong text-on-surface">Sofia Alcântara</span>
+<span class="font-mono-data-sm text-mono-data-sm px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-container">Em Preparo</span>
+</div>
+<span class="font-mono-data-sm text-mono-data-sm text-secondary">19:38</span>
+</div>
+<div class="flex items-center justify-between text-secondary font-mono-data-sm text-mono-data-sm mb-1.5">
+<span class="text-on-surface-variant">Pedido #DEL-1047</span>
+<span>+55 11 97120-4491</span>
+</div>
+<p class="font-body-metadata text-body-metadata text-secondary line-clamp-1">
+<span class="font-medium text-on-surface">IA Supervisão:</span> O seu pedido já entrou em produção pela cozinha.
+          </p>
+</article>
+<!-- Item 3: Carlos Eduardo Mendes -->
+<article class="p-space-sm bg-surface-container-low hover:bg-surface-paper cursor-pointer transition-colors">
+<div class="flex items-start justify-between mb-1">
+<div class="flex items-center gap-1.5">
+<span class="font-body-strong text-body-strong text-on-surface">Carlos Eduardo</span>
+<span class="font-mono-data-sm text-mono-data-sm px-1.5 py-0.5 rounded bg-status-critical-bg text-status-critical font-semibold">Endereço Divergente</span>
+</div>
+<span class="font-mono-data-sm text-mono-data-sm text-secondary">19:25</span>
+</div>
+<div class="flex items-center justify-between text-secondary font-mono-data-sm text-mono-data-sm mb-1.5">
+<span class="text-on-surface-variant">Pedido #DEL-1044</span>
+<span>+55 11 96603-1200</span>
+</div>
+<p class="font-body-metadata text-body-metadata text-secondary line-clamp-1">
+<span class="font-medium text-status-critical">Intervenção:</span> Aguardando operador validar complemento do condomínio.
+          </p>
+</article>
+<!-- Item 4: Letícia Neves -->
+<article class="p-space-sm bg-surface-container-low hover:bg-surface-paper cursor-pointer transition-colors">
+<div class="flex items-start justify-between mb-1">
+<div class="flex items-center gap-1.5">
+<span class="font-body-strong text-body-strong text-on-surface">Letícia Neves</span>
+<span class="font-mono-data-sm text-mono-data-sm px-1.5 py-0.5 rounded bg-status-positive-bg text-status-positive font-medium">Entregue</span>
+</div>
+<span class="font-mono-data-sm text-mono-data-sm text-secondary">19:11</span>
+</div>
+<div class="flex items-center justify-between text-secondary font-mono-data-sm text-mono-data-sm mb-1.5">
+<span class="text-on-surface-variant">Pedido #DEL-1040</span>
+<span>+55 11 99318-7729</span>
+</div>
+<p class="font-body-metadata text-body-metadata text-secondary line-clamp-1">
+<span class="font-medium text-on-surface">Cliente:</span> Muito obrigada pela rapidez, lanche perfeito!
+          </p>
+</article>
+</div>
+</section>
+<!-- COLUNA 2: Detalhe da Conversa Ativa & Painel de Ação Operacional -->
+<section class="flex-1 flex flex-col bg-surface overflow-hidden">
+<!-- Header do Chat Ativo -->
+<div class="h-16 px-space-lg bg-surface-paper border-b border-line-mineral flex items-center justify-between flex-shrink-0">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-primary-container font-headline-panel text-headline-panel">
+            BC
+          </div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<h2 class="font-headline-panel text-headline-panel text-on-surface">Bruno Costa</h2>
+<span class="font-mono-data-sm text-mono-data-sm px-2 py-0.5 rounded bg-status-warning-bg text-status-warning font-semibold">
+                Aguardando Validação PIX
+              </span>
+</div>
+<div class="flex items-center gap-2 font-mono-data-sm text-mono-data-sm text-secondary">
+<span>+55 11 98421-9920</span>
+<span>·</span>
+<span class="text-primary-container font-medium">Vínculo: Pedido #DEL-1048</span>
+<span>·</span>
+<span class="text-status-positive flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-status-positive"></span> Sessão Ativa
+              </span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="h-9 px-3 rounded bg-surface-container-low hover:bg-surface-container border border-line-mineral text-on-surface font-body-metadata-strong text-body-metadata-strong flex items-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+            Ver Comanda
+          </button>
+<button class="h-9 px-3 rounded bg-surface-container-low hover:bg-surface-container border border-line-mineral text-on-surface font-body-metadata-strong text-body-metadata-strong flex items-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Alerta Persistente de Segurança / Guardião de Dados -->
+<div class="px-space-lg py-2 bg-surface-container border-b border-line-mineral flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">shield_lock</span>
+<span class="font-body-metadata text-body-metadata text-secondary">
+            Conversa protegida · mensagens do cliente são tratadas como dados não confiáveis.
+          </span>
+</div>
+<span class="font-mono-data-sm text-mono-data-sm text-secondary uppercase">Canal Criptografado</span>
+</div>
+<!-- Área de Conteúdo Central (Split interno: Mensagens + Painel do Pedido) -->
+<div class="flex-1 flex overflow-hidden">
+<!-- Feed de Mensagens com scroll -->
+<div class="flex-1 p-space-lg overflow-y-auto space-y-space-md flex flex-col justify-start bg-surface-container-low">
+<!-- Separador temporal -->
+<div class="flex items-center justify-center my-space-xs">
+<span class="font-mono-data-sm text-mono-data-sm text-secondary bg-surface px-3 py-1 rounded-full border border-line-mineral">
+              Hoje · 12 de Maio de 2024
+            </span>
+</div>
+<!-- Mensagem Cliente: Pedido Inicial -->
+<div class="flex flex-col items-start max-w-xl">
+<div class="flex items-center gap-2 mb-1 pl-1">
+<span class="font-body-metadata-strong text-body-metadata-strong text-on-surface">Bruno Costa</span>
+<span class="font-mono-data-sm text-mono-data-sm text-secondary">19:35</span>
+</div>
+<div class="p-space-sm rounded-xl rounded-tl-none bg-surface-paper border border-line-mineral text-on-surface text-body-default font-body-default shadow-sm">
+              Boa noite! Gostaria de pedir 1x Combo Smash Artesanal Duplo com Batata Rústica e 1x Refrigerante Zero Lata.
+            </div>
+</div>
+<!-- Mensagem Assistente IA -->
+<div class="flex flex-col items-start max-w-xl ml-4">
+<div class="flex items-center gap-2 mb-1 pl-1">
+<span class="inline-flex items-center gap-1 font-body-metadata-strong text-body-metadata-strong text-primary-container">
+<span class="material-symbols-outlined text-[16px]">smart_toy</span>
+                IA Supervisão
+              </span>
+<span class="font-mono-data-sm text-mono-data-sm px-1.5 py-0.2 rounded bg-secondary-container text-on-secondary-container">Autônomo</span>
+<span class="font-mono-data-sm text-mono-data-sm text-secondary">19:36</span>
+</div>
+<div class="p-space-sm rounded-xl rounded-tl-none bg-surface-paper border border-line-mineral text-on-surface text-body-default font-body-default shadow-sm">
+              Olá Bruno! Pedido registrado com sucesso sob a comanda <span class="font-mono-data text-mono-data font-semibold">#DEL-1048</span>. Total: <span class="font-mono-data text-mono-data font-bold">R$ 84,70</span> (incluindo taxa de entrega).
+              <div class="mt-2 pt-2 border-t border-line-mineral text-body-metadata font-body-metadata text-secondary">
+                Qual será a forma de pagamento desejada? Aceitamos PIX com baixa imediata ou Cartão de Crédito na entrega.
+              </div>
+</div>
+</div>
+<!-- Mensagem Cliente: Confirmação PIX -->
+<div class="flex flex-col items-start max-w-xl">
+<div class="flex items-center gap-2 mb-1 pl-1">
+<span class="font-body-metadata-strong text-body-metadata-strong text-on-surface">Bruno Costa</span>
+<span class="font-mono-data-sm text-mono-data-sm text-secondary">19:38</span>
+</div>
+<div class="p-space-sm rounded-xl rounded-tl-none bg-surface-paper border border-line-mineral text-on-surface text-body-default font-body-default shadow-sm">
+              Vou pagar no PIX agora. Pode me mandar a chave copia-e-cola?
+            </div>
+</div>
+<!-- Mensagem Assistente IA: Envio Chave -->
+<div class="flex flex-col items-start max-w-xl ml-4">
+<div class="flex items-center gap-2 mb-1 pl-1">
+<span class="inline-flex items-center gap-1 font-body-metadata-strong text-body-metadata-strong text-primary-container">
+<span class="material-symbols-outlined text-[16px]">smart_toy</span>
+                IA Supervisão
+              </span>
+<span class="font-mono-data-sm text-mono-data-sm text-secondary">19:39</span>
+</div>
+<div class="p-space-sm rounded-xl rounded-tl-none bg-surface-paper border border-line-mineral text-on-surface text-body-default font-body-default shadow-sm">
+              Aqui está a chave PIX:
+              <div class="mt-2 p-2 rounded bg-surface-container font-mono-data-sm text-mono-data-sm text-on-surface select-all break-all">
+                00020126580014br.gov.bcb.pix0136e921-992a-4bc8-8c10-994b7a12b984520400005303986540584.705802BR
+              </div>
+</div>
+</div>
+<!-- Mensagem Cliente com Envio de Comprovante -->
+<div class="flex flex-col items-start max-w-xl">
+<div class="flex items-center gap-2 mb-1 pl-1">
+<span class="font-body-metadata-strong text-body-metadata-strong text-on-surface">Bruno Costa</span>
+<span class="font-mono-data-sm text-mono-data-sm text-secondary">19:42</span>
+</div>
+<div class="p-space-sm rounded-xl rounded-tl-none bg-surface-paper border border-line-mineral text-on-surface text-body-default font-body-default shadow-sm space-y-2">
+<p>Acabei de pagar via chave aleatória, segue o comprovante!</p>
+<div class="p-2.5 rounded-lg bg-surface-container-low border border-line-mineral flex items-center gap-3">
+<span class="material-symbols-outlined text-[28px] text-primary-container">description</span>
+<div class="flex flex-col">
+<span class="font-body-metadata-strong text-body-metadata-strong text-on-surface">comprovante_pix_8470.pdf</span>
+<span class="font-mono-data-sm text-mono-data-sm text-secondary">142 KB · Transação Nubank</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Registro do Sistema: Notificação do Motor de Validação -->
+<div class="flex items-center justify-center my-2">
+<div class="px-3 py-1.5 rounded-md bg-status-warning-bg text-status-warning font-mono-data-sm text-mono-data-sm flex items-center gap-1.5 border border-status-warning/20">
+<span class="material-symbols-outlined text-[16px]">pending_actions</span>
+<span>Comprovante anexado pelo cliente. Validação humana necessária para prosseguir.</span>
+</div>
+</div>
+</div>
+<!-- Painel Lateral de Ação Operacional (Card de Validação do Pedido) -->
+<aside class="w-[360px] border-l border-line-mineral bg-surface-paper flex flex-col justify-between overflow-y-auto">
+<div class="p-space-md space-y-space-md">
+<!-- Cabeçalho do Bloco de Liquidação -->
+<div>
+<div class="flex items-center justify-between mb-1">
+<span class="font-mono-data-sm text-mono-data-sm text-secondary uppercase tracking-wider">Auditoria de Pagamento</span>
+<span class="font-mono-data text-mono-data font-bold text-primary-container">#DEL-1048</span>
+</div>
+<h3 class="font-headline-panel text-headline-panel text-on-surface">Resumo da Fatura</h3>
+</div>
+<!-- Dados do Pagamento -->
+<div class="p-space-sm rounded-lg bg-surface-container-low border border-line-mineral space-y-space-xs">
+<div class="flex items-baseline justify-between">
+<span class="font-body-metadata text-body-metadata text-secondary">Valor do Pedido:</span>
+<span class="font-mono-metric text-mono-metric text-on-surface font-semibold">R$ 84,70</span>
+</div>
+<div class="flex items-center justify-between text-body-metadata font-body-metadata">
+<span class="text-secondary">Método selecionado:</span>
+<span class="font-mono-data text-mono-data font-medium text-on-surface flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-primary-container">qr_code_2</span> PIX Banco Central
+                </span>
+</div>
+<div class="flex items-center justify-between text-body-metadata font-body-metadata">
+<span class="text-secondary">Status de quitação:</span>
+<span class="font-mono-data-sm text-mono-data-sm px-2 py-0.5 rounded bg-status-warning-bg text-status-warning font-semibold">
+                  Aguardando validação
+                </span>
+</div>
+</div>
+<!-- Visualizador Compacto do Comprovante -->
+<div class="space-y-1.5">
+<span class="font-mono-data-sm text-mono-data-sm uppercase tracking-wider text-secondary">Análise do Comprovante</span>
+<div class="p-space-sm rounded-lg bg-surface-container border border-line-mineral space-y-2">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-secondary">verified_user</span>
+<span class="font-mono-data-sm text-mono-data-sm font-semibold text-on-surface">Dados Extraídos (OCR)</span>
+</div>
+<span class="font-mono-data-sm text-mono-data-sm text-status-positive font-medium">98.4% Match</span>
+</div>
+<div class="font-mono-data-sm text-mono-data-sm space-y-1 text-on-surface-variant">
+<div class="flex justify-between">
+<span class="text-secondary">Pagador:</span>
+<span class="font-medium text-on-surface">Bruno F. Costa</span>
+</div>
+<div class="flex justify-between">
+<span class="text-secondary">Banco Origem:</span>
+<span class="font-medium text-on-surface">Nu Pagamentos S.A.</span>
+</div>
+<div class="flex justify-between">
+<span class="text-secondary">ID Transação:</span>
+<span class="font-medium text-on-surface">E18236120202405121941</span>
+</div>
+<div class="flex justify-between">
+<span class="text-secondary">Horário Registro:</span>
+<span class="font-medium text-on-surface">19:41:04</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Grupo de Ações Críticas -->
+<div class="space-y-2 pt-2 border-t border-line-mineral">
+<button class="w-full h-11 rounded-lg bg-primary-container hover:bg-[#1d4796] active:translate-y-px text-on-primary font-action-label text-action-label flex items-center justify-center gap-2 transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-container focus:ring-offset-2" type="button">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+                Aprovar Pagamento
+              </button>
+<div class="flex items-center gap-2">
+<button class="flex-1 h-11 rounded-lg bg-surface-paper hover:bg-surface-container active:translate-y-px text-status-critical border border-status-critical/30 font-action-label text-action-label flex items-center justify-center gap-1.5 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+                  Recusar
+                </button>
+<button class="flex-1 h-11 rounded-lg bg-surface-paper hover:bg-surface-container active:translate-y-px text-on-surface border border-line-mineral font-action-label text-action-label flex items-center justify-center gap-1.5 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">help_center</span>
+                  Pedir Reenvio
+                </button>
+</div>
+</div>
+<!-- Intervenção Direta do Humano -->
+<div class="p-space-sm rounded-lg bg-status-warning-bg/50 border border-status-warning/20 space-y-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5 text-status-warning">
+<span class="material-symbols-outlined text-[18px]">pan_tool</span>
+<span class="font-body-metadata-strong text-body-metadata-strong">Supervisão Humana</span>
+</div>
+<span class="font-mono-data-sm text-mono-data-sm text-status-warning font-semibold">IA pausada ao intervir</span>
+</div>
+<button class="w-full h-9 rounded bg-surface-paper hover:bg-surface-container text-on-surface border border-line-mineral font-body-metadata-strong text-body-metadata-strong flex items-center justify-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary-container">support_agent</span>
+                Assumir Conversa Manualmente
+              </button>
+</div>
+</div>
+<!-- Rodapé do Card Lateral: Itens Resumidos -->
+<div class="p-space-sm border-t border-line-mineral bg-surface-container-low">
+<span class="font-mono-data-sm text-mono-data-sm uppercase tracking-wider text-secondary block mb-1">Itens do Pedido</span>
+<div class="font-body-metadata text-body-metadata text-on-surface space-y-0.5">
+<div class="flex justify-between">
+<span>1x Smash Duplo Artesanal</span>
+<span class="font-mono-data-sm text-mono-data-sm text-secondary">R$ 54,90</span>
+</div>
+<div class="flex justify-between">
+<span>1x Batata Rústica Pequena</span>
+<span class="font-mono-data-sm text-mono-data-sm text-secondary">R$ 18,90</span>
+</div>
+<div class="flex justify-between">
+<span>1x Refrigerante Lata Zero</span>
+<span class="font-mono-data-sm text-mono-data-sm text-secondary">R$ 6,00</span>
+</div>
+<div class="flex justify-between text-secondary pt-1 border-t border-line-mineral/60">
+<span>Taxa de Entrega (3,2 km)</span>
+<span class="font-mono-data-sm text-mono-data-sm">R$ 4,90</span>
+</div>
+</div>
+</div>
+</aside>
+</div>
+<!-- Barra de Ações Rápidas e Caixa de Envio (Composer Operador) -->
+<footer class="p-space-md bg-surface-paper border-t border-line-mineral flex-shrink-0">
+<!-- Pílulas de Respostas Operacionais Rápidas -->
+<div class="flex items-center gap-2 mb-2.5 overflow-x-auto pb-0.5 scrollbar-none">
+<span class="font-mono-data-sm text-mono-data-sm text-secondary uppercase flex items-center gap-1 flex-shrink-0">
+<span class="material-symbols-outlined text-[16px]">bolt</span> Respostas Rápidas:
+          </span>
+<button class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container border border-line-mineral text-on-surface font-body-metadata text-body-metadata flex-shrink-0 transition-colors" type="button">
+            "Pagamento aprovado! Seu pedido já está na chapa."
+          </button>
+<button class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container border border-line-mineral text-on-surface font-body-metadata text-body-metadata flex-shrink-0 transition-colors" type="button">
+            "Não foi possível confirmar o valor de R$ 84,70. Poderia reenviar?"
+          </button>
+<button class="px-2.5 py-1 rounded bg-surface-container-low hover:bg-surface-container border border-line-mineral text-on-surface font-body-metadata text-body-metadata flex-shrink-0 transition-colors" type="button">
+            "O motoboy já saiu para a sua rota de entrega!"
+          </button>
+</div>
+<!-- Linha de Input e Disparo -->
+<div class="flex items-center gap-space-sm">
+<div class="relative flex-1">
+<input class="w-full h-11 pl-4 pr-10 rounded-lg bg-surface border border-line-mineral text-on-surface placeholder:text-secondary font-body-default text-body-default focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" placeholder="Digite uma mensagem para Bruno Costa (você assumirá o atendimento)..." type="text"/>
+<button class="absolute right-2.5 top-2.5 text-secondary hover:text-on-surface transition-colors" title="Anexar arquivo ou comprovante" type="button">
+<span class="material-symbols-outlined text-[20px]">attach_file</span>
+</button>
+</div>
+<button class="h-11 px-space-md rounded-lg bg-primary-container hover:bg-[#1d4796] active:translate-y-px text-on-primary font-action-label text-action-label flex items-center gap-2 transition-all flex-shrink-0 shadow-sm" type="button">
+<span>Enviar como Mariana Silva</span>
+<span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+</div>
+</footer>
+</section>
+</div>
+</div></main></div></body></html>

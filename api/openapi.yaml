@@ -1,0 +1,1918 @@
+openapi: 3.1.0
+info:
+  title: Entregaí Ops — Admin API
+  version: 1.0.0
+  description: |
+    API administrativa JSON do delivery por WhatsApp. Dinheiro é sempre
+    representado em centavos inteiros (`*_cents`) e também formatado em BRL
+    (`*_brl`). Datas são ISO 8601 em UTC. Erros usam `{code, message, details}`.
+    Mutações aceitam `Idempotency-Key` e versões otimistas via `If-Match: "vN"`.
+servers:
+  - url: /
+security:
+  - sessionCookie: []
+tags:
+  - name: Auth
+  - name: System
+  - name: Orders
+  - name: Payments
+  - name: Conversations
+  - name: Catalog
+  - name: Delivery
+  - name: Settings
+  - name: Customers
+  - name: Metrics
+  - name: Audit
+  - name: Users
+
+paths:
+  /healthz:
+    get:
+      summary: Health check público
+      security: []
+      responses:
+        "200": { description: ok, content: { text/plain: { schema: { type: string } } } }
+        "503": { description: unhealthy }
+  /readyz:
+    get:
+      summary: Readiness público
+      security: []
+      responses:
+        "200": { description: ok }
+        "503": { description: unhealthy }
+  /version:
+    get:
+      summary: Versão e uptime
+      security: []
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      version: { type: string }
+                      app_env: { type: string }
+                      started_at: { type: string, format: date-time }
+                      uptime_sec: { type: integer, format: int64 }
+
+  /api/openapi.yaml:
+    get:
+      summary: Esta especificação
+      security: []
+      responses:
+        "200": { description: OpenAPI YAML, content: { application/yaml: { schema: { type: string } } } }
+
+  /api/auth/login:
+    post:
+      tags: [Auth]
+      summary: Login por e-mail e senha
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string }
+      responses:
+        "200":
+          description: Sessão criada; cookie HttpOnly definido
+          headers:
+            Set-Cookie:
+              schema: { type: string }
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      user: { $ref: "#/components/schemas/User" }
+                      csrf_token: { type: string }
+                      expires_at: { type: string, format: date-time }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "422": { $ref: "#/components/responses/Validation" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /api/auth/logout:
+    post:
+      tags: [Auth]
+      summary: Encerra a sessão atual
+      parameters:
+        - $ref: "#/components/parameters/CSRF"
+      responses:
+        "204": { description: encerrada }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+
+  /api/auth/me:
+    get:
+      tags: [Auth]
+      summary: Sessão atual
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      user: { $ref: "#/components/schemas/User" }
+                      csrf_token: { type: string }
+                      expires_at: { type: string, format: date-time }
+                      step_up_until: { type: string, format: date-time, nullable: true }
+                      permissions: { type: array, items: { type: string } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /api/auth/step-up:
+    post:
+      tags: [Auth]
+      summary: Confirma a senha e libera operações sensíveis por alguns minutos
+      parameters:
+        - $ref: "#/components/parameters/CSRF"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [password]
+              properties:
+                password: { type: string }
+      responses:
+        "200":
+          description: step-up liberado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      step_up_until: { type: string, format: date-time }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "429": { $ref: "#/components/responses/RateLimited" }
+
+  /api/auth/password:
+    post:
+      tags: [Auth]
+      summary: Troca a senha do usuário autenticado
+      parameters:
+        - $ref: "#/components/parameters/CSRF"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [current_password, new_password]
+              properties:
+                current_password: { type: string }
+                new_password: { type: string, minLength: 12 }
+      responses:
+        "200": { description: senha alterada }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "422": { $ref: "#/components/responses/Validation" }
+
+  /api/system/status:
+    get:
+      tags: [System]
+      summary: Status consolidado da operação
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      version: { type: string }
+                      app_env: { type: string }
+                      time: { type: string, format: date-time }
+                      uptime_sec: { type: integer, format: int64 }
+                      queue_len: { type: integer }
+                      store: { type: object }
+                      orders_by_status: { type: array, items: { $ref: "#/components/schemas/StatusCount" } }
+                      payments_by_status: { type: array, items: { $ref: "#/components/schemas/StatusCount" } }
+                      whatsapp: { $ref: "#/components/schemas/WhatsAppStatus" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /api/system/llm-config:
+    get:
+      tags: [System]
+      summary: Configuração ativa do provedor de IA (sem retornar a chave)
+      responses:
+        "200":
+          description: configuração sem segredo
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      provider: { type: string }
+                      base_url: { type: string }
+                      model: { type: string }
+                      api_key_configured: { type: boolean }
+                      version: { type: integer, format: int64 }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    put:
+      tags: [System]
+      summary: Atualiza o provedor de IA sem reiniciar (admin + step-up)
+      parameters:
+        - $ref: "#/components/parameters/CSRF"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [provider, base_url, model, expected_version]
+              properties:
+                provider: { type: string, enum: [offline, openai, deepseek, ollama, lmstudio, groq, openrouter, openai-compatible] }
+                base_url: { type: string, maxLength: 2048 }
+                model: { type: string, maxLength: 128 }
+                api_key: { type: string, maxLength: 4096, description: "Opcional; vazio mantém a chave atual quando o provedor e a URL não mudam." }
+                clear_api_key: { type: boolean }
+                expected_version: { type: integer, format: int64, minimum: 0 }
+      responses:
+        "200": { description: provedor salvo e aplicado }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "412": { description: versão desatualizada }
+        "422": { $ref: "#/components/responses/Validation" }
+
+  /api/system/whatsapp:
+    get:
+      tags: [System]
+      summary: Estado do transporte WhatsApp
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: "#/components/schemas/WhatsAppStatus" }
+  /api/system/whatsapp/qr:
+    get:
+      tags: [System]
+      summary: QR pendente para pareamento
+      responses:
+        "200": { description: ok }
+  /api/system/whatsapp/reconnect:
+    post:
+      tags: [System]
+      summary: Reconecta o transporte (admin + step-up)
+      parameters:
+        - $ref: "#/components/parameters/CSRF"
+      responses:
+        "200": { description: reconectado }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /api/system/whatsapp/logout:
+    post:
+      tags: [System]
+      summary: Desconecta o WhatsApp (admin + step-up)
+      parameters:
+        - $ref: "#/components/parameters/CSRF"
+      responses:
+        "200": { description: desconectado }
+        "403": { $ref: "#/components/responses/Forbidden" }
+
+  /api/events:
+    get:
+      tags: [System]
+      summary: Stream SSE de eventos
+      description: |
+        Envia eventos `order.created`, `order.updated`, `payment.receipt`,
+        `payment.updated`, `message.inbound`, `message.outbound`,
+        `conversation.updated`, `whatsapp.qr`, `whatsapp.status`,
+        `customer.blocked` e `customer.unblocked`. Reconecte com `Last-Event-ID`.
+      responses:
+        "200":
+          description: stream
+          content:
+            text/event-stream:
+              schema: { type: string }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /api/orders:
+    get:
+      tags: [Orders]
+      summary: Lista pedidos com paginação por cursor
+      parameters:
+        - { name: status, in: query, schema: { type: string }, description: "Status ou `open`" }
+        - { name: payment_status, in: query, schema: { type: string, enum: [pending, approved, rejected] } }
+        - { name: search, in: query, schema: { type: string } }
+        - { name: from, in: query, schema: { type: string, format: date-time } }
+        - { name: to, in: query, schema: { type: string, format: date-time } }
+        - { name: cursor, in: query, schema: { type: integer, format: int64 } }
+        - { name: limit, in: query, schema: { type: integer, default: 50, maximum: 100 } }
+        - { name: oldest, in: query, schema: { type: boolean, default: false } }
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Page"
+                  - type: object
+                    properties:
+                      data: { type: array, items: { $ref: "#/components/schemas/Order" } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+  /api/orders/{id}:
+    get:
+      tags: [Orders]
+      summary: Detalhe do pedido
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "200":
+          description: ok
+          headers:
+            ETag: { schema: { type: string } }
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: "#/components/schemas/Order" }
+        "304": { description: não modificado }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /api/orders/{id}/status:
+    patch:
+      tags: [Orders]
+      summary: Avança o pedido para preparando, em rota ou entregue
+      parameters:
+        - $ref: "#/components/parameters/ID"
+        - $ref: "#/components/parameters/CSRF"
+        - $ref: "#/components/parameters/Idempotency"
+        - $ref: "#/components/parameters/IfMatch"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status: { type: string, enum: [preparing, out_for_delivery, delivered] }
+                note: { type: string, maxLength: 300 }
+                expected_version: { type: integer, format: int64 }
+      responses:
+        "200":
+          description: atualizado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: "#/components/schemas/Order" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "412": { $ref: "#/components/responses/PreconditionFailed" }
+
+  /api/orders/{id}/cancel:
+    post:
+      tags: [Orders]
+      summary: Cancela e devolve estoque
+      parameters:
+        - $ref: "#/components/parameters/ID"
+        - $ref: "#/components/parameters/CSRF"
+        - $ref: "#/components/parameters/Idempotency"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reason]
+              properties:
+                reason: { type: string, minLength: 3, maxLength: 300 }
+      responses:
+        "200": { description: cancelado }
+        "409": { $ref: "#/components/responses/Conflict" }
+
+  /api/payments:
+    get:
+      tags: [Payments]
+      summary: Lista pagamentos
+      parameters:
+        - { name: status, in: query, schema: { type: string, enum: [pending, approved, rejected] } }
+        - { name: cursor, in: query, schema: { type: integer, format: int64 } }
+        - { name: limit, in: query, schema: { type: integer, default: 50 } }
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Page"
+                  - type: object
+                    properties:
+                      data: { type: array, items: { $ref: "#/components/schemas/Payment" } }
+  /api/payments/{id}:
+    get:
+      tags: [Payments]
+      summary: Detalhe do pagamento
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: "#/components/schemas/Payment" }
+  /api/payments/{id}/receipt:
+    get:
+      tags: [Payments]
+      summary: Baixa o comprovante armazenado
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "200":
+          description: arquivo
+          content:
+            application/octet-stream:
+              schema: { type: string, format: binary }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /api/payments/{id}/approve:
+    post:
+      tags: [Payments]
+      summary: Aprova o pagamento (único caminho para paid_confirmed)
+      parameters:
+        - $ref: "#/components/parameters/ID"
+        - $ref: "#/components/parameters/CSRF"
+        - $ref: "#/components/parameters/Idempotency"
+      responses:
+        "200":
+          description: aprovado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: "#/components/schemas/Payment" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /api/payments/{id}/reject:
+    post:
+      tags: [Payments]
+      summary: Recusa o comprovante e devolve o pedido para awaiting_payment
+      parameters:
+        - $ref: "#/components/parameters/ID"
+        - $ref: "#/components/parameters/CSRF"
+        - $ref: "#/components/parameters/Idempotency"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reason]
+              properties:
+                reason: { type: string, minLength: 3, maxLength: 300 }
+      responses:
+        "200": { description: recusado }
+        "403": { $ref: "#/components/responses/Forbidden" }
+
+  /api/conversations:
+    get:
+      tags: [Conversations]
+      summary: Lista conversas
+      parameters:
+        - { name: mode, in: query, schema: { type: string, enum: [ai, human] } }
+        - { name: cursor, in: query, schema: { type: integer, format: int64 } }
+        - { name: limit, in: query, schema: { type: integer, default: 50 } }
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Page"
+                  - type: object
+                    properties:
+                      data: { type: array, items: { $ref: "#/components/schemas/Conversation" } }
+  /api/conversations/{id}:
+    get:
+      tags: [Conversations]
+      summary: Conversa com mensagens recentes e pedidos do cliente
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "200": { description: ok }
+  /api/conversations/{id}/messages:
+    get:
+      tags: [Conversations]
+      summary: Mensagens (mais recentes primeiro)
+      parameters:
+        - $ref: "#/components/parameters/ID"
+        - { name: before_id, in: query, schema: { type: integer, format: int64 } }
+        - { name: limit, in: query, schema: { type: integer, default: 50, maximum: 200 } }
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Page"
+                  - type: object
+                    properties:
+                      data: { type: array, items: { $ref: "#/components/schemas/Message" } }
+    post:
+      tags: [Conversations]
+      summary: Envia mensagem humana (exige modo human)
+      parameters:
+        - $ref: "#/components/parameters/ID"
+        - $ref: "#/components/parameters/CSRF"
+        - $ref: "#/components/parameters/Idempotency"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [body]
+              properties:
+                body: { type: string, maxLength: 4000 }
+      responses:
+        "201":
+          description: enviada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: "#/components/schemas/Message" }
+        "409": { description: "conversa em modo ai ou WhatsApp desconectado" }
+  /api/conversations/{id}/mode:
+    patch:
+      tags: [Conversations]
+      summary: Alterna entre IA e atendimento humano
+      parameters:
+        - $ref: "#/components/parameters/ID"
+        - $ref: "#/components/parameters/CSRF"
+        - $ref: "#/components/parameters/Idempotency"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [mode]
+              properties:
+                mode: { type: string, enum: [ai, human] }
+                note: { type: string }
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: "#/components/schemas/Conversation" }
+  /api/conversations/{id}/read:
+    post:
+      tags: [Conversations]
+      summary: Marca a conversa como lida
+      parameters:
+        - $ref: "#/components/parameters/ID"
+        - $ref: "#/components/parameters/CSRF"
+      responses:
+        "204": { description: ok }
+
+  /api/catalog/categories:
+    get:
+      tags: [Catalog]
+      summary: Lista categorias
+      parameters:
+        - { name: include_inactive, in: query, schema: { type: boolean } }
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: "#/components/schemas/Category" } }
+    post:
+      tags: [Catalog]
+      summary: Cria categoria (admin + step-up)
+      parameters:
+        - $ref: "#/components/parameters/CSRF"
+        - $ref: "#/components/parameters/Idempotency"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties:
+                name: { type: string, maxLength: 80 }
+                position: { type: integer }
+                active: { type: boolean, default: true }
+      responses:
+        "201":
+          description: criada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: "#/components/schemas/Category" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /api/catalog/categories/{id}:
+    patch:
+      tags: [Catalog]
+      summary: Edita categoria
+      parameters:
+        - $ref: "#/components/parameters/ID"
+        - $ref: "#/components/parameters/CSRF"
+        - $ref: "#/components/parameters/Idempotency"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string }
+                position: { type: integer }
+                active: { type: boolean }
+                expected_version: { type: integer, format: int64 }
+      responses:
+        "200": { description: ok }
+    delete:
+      tags: [Catalog]
+      summary: Desativa categoria
+      parameters:
+        - $ref: "#/components/parameters/ID"
+        - $ref: "#/components/parameters/CSRF"
+        - { name: version, in: query, schema: { type: integer, format: int64 } }
+      responses:
+        "204": { description: ok }
+
+  /api/catalog/items:
+    get:
+      tags: [Catalog]
+      summary: Lista itens
+      parameters:
+        - { name: category_id, in: query, schema: { type: integer, format: int64 } }
+        - { name: search, in: query, schema: { type: string } }
+        - { name: active_only, in: query, schema: { type: boolean } }
+        - { name: low_stock, in: query, schema: { type: boolean } }
+        - { name: cursor, in: query, schema: { type: integer, format: int64 } }
+        - { name: limit, in: query, schema: { type: integer, default: 50 } }
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Page"
+                  - type: object
+                    properties:
+                      data: { type: array, items: { $ref: "#/components/schemas/Item" } }
+    post:
+      tags: [Catalog]
+      summary: Cria item
+      parameters:
+        - $ref: "#/components/parameters/CSRF"
+        - $ref: "#/components/parameters/Idempotency"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ItemInput" }
+      responses:
+        "201":
+          description: criado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: "#/components/schemas/Item" }
+  /api/catalog/items/{id}:
+    get:
+      tags: [Catalog]
+      summary: Detalhe do item
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: "#/components/schemas/Item" }
+    patch:
+      tags: [Catalog]
+      summary: Edita item
+      parameters:
+        - $ref: "#/components/parameters/ID"
+        - $ref: "#/components/parameters/CSRF"
+        - $ref: "#/components/parameters/Idempotency"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ItemInput" }
+      responses:
+        "200": { description: ok }
+    delete:
+      tags: [Catalog]
+      summary: Desativa item
+      parameters:
+        - $ref: "#/components/parameters/ID"
+        - $ref: "#/components/parameters/CSRF"
+        - { name: version, in: query, schema: { type: integer, format: int64 } }
+      responses:
+        "204": { description: ok }
+
+  /api/catalog/items/{id}/aliases:
+    post:
+      tags: [Catalog]
+      summary: Adiciona sinônimo de busca
+      parameters:
+        - $ref: "#/components/parameters/ID"
+        - $ref: "#/components/parameters/CSRF"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [alias]
+              properties:
+                alias: { type: string, maxLength: 80 }
+      responses:
+        "201": { description: criado }
+  /api/catalog/aliases/{id}:
+    delete:
+      tags: [Catalog]
+      summary: Remove sinônimo
+      parameters:
+        - $ref: "#/components/parameters/ID"
+        - $ref: "#/components/parameters/CSRF"
+      responses:
+        "204": { description: ok }
+  /api/catalog/items/{id}/extras:
+    post:
+      tags: [Catalog]
+      summary: Adiciona adicional
+      parameters:
+        - $ref: "#/components/parameters/ID"
+        - $ref: "#/components/parameters/CSRF"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ExtraInput" }
+      responses:
+        "201": { description: criado }
+  /api/catalog/extras/{id}:
+    patch:
+      tags: [Catalog]
+      summary: Edita adicional
+      parameters:
+        - $ref: "#/components/parameters/ID"
+        - $ref: "#/components/parameters/CSRF"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ExtraInput" }
+      responses:
+        "200": { description: ok }
+    delete:
+      tags: [Catalog]
+      summary: Remove adicional
+      parameters:
+        - $ref: "#/components/parameters/ID"
+        - $ref: "#/components/parameters/CSRF"
+      responses:
+        "204": { description: ok }
+  /api/catalog/stock:
+    get:
+      tags: [Catalog]
+      summary: Estoque de todos os itens
+      responses:
+        "200": { description: ok }
+  /api/catalog/items/{id}/stock:
+    post:
+      tags: [Catalog]
+      summary: Ajusta estoque para um valor absoluto (admin + step-up)
+      parameters:
+        - $ref: "#/components/parameters/ID"
+        - $ref: "#/components/parameters/CSRF"
+        - $ref: "#/components/parameters/Idempotency"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [quantity, reason]
+              properties:
+                quantity: { type: integer, minimum: 0 }
+                reason: { type: string, minLength: 1, maxLength: 300 }
+      responses:
+        "200": { description: ok }
+
+  /api/delivery-areas:
+    get:
+      tags: [Delivery]
+      summary: Lista áreas de entrega
+      parameters:
+        - { name: include_inactive, in: query, schema: { type: boolean } }
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: "#/components/schemas/DeliveryArea" } }
+    post:
+      tags: [Delivery]
+      summary: Cria área
+      parameters:
+        - $ref: "#/components/parameters/CSRF"
+        - $ref: "#/components/parameters/Idempotency"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/DeliveryAreaInput" }
+      responses:
+        "201": { description: criada }
+
+  /api/delivery-areas/quote:
+    get:
+      tags: [Delivery]
+      summary: Simula cobertura usando a mesma resolução de área do checkout
+      parameters:
+        - { name: cep, in: query, schema: { type: string } }
+        - { name: address, in: query, schema: { type: string } }
+      responses:
+        "200":
+          description: área encontrada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: "#/components/schemas/DeliveryArea" }
+        "404":
+          description: fora da área de entrega
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /api/delivery-areas/{id}:
+    get:
+      tags: [Delivery]
+      summary: Detalhe da área
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "200": { description: ok }
+    patch:
+      tags: [Delivery]
+      summary: Edita área (gera versão histórica)
+      parameters:
+        - $ref: "#/components/parameters/ID"
+        - $ref: "#/components/parameters/CSRF"
+        - $ref: "#/components/parameters/Idempotency"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/DeliveryAreaInput" }
+      responses:
+        "200": { description: ok }
+    delete:
+      tags: [Delivery]
+      summary: Desativa área
+      parameters:
+        - $ref: "#/components/parameters/ID"
+        - $ref: "#/components/parameters/CSRF"
+      responses:
+        "204": { description: ok }
+  /api/delivery-areas/{id}/versions:
+    get:
+      tags: [Delivery]
+      summary: Histórico de versões da área
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "200": { description: ok }
+  /api/delivery-areas/{id}/versions/{version}/restore:
+    post:
+      tags: [Delivery]
+      summary: Restaura uma versão histórica
+      parameters:
+        - $ref: "#/components/parameters/ID"
+        - { name: version, in: path, required: true, schema: { type: integer, format: int64 } }
+        - $ref: "#/components/parameters/CSRF"
+        - $ref: "#/components/parameters/Idempotency"
+      responses:
+        "200": { description: ok }
+
+  /api/delivery/quote:
+    post:
+      tags: [Delivery]
+      summary: Simula frete por distância/ponto no mapa ou por CEP
+      parameters:
+        - $ref: "#/components/parameters/CSRF"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/DeliveryQuoteInput" }
+      responses:
+        "200":
+          description: resultado da simulação (disponível, bloqueado ou fora)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: "#/components/schemas/DeliveryQuote" }
+  /api/delivery-config:
+    get:
+      tags: [Delivery]
+      summary: Configuração do simulador de entrega
+      responses:
+        "200": { description: ok }
+    put:
+      tags: [Delivery]
+      summary: Define se a cotação padrão usa CEP/bairro
+      parameters:
+        - $ref: "#/components/parameters/CSRF"
+        - $ref: "#/components/parameters/Idempotency"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [use_areas]
+              properties:
+                use_areas: { type: boolean }
+      responses:
+        "200": { description: ok }
+  /api/delivery-bands:
+    get:
+      tags: [Delivery]
+      summary: Lista faixas de distância
+      parameters:
+        - { name: include_inactive, in: query, schema: { type: boolean } }
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: "#/components/schemas/DeliveryBand" } }
+    post:
+      tags: [Delivery]
+      summary: Cria faixa de distância
+      parameters:
+        - $ref: "#/components/parameters/CSRF"
+        - $ref: "#/components/parameters/Idempotency"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/DeliveryBandInput" }
+      responses:
+        "201": { description: criada }
+  /api/delivery-bands/{id}:
+    get:
+      tags: [Delivery]
+      summary: Detalhe da faixa
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "200": { description: ok }
+    patch:
+      tags: [Delivery]
+      summary: Edita faixa de distância
+      parameters:
+        - $ref: "#/components/parameters/ID"
+        - $ref: "#/components/parameters/CSRF"
+        - $ref: "#/components/parameters/Idempotency"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/DeliveryBandInput" }
+      responses:
+        "200": { description: ok }
+    delete:
+      tags: [Delivery]
+      summary: Desativa faixa de distância
+      parameters:
+        - $ref: "#/components/parameters/ID"
+        - { name: version, in: query, schema: { type: integer, format: int64 } }
+        - $ref: "#/components/parameters/CSRF"
+      responses:
+        "204": { description: ok }
+  /api/delivery-polygons:
+    get:
+      tags: [Delivery]
+      summary: Lista polígonos desenhados no mapa
+      parameters:
+        - { name: include_inactive, in: query, schema: { type: boolean } }
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: "#/components/schemas/DeliveryPolygon" } }
+    post:
+      tags: [Delivery]
+      summary: Cria polígono de bloqueio ou zona especial
+      parameters:
+        - $ref: "#/components/parameters/CSRF"
+        - $ref: "#/components/parameters/Idempotency"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/DeliveryPolygonInput" }
+      responses:
+        "201": { description: criado }
+  /api/delivery-polygons/{id}:
+    get:
+      tags: [Delivery]
+      summary: Detalhe do polígono
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "200": { description: ok }
+    patch:
+      tags: [Delivery]
+      summary: Edita polígono
+      parameters:
+        - $ref: "#/components/parameters/ID"
+        - $ref: "#/components/parameters/CSRF"
+        - $ref: "#/components/parameters/Idempotency"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/DeliveryPolygonInput" }
+      responses:
+        "200": { description: ok }
+    delete:
+      tags: [Delivery]
+      summary: Desativa polígono
+      parameters:
+        - $ref: "#/components/parameters/ID"
+        - { name: version, in: query, schema: { type: integer, format: int64 } }
+        - $ref: "#/components/parameters/CSRF"
+      responses:
+        "204": { description: ok }
+
+  /api/settings:
+    get:
+      tags: [Settings]
+      summary: Configurações da loja
+      responses:
+        "200":
+          description: ok
+          headers:
+            ETag: { schema: { type: string } }
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: "#/components/schemas/Settings" }
+    put:
+      tags: [Settings]
+      summary: Atualiza configurações (admin + step-up)
+      parameters:
+        - $ref: "#/components/parameters/CSRF"
+        - $ref: "#/components/parameters/Idempotency"
+        - $ref: "#/components/parameters/IfMatch"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                store_name: { type: string }
+                pix_key: { type: string }
+                pix_holder: { type: string }
+                min_order_cents: { type: integer }
+                prep_time_min: { type: integer }
+                open_override: { type: string, enum: [auto, open, closed] }
+                hours: { type: object }
+                messages: { type: object, additionalProperties: { type: string } }
+                expected_version: { type: integer, format: int64 }
+      responses:
+        "200": { description: ok }
+        "412": { $ref: "#/components/responses/PreconditionFailed" }
+
+  /api/customers:
+    get:
+      tags: [Customers]
+      summary: Lista clientes
+      parameters:
+        - { name: search, in: query, schema: { type: string } }
+        - { name: tier, in: query, schema: { type: string, enum: [new, known, trusted] } }
+        - { name: cursor, in: query, schema: { type: integer, format: int64 } }
+        - { name: limit, in: query, schema: { type: integer, default: 50 } }
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Page"
+                  - type: object
+                    properties:
+                      data: { type: array, items: { $ref: "#/components/schemas/Customer" } }
+  /api/customers/{id}:
+    get:
+      tags: [Customers]
+      summary: Detalhe do cliente
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "200": { description: ok }
+  /api/customers/{id}/tier:
+    patch:
+      tags: [Customers]
+      summary: Define o tier manualmente (admin + step-up)
+      parameters:
+        - $ref: "#/components/parameters/ID"
+        - $ref: "#/components/parameters/CSRF"
+        - $ref: "#/components/parameters/Idempotency"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [tier]
+              properties:
+                tier: { type: string, enum: [new, known, trusted] }
+                expected_version: { type: integer, format: int64 }
+      responses:
+        "200": { description: ok }
+
+  /api/blocks:
+    get:
+      tags: [Customers]
+      summary: Lista bloqueios
+      parameters:
+        - { name: active_only, in: query, schema: { type: boolean, default: true } }
+      responses:
+        "200": { description: ok }
+    post:
+      tags: [Customers]
+      summary: Bloqueia um cliente (admin + step-up)
+      parameters:
+        - $ref: "#/components/parameters/CSRF"
+        - $ref: "#/components/parameters/Idempotency"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [customer_id, reason]
+              properties:
+                customer_id: { type: integer, format: int64 }
+                reason: { type: string, minLength: 3 }
+                duration_hours: { type: integer, minimum: 0, maximum: 8760 }
+      responses:
+        "201": { description: bloqueado }
+  /api/blocks/{id}:
+    delete:
+      tags: [Customers]
+      summary: Revoga bloqueio (admin + step-up)
+      parameters:
+        - $ref: "#/components/parameters/ID"
+        - $ref: "#/components/parameters/CSRF"
+      responses:
+        "204": { description: ok }
+
+  /api/metrics/overview:
+    get:
+      tags: [Metrics]
+      summary: Visão geral de hoje, semana e mês
+      description: |
+        Inclui `today.guard_blocked`, a contagem de saídas recusadas pelo
+        Guardião desde o início do dia local (`audit_log.action =
+        bot.guard_rejected`).
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: object
+                    required: [today, open_orders, queue_len]
+                    properties:
+                      today:
+                        type: object
+                        required:
+                          [orders, revenue_cents, revenue_brl, pending_review,
+                           human_chats, messages_in, messages_out, guard_blocked]
+                        properties:
+                          orders: { type: integer }
+                          revenue_cents: { type: integer }
+                          revenue_brl: { type: string }
+                          pending_review: { type: integer }
+                          human_chats: { type: integer }
+                          messages_in: { type: integer }
+                          messages_out: { type: integer }
+                          guard_blocked: { type: integer, minimum: 0 }
+                      open_orders: { type: integer }
+                      queue_len: { type: integer }
+  /api/metrics/daily:
+    get:
+      tags: [Metrics]
+      summary: Séries diárias
+      parameters:
+        - { name: days, in: query, schema: { type: integer, default: 30, maximum: 365 } }
+        - { name: from, in: query, schema: { type: string, format: date } }
+        - { name: to, in: query, schema: { type: string, format: date } }
+      responses:
+        "200": { description: ok }
+  /api/metrics/top-items:
+    get:
+      tags: [Metrics]
+      summary: Itens mais vendidos
+      parameters:
+        - { name: days, in: query, schema: { type: integer, default: 30 } }
+        - { name: limit, in: query, schema: { type: integer, default: 10 } }
+      responses:
+        "200": { description: ok }
+  /api/metrics/llm:
+    get:
+      tags: [Metrics]
+      summary: Consumo e orçamento de IA
+      parameters:
+        - { name: days, in: query, schema: { type: integer, default: 14 } }
+      responses:
+        "200": { description: ok }
+
+  /api/audit:
+    get:
+      tags: [Audit]
+      summary: Auditoria (admin)
+      parameters:
+        - { name: actor_type, in: query, schema: { type: string, enum: [human, system, customer] } }
+        - { name: action, in: query, schema: { type: string } }
+        - { name: entity_type, in: query, schema: { type: string } }
+        - { name: entity_id, in: query, schema: { type: integer, format: int64 } }
+        - { name: from, in: query, schema: { type: string, format: date-time } }
+        - { name: to, in: query, schema: { type: string, format: date-time } }
+        - { name: cursor, in: query, schema: { type: integer, format: int64 } }
+        - { name: limit, in: query, schema: { type: integer, default: 50 } }
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Page"
+                  - type: object
+                    properties:
+                      data: { type: array, items: { $ref: "#/components/schemas/AuditEntry" } }
+        "403": { $ref: "#/components/responses/Forbidden" }
+
+  /api/security/guard-check:
+    post:
+      tags: [Security]
+      summary: Testa o guard de saída em sandbox (não chama LLM nem WhatsApp)
+      parameters:
+        - $ref: "#/components/parameters/CSRF"
+        - $ref: "#/components/parameters/Idempotency"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [text]
+              properties:
+                text: { type: string, maxLength: 4000 }
+                allowed_money_cents:
+                  type: array
+                  maxItems: 100
+                  items: { type: integer, format: int64, minimum: 1 }
+      responses:
+        "200":
+          description: resultado da validação
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    required: [allowed, violations, cleaned, max_chars, latency_ms, checked_at]
+                    properties:
+                      allowed: { type: boolean }
+                      violations: { type: array, items: { type: string } }
+                      cleaned: { type: string }
+                      max_chars: { type: integer }
+                      latency_ms: { type: integer, format: int64 }
+                      checked_at: { type: string, format: date-time }
+        "422": { $ref: "#/components/responses/Validation" }
+
+  /api/users:
+    get:
+      tags: [Users]
+      summary: Lista usuários (admin)
+      parameters:
+        - { name: include_inactive, in: query, schema: { type: boolean } }
+      responses:
+        "200": { description: ok }
+    post:
+      tags: [Users]
+      summary: Cria usuário (admin + step-up)
+      parameters:
+        - $ref: "#/components/parameters/CSRF"
+        - $ref: "#/components/parameters/Idempotency"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                name: { type: string }
+                password: { type: string, minLength: 12 }
+                role: { type: string, enum: [operator, admin], default: operator }
+      responses:
+        "201": { description: criado }
+  /api/users/{id}:
+    patch:
+      tags: [Users]
+      summary: Atualiza usuário (admin + step-up)
+      parameters:
+        - $ref: "#/components/parameters/ID"
+        - $ref: "#/components/parameters/CSRF"
+        - $ref: "#/components/parameters/Idempotency"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string }
+                role: { type: string, enum: [operator, admin] }
+                active: { type: boolean }
+                new_password: { type: string, minLength: 12 }
+                expected_version: { type: integer, format: int64 }
+      responses:
+        "200": { description: ok }
+    delete:
+      tags: [Users]
+      summary: Desativa usuário (admin + step-up)
+      parameters:
+        - $ref: "#/components/parameters/ID"
+        - $ref: "#/components/parameters/CSRF"
+        - $ref: "#/components/parameters/Idempotency"
+      responses:
+        "204": { description: ok }
+
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: entregai_session
+  headers:
+    Idempotency-Replayed:
+      description: "`true` quando a resposta veio do cache de idempotencia"
+      schema: { type: string }
+  parameters:
+    ID:
+      name: id
+      in: path
+      required: true
+      schema: { type: integer, format: int64, minimum: 1 }
+    CSRF:
+      name: X-CSRF-Token
+      in: header
+      required: true
+      schema: { type: string }
+    Idempotency:
+      name: Idempotency-Key
+      in: header
+      required: false
+      schema: { type: string, minLength: 8, maxLength: 128 }
+    IfMatch:
+      name: If-Match
+      in: header
+      required: false
+      schema: { type: string, example: '"v3"' }
+  responses:
+    Unauthorized:
+      description: autenticação necessária
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    Forbidden:
+      description: permissão, CSRF ou step-up inválido
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    NotFound:
+      description: não encontrado
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    Validation:
+      description: validação falhou
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    Conflict:
+      description: conflito de estado
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    PreconditionFailed:
+      description: versão desatualizada
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    RateLimited:
+      description: muitas requisições
+      headers:
+        Retry-After: { schema: { type: integer } }
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+  schemas:
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: string }
+        message: { type: string }
+        details: { nullable: true }
+    Page:
+      type: object
+      properties:
+        page:
+          type: object
+          properties:
+            next_cursor: { type: string }
+            has_more: { type: boolean }
+    User:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        email: { type: string, format: email }
+        name: { type: string }
+        role: { type: string, enum: [operator, admin] }
+        active: { type: boolean }
+        version: { type: integer, format: int64 }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    StatusCount:
+      type: object
+      properties:
+        status: { type: string }
+        count: { type: integer, format: int64 }
+        label: { type: string }
+    WhatsAppStatus:
+      type: object
+      properties:
+        provider: { type: string }
+        connected: { type: boolean }
+        logged_in: { type: boolean }
+        self_jid: { type: string }
+        push_name: { type: string }
+        has_qr: { type: boolean }
+        updated_at: { type: string, format: date-time }
+        last_error: { type: string }
+    Customer:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        wa_jid: { type: string }
+        phone: { type: string }
+        push_name: { type: string }
+        tier: { type: string, enum: [new, known, trusted] }
+        strikes: { type: integer }
+        blocked: { type: boolean }
+        blocked_until: { type: string, format: date-time, nullable: true }
+        orders_paid: { type: integer }
+        total_spent_cents: { type: integer, format: int64 }
+        total_spent_brl: { type: string }
+        created_at: { type: string, format: date-time }
+        last_seen_at: { type: string, format: date-time, nullable: true }
+        version: { type: integer, format: int64 }
+    Category:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        name: { type: string }
+        position: { type: integer }
+        active: { type: boolean }
+        version: { type: integer, format: int64 }
+    Alias:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        item_id: { type: integer, format: int64 }
+        alias: { type: string }
+    Extra:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        item_id: { type: integer, format: int64 }
+        name: { type: string }
+        price_cents: { type: integer, format: int64 }
+        price_brl: { type: string }
+        active: { type: boolean }
+        max_qty: { type: integer }
+    ExtraInput:
+      type: object
+      required: [name, price_cents]
+      properties:
+        name: { type: string, maxLength: 80 }
+        price_cents: { type: integer, minimum: 0 }
+        active: { type: boolean, default: true }
+        max_qty: { type: integer, minimum: 1, maximum: 20, default: 1 }
+    Item:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        category_id: { type: integer, format: int64 }
+        category: { type: string }
+        name: { type: string }
+        description: { type: string }
+        price_cents: { type: integer, format: int64 }
+        price_brl: { type: string }
+        stock_qty: { type: integer, format: int64 }
+        track_stock: { type: boolean }
+        sold_out: { type: boolean }
+        active: { type: boolean }
+        position: { type: integer }
+        image_url: { type: string }
+        version: { type: integer, format: int64 }
+        aliases: { type: array, items: { $ref: "#/components/schemas/Alias" } }
+        extras:
+          type: array
+          items: { $ref: "#/components/schemas/Extra" }
+    ItemInput:
+      type: object
+      required: [category_id, name, price_cents]
+      properties:
+        category_id: { type: integer, format: int64 }
+        name: { type: string, maxLength: 120 }
+        description: { type: string, maxLength: 500 }
+        price_cents: { type: integer, minimum: 0 }
+        stock_qty: { type: integer, minimum: 0 }
+        track_stock: { type: boolean }
+        active: { type: boolean, default: true }
+        position: { type: integer }
+        image_url: { type: string, maxLength: 500 }
+        aliases:
+          type: array
+          items: { type: string }
+        extras:
+          type: array
+          items: { $ref: "#/components/schemas/ExtraInput" }
+        expected_version: { type: integer, format: int64 }
+    DeliveryArea:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        name: { type: string }
+        cep_prefixes: { type: string }
+        fee_cents: { type: integer, format: int64 }
+        fee_brl: { type: string }
+        eta_min_minutes: { type: integer }
+        eta_max_minutes: { type: integer }
+        min_order_cents: { type: integer, format: int64 }
+        min_order_brl: { type: string }
+        active: { type: boolean }
+        version: { type: integer, format: int64 }
+    DeliveryAreaInput:
+      type: object
+      required: [name, cep_prefixes]
+      properties:
+        name: { type: string, maxLength: 80 }
+        cep_prefixes: { type: string, example: "01000,20000" }
+        fee_cents: { type: integer, minimum: 0 }
+        eta_min_minutes: { type: integer, minimum: 0 }
+        eta_max_minutes: { type: integer, minimum: 0 }
+        min_order_cents: { type: integer, minimum: 0 }
+        active: { type: boolean, default: true }
+        expected_version: { type: integer, format: int64 }
+    DeliveryPoint:
+      type: object
+      required: [x_m, y_m]
+      properties:
+        x_m: { type: integer, minimum: -100000, maximum: 100000 }
+        y_m: { type: integer, minimum: -100000, maximum: 100000 }
+    DeliveryBand:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        name: { type: string }
+        max_distance_m: { type: integer, description: "raio da faixa em metros" }
+        fee_cents: { type: integer, format: int64 }
+        fee_brl: { type: string }
+        min_order_cents: { type: integer, format: int64 }
+        min_order_brl: { type: string }
+        free_above_cents: { type: integer, format: int64 }
+        free_above_brl: { type: string }
+        eta_min_minutes: { type: integer }
+        eta_max_minutes: { type: integer }
+        active: { type: boolean }
+        position: { type: integer }
+        version: { type: integer, format: int64 }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+        deleted_at: { type: string, format: date-time, nullable: true }
+    DeliveryBandInput:
+      type: object
+      required: [name, max_distance_m]
+      properties:
+        name: { type: string, maxLength: 80 }
+        max_distance_m: { type: integer, minimum: 100, maximum: 100000 }
+        fee_cents: { type: integer, minimum: 0 }
+        min_order_cents: { type: integer, minimum: 0 }
+        free_above_cents: { type: integer, minimum: 0 }
+        eta_min_minutes: { type: integer, minimum: 0 }
+        eta_max_minutes: { type: integer, minimum: 0 }
+        active: { type: boolean, default: true }
+        position: { type: integer }
+        expected_version: { type: integer, format: int64 }
+    DeliveryPolygon:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        name: { type: string }
+        kind: { type: string, enum: [block, special] }
+        points:
+          type: array
+          items: { $ref: "#/components/schemas/DeliveryPoint" }
+        fee_cents: { type: integer, format: int64 }
+        fee_brl: { type: string }
+        min_order_cents: { type: integer, format: int64 }
+        min_order_brl: { type: string }
+        free_above_cents: { type: integer, format: int64 }
+        free_above_brl: { type: string }
+        eta_min_minutes: { type: integer }
+        eta_max_minutes: { type: integer }
+        active: { type: boolean }
+        version: { type: integer, format: int64 }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+        deleted_at: { type: string, format: date-time, nullable: true }
+    DeliveryPolygonInput:
+      type: object
+      required: [name, kind, points]
+      properties:
+        name: { type: string, maxLength: 80 }
+        kind: { type: string, enum: [block, special] }
+        points:
+          type: array
+          minItems: 3
+          maxItems: 64
+          items: { $ref: "#/components/schemas/DeliveryPoint" }
+        fee_cents: { type: integer, minimum: 0 }
+        min_order_cents: { type: integer, minimum: 0 }
+        free_above_cents: { type: integer, minimum: 0 }
+        eta_min_minutes: { type: integer, minimum: 0 }
+        eta_max_minutes: { type: integer, minimum: 0 }
+        active: { type: boolean, default: true }
+        expected_version: { type: integer, format: int64 }
+    DeliveryQuoteInput:
+      type: object
+      properties:
+        mode: { type: string, enum: [area, distance], description: "vazio segue delivery-config" }
+        cep: { type: string }
+        address: { type: string }
+        distance_m: { type: integer, minimum: 0, maximum: 100000 }
+        x_m: { type: integer, minimum: -100000, maximum: 100000 }
+        y_m: { type: integer, minimum: -100000, maximum: 100000 }
+        order_cents: { type: integer, format: int64, minimum: 0 }
+    DeliveryQuote:
+      type: object
+      properties:
+        available: { type: boolean }
+        blocked: { type: boolean }
+        source: { type: string, enum: [area, band, polygon] }
+        reason: { type: string }
+        distance_m: { type: integer }
+        order_cents: { type: integer, format: int64 }
+        order_brl: { type: string }
+        fee_cents: { type: integer, format: int64 }
+        fee_brl: { type: string }
+        min_order_cents: { type: integer, format: int64 }
+        min_order_brl: { type: string }
+        free_above_cents: { type: integer, format: int64 }
+        free_above_brl: { type: string }
+        free_delivery: { type: boolean }
+        below_min: { type: boolean }
+        eta_min_minutes: { type: integer }
+        eta_max_minutes: { type: integer }
+        area:
+          type: object
+          nullable: true
+          properties:
+            id: { type: integer, format: int64 }
+            name: { type: string }
+        band:
+          type: object
+          nullable: true
+          properties:
+            id: { type: integer, format: int64 }
+            name: { type: string }
+        polygon:
+          type: object
+          nullable: true
+          properties:
+            id: { type: integer, format: int64 }
+            name: { type: string }
+            kind: { type: string }
+    Settings:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        store_name: { type: string }
+        pix_key: { type: string }
+        pix_holder: { type: string }
+        min_order_cents: { type: integer, format: int64 }
+        min_order_brl: { type: string }
+        prep_time_min: { type: integer }
+        open_override: { type: string, enum: [auto, open, closed] }
+        hours: { type: object }
+        messages: { type: object, additionalProperties: { type: string } }
+        version: { type: integer, format: int64 }
+        updated_at: { type: string, format: date-time }
+    Order:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        code: { type: string }
+        status:
+          type: string
+          enum: [awaiting_payment, payment_review, paid_confirmed, preparing, out_for_delivery, delivered, cancelled, expired]
+        status_label: { type: string }
+        customer_id: { type: integer, format: int64 }
+        customer: { $ref: "#/components/schemas/Customer" }
+        subtotal_cents: { type: integer, format: int64 }
+        subtotal_brl: { type: string }
+        delivery_fee_cents: { type: integer, format: int64 }
+        delivery_fee_brl: { type: string }
+        total_cents: { type: integer, format: int64 }
+        total_brl: { type: string }
+        address: { type: object }
+        notes: { type: string }
+        version: { type: integer, format: int64 }
+        expires_at: { type: string, format: date-time, nullable: true }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+        paid_confirmed_at: { type: string, format: date-time, nullable: true }
+        cancelled_at: { type: string, format: date-time, nullable: true }
+        cancel_reason: { type: string }
+        delivered_at: { type: string, format: date-time, nullable: true }
+        payment_method: { type: string }
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/OrderItem" }
+        payment: { $ref: "#/components/schemas/Payment" }
+    OrderItem:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        item_id: { type: integer, format: int64 }
+        name: { type: string }
+        qty: { type: integer }
+        unit_price_cents: { type: integer, format: int64 }
+        unit_price_brl: { type: string }
+        extras: { type: array, items: { type: object } }
+        notes: { type: string }
+        line_total_cents: { type: integer, format: int64 }
+        line_total_brl: { type: string }
+    Receipt:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        sha256: { type: string }
+        mime: { type: string }
+        size_bytes: { type: integer, format: int64 }
+        created_at: { type: string, format: date-time }
+        use_count: { type: integer }
+        download_url: { type: string }
+    Payment:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        order_id: { type: integer, format: int64 }
+        order_code: { type: string }
+        status: { type: string, enum: [pending, approved, rejected] }
+        status_label: { type: string }
+        amount_cents: { type: integer, format: int64 }
+        amount_brl: { type: string }
+        receipt: { $ref: "#/components/schemas/Receipt" }
+        reject_reason: { type: string }
+        reviewed_by: { type: integer, format: int64 }
+        reviewed_at: { type: string, format: date-time, nullable: true }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+        version: { type: integer, format: int64 }
+        customer: { $ref: "#/components/schemas/Customer" }
+    Message:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        conversation_id: { type: integer, format: int64 }
+        direction: { type: string, enum: [in, out] }
+        author: { type: string, enum: [customer, bot, human, system] }
+        body: { type: string }
+        media_kind: { type: string }
+        created_at: { type: string, format: date-time }
+    Conversation:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        mode: { type: string, enum: [ai, human] }
+        unread_count: { type: integer }
+        last_inbound_at: { type: string, format: date-time, nullable: true }
+        last_outbound_at: { type: string, format: date-time, nullable: true }
+        last_message: { type: string }
+        last_message_at: { type: string, format: date-time, nullable: true }
+        version: { type: integer, format: int64 }
+        customer: { $ref: "#/components/schemas/Customer" }
+    AuditEntry:
+      type: object
+      properties:
+        id: { type: integer, format: int64 }
+        actor_type: { type: string }
+        actor_id: { type: integer, format: int64 }
+        actor_label: { type: string }
+        action: { type: string }
+        entity_type: { type: string }
+        entity_id: { type: integer, format: int64 }
+        before: {}
+        after: {}
+        ip: { type: string }
+        user_agent: { type: string }
+        created_at: { type: string, format: date-time }

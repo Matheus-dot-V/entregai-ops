@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="shell-type" content="web_dashboard"/>
+<title>Área & frete · Entregaí Ops</title>
+<link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="assets/fonts.css?v=9" rel="stylesheet"/>
+<link href="assets/app.css?v=9" rel="stylesheet"/>
+<link href="assets/map.css" rel="stylesheet"/>
+<link href="assets/vendor/leaflet/leaflet.css" rel="stylesheet"/>
+<script src="assets/core.js?v=9" defer></script>
+<script src="assets/vendor/leaflet/leaflet.js" defer></script>
+<script src="assets/page-areas.js?v=11" defer></script>
+
+
+</head>
+<body class="bg-canvas text-ink font-body antialiased" data-page="areas">
+<div class="min-h-screen flex">
+<div id="mobile-nav-backdrop" class="fixed inset-0 bg-ink/40 z-40 hidden lg:hidden" aria-hidden="true"></div>
+<aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 w-[240px] bg-surface border-r border-divider flex flex-col justify-between -translate-x-full lg:translate-x-0 lg:static transition-transform duration-open-panel ease-open-panel">
+<div>
+<div class="px-lg py-lg border-b border-divider flex items-center justify-between">
+<a href="index.html" class="flex items-center gap-sm rounded-control">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0">
+<path d="M4 17C7 17 8 7 12 7C16 7 17 14 20 14" stroke="#2457B8" stroke-width="2" stroke-linecap="round"></path>
+<circle cx="4" cy="17" r="2" fill="#20252B"></circle>
+<circle cx="20" cy="14" r="2" fill="#2457B8"></circle>
+</svg>
+<span class="font-section text-section tracking-tight text-ink">entrega<span class="text-primary">í</span> <span class="font-meta text-meta text-muted font-normal">Ops</span></span>
+</a>
+<button id="close-mobile-nav" type="button" aria-label="Fechar menu" class="lg:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded-control text-muted hover:bg-canvas"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span></button>
+</div>
+<nav aria-label="Navegação principal" class="p-md space-y-xs">
+<a href="index.html" class="flex items-center justify-between min-h-[44px] px-md py-sm rounded-control text-ink hover:bg-canvas font-label text-label" data-nav-item="overview">
+<span class="flex items-center gap-sm"><span class="material-symbols-outlined text-[20px] text-muted" aria-hidden="true">dashboard</span><span>Visão geral</span></span>
+
+</a>
+<a href="conversas.html" class="flex items-center justify-between min-h-[44px] px-md py-sm rounded-control text-ink hover:bg-canvas font-label text-label" data-nav-item="conversations">
+<span class="flex items-center gap-sm"><span class="material-symbols-outlined text-[20px] text-muted" aria-hidden="true">chat</span><span>Conversas</span></span>
+<span data-badge="conversations" class="px-sm py-xs rounded-badge bg-attention-soft text-attention font-data text-data tabular-nums">—</span>
+</a>
+<a href="pedidos.html" class="flex items-center justify-between min-h-[44px] px-md py-sm rounded-control text-ink hover:bg-canvas font-label text-label" data-nav-item="orders">
+<span class="flex items-center gap-sm"><span class="material-symbols-outlined text-[20px] text-muted" aria-hidden="true">receipt_long</span><span>Pedidos</span></span>
+<span data-badge="orders" class="px-sm py-xs rounded-badge bg-canvas border border-divider text-ink font-data text-data tabular-nums">—</span>
+</a>
+<a href="area-frete.html" class="flex items-center justify-between min-h-[44px] px-md py-sm rounded-control bg-primary-soft text-primary border-l-2 border-primary font-label text-label" data-nav-item="areas" aria-current="page">
+<span class="flex items-center gap-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">distance</span><span>Área & frete</span></span>
+
+</a>
+<a href="configuracoes.html" class="flex items-center justify-between min-h-[44px] px-md py-sm rounded-control text-ink hover:bg-canvas font-label text-label" data-nav-item="settings">
+<span class="flex items-center gap-sm"><span class="material-symbols-outlined text-[20px] text-muted" aria-hidden="true">settings</span><span>Configurações</span></span>
+
+</a>
+</nav>
+</div>
+<div class="p-md border-t border-divider space-y-sm bg-canvas">
+<div class="flex items-center justify-between gap-sm">
+<span class="font-label text-label text-ink truncate" data-store-label>Loja</span>
+<span class="font-data text-data text-muted tabular-nums" data-side-clock>—</span>
+</div>
+<button type="button" class="flex items-center gap-sm text-left w-full rounded-control" data-password-btn title="Sessão e senha">
+<span class="w-8 h-8 rounded-full bg-primary-soft text-primary font-label text-label flex items-center justify-center shrink-0" data-user-avatar>—</span>
+<span class="min-w-0">
+<span class="block font-label text-label text-ink truncate" data-user-name>—</span>
+<span class="block font-meta text-meta text-muted truncate" data-user-role>—</span>
+</span>
+</button>
+<div class="pt-xs border-t border-divider flex items-center justify-between">
+<a href="configuracoes.html?aba=seguranca" class="inline-flex items-center justify-between w-full gap-sm rounded-control hover:opacity-80">
+<span class="font-meta text-meta text-muted">Guardião</span>
+<span class="inline-flex items-center gap-xs px-sm py-xs rounded-badge bg-success-soft text-success font-label text-label">
+<span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+<span data-guard-side-label>Proteção ativa</span>
+</span>
+</a>
+</div>
+</div>
+</aside>
+<div class="flex-1 flex flex-col min-w-0">
+<header class="bg-surface border-b border-divider px-md lg:px-xl py-sm flex items-center justify-between gap-md">
+<div class="flex items-center gap-sm min-w-0">
+<button id="open-mobile-nav" type="button" aria-label="Abrir menu de navegação" class="lg:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded-control border border-divider text-ink hover:bg-canvas"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span></button>
+<nav aria-label="Caminho atual" class="flex items-center gap-xs font-meta text-meta text-muted truncate">
+<a href="index.html" class="hidden sm:inline hover:text-ink">Operação</a>
+<span class="hidden sm:inline" aria-hidden="true">/</span>
+<span class="font-label text-label text-ink truncate">Área & frete</span>
+</nav>
+</div>
+<div class="flex items-center gap-xs sm:gap-sm flex-wrap justify-end">
+<span data-store-badge class="inline-flex items-center gap-xs px-sm py-xs rounded-badge bg-canvas border border-divider text-muted font-label text-[12px] sm:text-label">
+<span class="w-2 h-2 rounded-full bg-outline" aria-hidden="true"></span>
+<span data-store-label>Loja</span>
+</span>
+<span data-wa-pill class="hidden md:inline-flex items-center gap-xs px-sm py-xs rounded-badge bg-canvas border border-divider text-muted font-label text-label">
+<span class="w-2 h-2 rounded-full bg-outline" aria-hidden="true"></span>
+<span data-wa-label>WhatsApp</span>
+</span>
+<a href="configuracoes.html?aba=seguranca" class="hidden xl:inline-flex items-center gap-xs px-sm py-xs rounded-badge bg-success-soft text-success font-label text-label">
+<span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>Proteção ativa
+</a>
+<a href="conversas.html?filter=human" aria-label="Conversas com atenção humana" class="hidden sm:inline-flex relative items-center justify-center w-[44px] h-[44px] rounded-control border border-divider bg-surface text-ink hover:bg-canvas">
+<span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+<span class="hidden absolute top-2 right-2 w-2 h-2 rounded-full bg-danger ring-2 ring-surface" data-notify-dot></span>
+</a>
+<button type="button" aria-label="Sessão e senha" class="hidden sm:inline-flex w-[44px] h-[44px] rounded-full bg-primary-soft text-primary font-label text-label items-center justify-center shrink-0" data-password-btn>
+<span data-user-avatar>—</span>
+</button>
+<button type="button" aria-label="Sair" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-control text-muted hover:bg-canvas" data-logout-btn>
+<span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+</button>
+</div>
+</header>
+<main class="flex-1 w-full max-w-[1440px] mx-auto px-md lg:px-xl py-lg flex flex-col gap-lg">
+<section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-md">
+<div>
+<h1 class="font-page text-page-small lg:text-page text-ink text-balance">Área &amp; frete</h1>
+<p class="font-body text-body text-muted mt-xs text-pretty max-w-3xl">Faixas por distância, polígonos e bairros/CEP com a mesma regra do checkout. A IA apenas conversa; o servidor decide cobertura, taxa e prazo.</p>
+</div>
+<div class="flex items-center gap-sm flex-wrap shrink-0"><span id="delivery-config-state" class="font-meta text-meta text-muted">—</span><button id="areas-refresh" type="button" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-md py-sm bg-surface text-ink border border-outline rounded-control font-label text-label hover:bg-canvas transition-colors duration-feedback ease-feedback"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">sync</span>Atualizar</button></div>
+</section>
+<div id="status-announcer" role="status" aria-live="polite" class="sr-only"></div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+<div class="lg:col-span-5 space-y-md min-w-0">
+<section aria-label="Configurar delimitação" class="bg-surface border border-divider rounded-panel p-md space-y-md">
+<div class="px-sm py-xs rounded-control bg-canvas border border-divider flex flex-wrap items-center justify-between gap-sm">
+<div class="font-meta text-meta text-ink"><span class="font-label">Prioridade:</span> Bloqueios → Exceções → Raios</div>
+<label class="inline-flex items-center gap-xs cursor-pointer font-meta text-meta text-primary">
+<input id="use-areas-toggle" type="checkbox" class="w-4 h-4 rounded border-outline text-primary"/>
+<span>Usar Bairros/CEP</span>
+</label>
+</div>
+<div class="grid grid-cols-3 gap-xs" role="tablist" aria-label="Método de delimitação">
+<button type="button" role="tab" aria-selected="true" data-area-tab="raios" class="min-h-[44px] px-sm py-xs rounded-control font-label text-label bg-primary-soft text-primary text-center">Raios (km)</button>
+<button type="button" role="tab" aria-selected="false" data-area-tab="desenho" class="min-h-[44px] px-sm py-xs rounded-control font-label text-label bg-surface text-ink border border-divider hover:bg-canvas text-center">Desenhar</button>
+<button type="button" role="tab" aria-selected="false" data-area-tab="bairros" class="min-h-[44px] px-sm py-xs rounded-control font-label text-[12px] sm:text-label whitespace-nowrap bg-surface text-ink border border-divider hover:bg-canvas text-center">Bairros/CEP</button>
+</div>
+<div id="panel-raios" data-area-panel="raios" class="space-y-sm">
+<div id="bands-list" class="space-y-xs"><p class="font-meta text-meta text-muted">Carregando faixas…</p></div>
+<button type="button" id="new-band-btn" class="w-full min-h-[44px] px-md py-xs bg-surface text-primary border border-outline border-dashed rounded-control font-label text-label hover:bg-primary-soft inline-flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_circle_outline</span>
+<span>Adicionar faixa de distância</span>
+</button>
+<p id="bands-footnote" class="font-meta text-meta text-muted">Faixas são avaliadas da menor para a maior distância.</p>
+</div>
+<div id="panel-desenho" data-area-panel="desenho" class="hidden space-y-md">
+<p class="font-meta text-meta text-muted">Desenhe no mapa. Bloqueios vencem exceções e faixas; zonas especiais vencem apenas as faixas.</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+<button type="button" id="draw-block-btn" class="min-h-[44px] px-md py-sm rounded-control border border-danger bg-danger-soft text-danger font-label text-label hover:opacity-90 flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[20px]" aria-hidden="true">block</span><span>Bloquear área</span>
+</button>
+<button type="button" id="draw-special-btn" class="min-h-[44px] px-md py-sm rounded-control border border-primary bg-primary-soft text-primary font-label text-label hover:opacity-90 flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[20px]" aria-hidden="true">pentagon</span><span>Zona especial</span>
+</button>
+</div>
+<div id="draw-box" class="hidden p-md rounded-control bg-attention-soft border border-attention/40 space-y-sm">
+<div class="flex items-center justify-between gap-sm">
+<span id="draw-label" class="font-label text-label text-attention">Desenhando área</span>
+<span id="draw-count" class="font-data text-data text-attention tabular-nums">0 pontos</span>
+</div>
+<p class="font-meta text-meta text-ink">Clique no mapa para marcar os cantos. Use pelo menos 3 pontos.</p>
+<div class="flex flex-wrap gap-xs">
+<button type="button" id="draw-undo" class="min-h-[44px] px-sm py-xs bg-surface text-ink border border-outline rounded-control font-label text-label">Desfazer ponto</button>
+<button type="button" id="draw-finish" disabled class="min-h-[44px] px-md py-xs bg-primary text-surface rounded-control font-label text-label disabled:opacity-50">Concluir área</button>
+<button type="button" id="draw-cancel" class="min-h-[44px] px-sm py-xs bg-surface text-muted border border-divider rounded-control font-label text-label">Cancelar</button>
+</div>
+</div>
+<div class="space-y-xs">
+<span class="block font-label text-label text-ink">Regiões desenhadas</span>
+<ul id="polygons-list" class="divide-y divide-divider border border-divider rounded-control bg-canvas"><li class="p-md font-meta text-meta text-muted">Carregando regiões…</li></ul>
+</div>
+</div>
+<div id="panel-bairros" data-area-panel="bairros" class="hidden space-y-md">
+<p class="font-meta text-meta text-muted">O prefixo de CEP mais específico vence; sem prefixo, o nome do bairro é usado.</p>
+<button type="button" id="new-area-btn" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-md py-sm bg-primary text-surface rounded-control font-label text-label hover:bg-primary-hover active:bg-primary-pressed active:translate-y-[1px] transition-colors duration-feedback ease-feedback w-full">
+<span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_location_alt</span>Nova área por bairro/CEP
+</button>
+<div class="grid grid-cols-3 gap-sm">
+<div class="p-sm rounded-control bg-canvas border border-divider"><span class="font-meta text-meta text-muted block">Áreas ativas</span><span id="area-count" class="font-data text-data text-ink font-semibold">—</span></div>
+<div class="p-sm rounded-control bg-canvas border border-divider"><span class="font-meta text-meta text-muted block">Taxa média</span><span id="area-avg-fee" class="font-data text-data text-ink font-semibold">—</span></div>
+<div class="p-sm rounded-control bg-canvas border border-divider"><span class="font-meta text-meta text-muted block">Prazo máximo</span><span id="area-max-eta" class="font-data text-data text-ink font-semibold">—</span></div>
+</div>
+<div class="space-y-xs">
+<div class="flex items-center justify-between gap-sm">
+<span class="block font-label text-label text-ink">Áreas cadastradas</span>
+<span id="coverage-summary" class="font-meta text-meta text-muted">—</span>
+</div>
+<div id="areas-list" class="space-y-xs"><p class="font-meta text-meta text-muted">Carregando áreas…</p></div>
+</div>
+<div class="flex flex-wrap gap-xs" id="coverage-list"><span class="font-meta text-meta text-muted">Carregando…</span></div>
+<p id="areas-footnote" class="font-meta text-meta text-muted">—</p>
+</div>
+</section>
+<section class="bg-ink text-canvas rounded-panel p-lg space-y-sm">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-[22px] text-success" aria-hidden="true">verified_user</span>
+<h2 class="font-section text-section text-canvas">Preço e prazo fora da IA</h2>
+</div>
+<p class="font-meta text-meta text-inverse-muted">O Guardião bloqueia qualquer saída do modelo com valores que não vieram do servidor. Alterações de área, faixa e polígono são auditadas e versionadas.</p>
+<div class="grid grid-cols-2 gap-sm font-meta text-meta">
+<div class="p-sm rounded-control bg-[#2A313A]"><span class="text-inverse-muted block">Fonte da taxa</span><span class="font-data text-canvas">Banco de dados</span></div>
+<div class="p-sm rounded-control bg-[#2A313A]"><span class="text-inverse-muted block">Fonte do prazo</span><span class="font-data text-canvas">Regra + preparo</span></div>
+</div>
+</section>
+</div>
+<div class="lg:col-span-7 space-y-md min-w-0">
+<section aria-label="Mapa e simulador de entrega" class="bg-surface border border-divider rounded-panel overflow-hidden">
+<div class="p-md border-b border-divider space-y-sm">
+<form id="quote-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-sm">
+<label class="flex-1 relative flex items-center">
+<span class="sr-only">Testar CEP, bairro ou endereço</span>
+<span class="material-symbols-outlined text-[20px] text-muted absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+<input id="quote-input" type="text" autocomplete="off" placeholder="CEP, bairro ou endereço…" class="w-full min-h-[44px] pl-10 pr-md py-sm bg-surface text-ink border border-outline rounded-control font-body text-body placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none"/>
+</label>
+<label class="flex items-center gap-xs shrink-0">
+<span class="font-meta text-meta text-muted whitespace-nowrap">Pedido R$</span>
+<input id="quote-order" inputmode="decimal" value="50,00" aria-label="Valor do pedido para simular frete grátis ou mínimo" class="w-24 min-h-[44px] px-sm py-sm bg-surface text-ink border border-outline rounded-control font-data text-data text-right tabular-nums focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none"/>
+</label>
+<button type="submit" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-md py-sm bg-surface text-ink border border-outline rounded-control font-label text-label hover:bg-canvas transition-colors duration-feedback ease-feedback shrink-0">Testar CEP</button>
+</form>
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-sm">
+<label class="flex items-center gap-xs flex-1">
+<span class="font-meta text-meta text-muted whitespace-nowrap">Distância (km)</span>
+<input id="quote-distance" inputmode="decimal" placeholder="Ex.: 4,5" class="w-full min-h-[44px] px-sm py-sm bg-surface text-ink border border-outline rounded-control font-data text-data tabular-nums focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none"/>
+</label>
+<button type="button" id="quote-distance-btn" class="min-h-[44px] px-md py-sm bg-surface text-ink border border-outline rounded-control font-label text-label hover:bg-canvas shrink-0">Simular km</button>
+<button type="button" id="quote-clear" class="min-h-[44px] px-md py-sm bg-surface text-muted border border-divider rounded-control font-label text-label hover:bg-canvas shrink-0">Limpar</button>
+</div>
+<p id="map-hint" class="font-meta text-meta text-muted">Clique no mapa para simular um ponto ou desenhar uma região.</p>
+</div>
+<div id="quote-result" class="px-md py-sm border-b border-divider bg-canvas min-h-[76px]">
+<div class="flex items-start gap-sm text-muted">
+<span class="material-symbols-outlined text-[20px]" aria-hidden="true">info</span>
+<p class="font-meta text-meta">Informe um CEP/bairro, uma distância em km ou clique no mapa. A resposta vem de <span class="font-data">POST /api/delivery/quote</span>.</p>
+</div>
+</div>
+<div class="relative w-full bg-[#EFECE4] overflow-hidden">
+<div id="area-map" class="delivery-map-stack w-full h-[360px] sm:h-[470px]" role="application" aria-label="Mapa real da área de entrega"></div>
+<div class="absolute left-md bottom-md flex flex-wrap gap-sm font-meta text-meta text-ink pointer-events-none">
+<span class="inline-flex items-center gap-xs px-sm py-xs rounded-badge bg-surface border border-divider"><span class="w-3 h-3 rounded-full bg-primary"></span>Faixa</span>
+<span class="inline-flex items-center gap-xs px-sm py-xs rounded-badge bg-surface border border-divider"><span class="w-3 h-3 rounded-full bg-success"></span>Zona especial</span>
+<span class="inline-flex items-center gap-xs px-sm py-xs rounded-badge bg-surface border border-divider"><span class="w-3 h-3 rounded-full bg-danger"></span>Bloqueio</span>
+</div>
+</div>
+<div id="map-status" class="px-md py-sm border-t border-divider font-meta text-meta text-muted">Mapa real OpenStreetMap. Clique para testar um ponto.</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+</div>
+
+</body>
+</html>
