@@ -1,5 +1,8 @@
 # Entregaí Ops — delivery por WhatsApp com IA
 
+> **Licença:** software proprietário. Todos os direitos reservados. Consulte o
+> arquivo [LICENSE](LICENSE).
+
 Backend completo de delivery por WhatsApp: atendimento com IA, cardápio e
 estoque, carrinho, frete por bairro/CEP e localização, PIX com comprovante, aprovação humana
 de pagamento, painel operacional e API JSON. O front do cliente é o WhatsApp;
