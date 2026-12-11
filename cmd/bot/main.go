@@ -190,7 +190,7 @@ func newLLM(cfg config.Config) (llm.Provider, error) {
 	switch cfg.LLM.Provider {
 	case "offline", "":
 		return llm.Offline{}, nil
-	case "openai", "deepseek", "ollama", "lmstudio", "groq", "openrouter", "openai-compatible":
+	case "openai", "deepseek", "nvidia", "ollama", "lmstudio", "groq", "openrouter", "openai-compatible":
 		return llm.NewOpenAI(llm.OpenAIOptions{
 			ProviderName: cfg.LLM.Provider,
 			BaseURL:      cfg.LLM.BaseURL, APIKey: cfg.LLM.APIKey, Model: cfg.LLM.Model,

@@ -21,6 +21,9 @@ whatsapp-session/
 # Comprovantes e mídia
 uploads/
 
+# Relatórios gerados pelo suíte de testes do chat (não versionar)
+testresults/
+
 # Cobertura e ferramentas
 coverage/
 coverage.out

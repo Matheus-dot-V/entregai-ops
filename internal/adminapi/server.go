@@ -201,9 +201,14 @@ func (s *Server) routes(mux *http.ServeMux) {
 	mux.HandleFunc("POST /api/blocks", s.authed(s.idempotent(s.adminOnly(s.stepUp(s.handleCreateBlock)))))
 	mux.HandleFunc("DELETE /api/blocks/{id}", s.authed(s.adminOnly(s.stepUp(s.handleRevokeBlock))))
 
+	// Testes locais do chat (somente leitura, isolados das métricas).
+	mux.HandleFunc("GET /api/tests/runs", s.authed(s.handleTestRuns))
+	mux.HandleFunc("GET /api/tests/runs/{id}", s.authed(s.handleTestRun))
+
 	// Métricas.
 	mux.HandleFunc("GET /api/metrics/overview", s.authed(s.handleMetricsOverview))
 	mux.HandleFunc("GET /api/metrics/daily", s.authed(s.handleMetricsDaily))
+	mux.HandleFunc("GET /api/metrics/attendance", s.authed(s.handleMetricsAttendance))
 	mux.HandleFunc("GET /api/metrics/top-items", s.authed(s.handleMetricsTopItems))
 	mux.HandleFunc("GET /api/metrics/llm", s.authed(s.handleMetricsLLM))
 

@@ -65,8 +65,9 @@ func newTestAPI(t *testing.T) *testAPI {
 			APIRatePerMinute: 10000, APIRateBurst: 1000,
 			CookieName: "test_session", CookieSecure: false,
 		},
-		Bot: config.BotConfig{ReceiptsDir: filepath.Join(dir, "receipts"), MaxReceiptBytes: 5 << 20},
-		Web: config.WebConfig{Embed: true, CSPMode: "strict"},
+		Bot:   config.BotConfig{ReceiptsDir: filepath.Join(dir, "receipts"), MaxReceiptBytes: 5 << 20},
+		Web:   config.WebConfig{Embed: true, CSPMode: "strict"},
+		Tests: config.TestsConfig{ResultsDir: filepath.Join(dir, "testresults")},
 	}
 	if err := os.MkdirAll(cfg.Bot.ReceiptsDir, 0o700); err != nil {
 		t.Fatal(err)

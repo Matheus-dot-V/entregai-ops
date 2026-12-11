@@ -114,6 +114,7 @@ func TestNewLLMProviders(t *testing.T) {
 	}{
 		{"offline", "offline", "", "", "", "offline"},
 		{"deepseek", "deepseek", "https://api.deepseek.com/v1", "sk-test", "deepseek-chat", "deepseek"},
+		{"nvidia", "nvidia", "https://integrate.api.nvidia.com/v1", "nvapi-test", "nvidia/nemotron-3.5-lightning-30b-a3b", "nvidia"},
 		{"ollama", "ollama", "http://127.0.0.1:11434/v1", "", "llama3.2", "ollama"},
 		{"lmstudio", "lmstudio", "http://127.0.0.1:1234/v1", "", "local-model", "lmstudio"},
 		{"groq", "groq", "https://api.groq.com/openai/v1", "gsk-test", "llama-3.3-70b-versatile", "groq"},

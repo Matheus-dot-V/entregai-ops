@@ -2,7 +2,7 @@ GO ?= go
 BINARY ?= bin/bot
 SEED_BINARY ?= bin/seed
 
-.PHONY: all build seed run dev dev-seed test test-race test-security vet lint fmt fmt-check tidy clean openapi-check docker-build docker-up docker-down
+.PHONY: all build seed run dev dev-seed test test-race test-security test-chat vet lint fmt fmt-check tidy clean openapi-check docker-build docker-up docker-down
 
 all: build
 
@@ -33,6 +33,10 @@ test-race:
 # Suíte de segurança T1–T7 (sistema real, SQLite temporário, fake messenger).
 test-security:
 	$(GO) test ./securitysuite -count=1
+
+# Suíte de chat com mocks locais + relatório para /admin/testes.html.
+test-chat:
+	$(GO) test ./chatsuite -count=1
 
 vet:
 	$(GO) vet ./...

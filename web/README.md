@@ -6,17 +6,19 @@ todo o conteúdo é preenchido pela Admin API — não há dados mock embutidos.
 
 ## Páginas
 
-O painel v2 tem cinco destinos na navegação. Segurança virou uma aba de
+O painel v2 tem sete destinos na navegação. Segurança virou uma aba de
 Configurações; `seguranca.html` existe apenas como redirecionamento.
 
 | Arquivo | Módulo | Conteúdo |
 | --- | --- | --- |
 | `login.html` | `assets/core.js` | login, sessão e retorno seguro |
 | `index.html` | `assets/page-overview.js` | KPIs, fila de ações, andamento da cozinha e Guardião |
+| `atendimento.html` | `assets/page-atendimento.js` | dashboard de atendimento com gráficos SVG de mensagens, modos, pedidos, receita, itens e IA |
 | `conversas.html` | `assets/page-conversations.js` | fila, chat, contexto, modo IA/humano, resolver e pagamentos |
 | `pedidos.html` | `assets/page-orders.js` | abas, busca, filtros de pagamento/entrega, tabela/lista e detalhe |
 | `area-frete.html` | `assets/page-areas.js` | raios por distância, desenho de polígonos, bairros/CEP, simulador e mapa |
 | `configuracoes.html` | `assets/page-settings.js` | abas WhatsApp, atendente virtual/cardápio e segurança embutida |
+| `testes.html` | `assets/page-tests.js` | relatórios do suíte do chat (passou/falhou/não executado) |
 | `seguranca.html` | — | redireciona para `configuracoes.html?aba=seguranca` |
 
 `assets/core.js` concentra sessão, CSRF, step-up, fetch, SSE, toasts, modais,

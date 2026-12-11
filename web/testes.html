@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="shell-type" content="web_dashboard"/>
+<title>Testes do chat · Entregaí Ops</title>
+<link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="assets/fonts.css?v=9" rel="stylesheet"/>
+<link href="assets/app.css?v=12" rel="stylesheet"/>
+<script src="assets/core.js?v=9" defer></script>
+<script src="assets/page-tests.js?v=5" defer></script>
+</head>
+<body class="bg-canvas text-ink font-body antialiased" data-page="tests">
+<div class="min-h-screen flex">
+<div id="mobile-nav-backdrop" class="fixed inset-0 bg-ink/40 z-40 hidden lg:hidden" aria-hidden="true"></div>
+<aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 w-[240px] bg-surface border-r border-divider flex flex-col justify-between -translate-x-full lg:translate-x-0 lg:static transition-transform duration-open-panel ease-open-panel">
+<div>
+<div class="px-lg py-lg border-b border-divider flex items-center justify-between">
+<a href="index.html" class="flex items-center gap-sm rounded-control">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="shrink-0">
+<path d="M4 17C7 17 8 7 12 7C16 7 17 14 20 14" stroke="#2457B8" stroke-width="2" stroke-linecap="round"></path>
+<circle cx="4" cy="17" r="2" fill="#20252B"></circle>
+<circle cx="20" cy="14" r="2" fill="#2457B8"></circle>
+</svg>
+<span class="font-section text-section tracking-tight text-ink">entrega<span class="text-primary">í</span> <span class="font-meta text-meta text-muted font-normal">Ops</span></span>
+</a>
+<button id="close-mobile-nav" type="button" aria-label="Fechar menu" class="lg:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded-control text-muted hover:bg-canvas"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span></button>
+</div>
+<nav aria-label="Navegação principal" class="p-md space-y-xs">
+<a href="index.html" class="flex items-center justify-between min-h-[44px] px-md py-sm rounded-control text-ink hover:bg-canvas font-label text-label" data-nav-item="overview">
+<span class="flex items-center gap-sm"><span class="material-symbols-outlined text-[20px] text-muted" aria-hidden="true">dashboard</span><span>Visão geral</span></span>
+</a>
+<a href="atendimento.html" class="flex items-center justify-between min-h-[44px] px-md py-sm rounded-control text-ink hover:bg-canvas font-label text-label" data-nav-item="attendance">
+<span class="flex items-center gap-sm"><span class="material-symbols-outlined text-[20px] text-muted" aria-hidden="true">monitoring</span><span>Atendimento</span></span>
+</a>
+<a href="conversas.html" class="flex items-center justify-between min-h-[44px] px-md py-sm rounded-control text-ink hover:bg-canvas font-label text-label" data-nav-item="conversations">
+<span class="flex items-center gap-sm"><span class="material-symbols-outlined text-[20px] text-muted" aria-hidden="true">chat</span><span>Conversas</span></span>
+</a>
+<a href="pedidos.html" class="flex items-center justify-between min-h-[44px] px-md py-sm rounded-control text-ink hover:bg-canvas font-label text-label" data-nav-item="orders">
+<span class="flex items-center gap-sm"><span class="material-symbols-outlined text-[20px] text-muted" aria-hidden="true">receipt_long</span><span>Pedidos</span></span>
+</a>
+<a href="area-frete.html" class="flex items-center justify-between min-h-[44px] px-md py-sm rounded-control text-ink hover:bg-canvas font-label text-label" data-nav-item="areas">
+<span class="flex items-center gap-sm"><span class="material-symbols-outlined text-[20px] text-muted" aria-hidden="true">distance</span><span>Área &amp; frete</span></span>
+</a>
+<a href="configuracoes.html" class="flex items-center justify-between min-h-[44px] px-md py-sm rounded-control text-ink hover:bg-canvas font-label text-label" data-nav-item="settings">
+<span class="flex items-center gap-sm"><span class="material-symbols-outlined text-[20px] text-muted" aria-hidden="true">settings</span><span>Configurações</span></span>
+</a>
+<a href="testes.html" class="flex items-center justify-between min-h-[44px] px-md py-sm rounded-control bg-primary-soft text-primary border-l-2 border-primary font-label text-label" data-nav-item="tests" aria-current="page">
+<span class="flex items-center gap-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">science</span><span>Testes do chat</span></span>
+</a>
+</nav>
+</div>
+<div class="p-md border-t border-divider space-y-sm bg-canvas">
+<div class="flex items-center justify-between gap-sm">
+<span class="font-label text-label text-ink truncate" data-store-label>Loja</span>
+<span class="font-data text-data text-muted tabular-nums" data-side-clock>—</span>
+</div>
+<button type="button" class="flex items-center gap-sm text-left w-full rounded-control" data-password-btn title="Sessão e senha">
+<span class="w-8 h-8 rounded-full bg-primary-soft text-primary font-label text-label flex items-center justify-center shrink-0" data-user-avatar>—</span>
+<span class="min-w-0">
+<span class="block font-label text-label text-ink truncate" data-user-name>—</span>
+<span class="block font-meta text-meta text-muted truncate" data-user-role>—</span>
+</span>
+</button>
+</div>
+</aside>
+<div class="flex-1 flex flex-col min-w-0">
+<header class="bg-surface border-b border-divider px-md lg:px-xl py-sm flex items-center justify-between gap-md">
+<div class="flex items-center gap-sm min-w-0">
+<button id="open-mobile-nav" type="button" aria-label="Abrir menu" class="lg:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded-control text-muted hover:bg-canvas"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span></button>
+<div class="min-w-0">
+<h1 class="font-section text-section text-ink truncate">Testes do chat</h1>
+<p class="font-meta text-meta text-muted truncate">Validação isolada do atendimento com IA</p>
+</div>
+</div>
+<button id="tests-refresh" type="button" class="inline-flex items-center gap-xs min-h-[44px] px-md py-sm rounded-control bg-surface border border-outline text-ink hover:bg-canvas font-label text-label shrink-0">
+<span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span><span class="hidden sm:inline">Atualizar</span>
+</button>
+</header>
+
+<main class="p-md lg:p-xl space-y-lg max-w-[1440px] w-full">
+<section class="rounded-panel border border-attention/30 bg-attention-soft p-md flex items-start gap-sm">
+<span class="material-symbols-outlined text-[20px] text-attention" aria-hidden="true">info</span>
+<div class="min-w-0 space-y-xs">
+<p class="font-label text-label text-ink">Diagnóstico isolado, somente leitura</p>
+<p class="font-meta text-meta text-muted">Os cenários usam banco temporário, transporte fake e servidores LLM locais. Este painel não altera métricas operacionais e os relatórios não guardam prompts ou respostas completas.</p>
+</div>
+</section>
+
+<section id="tests-empty" class="hidden rounded-panel border border-divider bg-surface p-lg text-center space-y-sm">
+<span class="material-symbols-outlined text-[32px] text-muted" aria-hidden="true">science</span>
+<h2 class="font-section text-section text-ink">Nenhuma execução encontrada</h2>
+<p class="font-body text-body text-muted">Rode o suíte local para gerar o primeiro relatório:</p>
+<code class="block px-md py-sm rounded-control bg-canvas border border-divider font-data text-data text-ink">go test ./chatsuite -count=1</code>
+<p class="font-meta text-meta text-muted">O relatório é gravado em <span class="font-data">TEST_RESULTS_DIR</span> (padrão <span class="font-data">./testresults</span>) e não é versionado.</p>
+</section>
+
+<section id="tests-content" class="hidden space-y-lg">
+<div class="flex flex-col sm:flex-row sm:justify-between gap-sm">
+<div class="min-w-0 w-full max-w-[560px]">
+<label for="tests-run-select" class="block font-label text-label text-ink mb-xs">Execução</label>
+<select id="tests-run-select" class="min-h-[44px] w-full px-md rounded-control bg-surface border border-outline text-ink font-body text-body"></select>
+</div>
+<div class="flex flex-col sm:items-end gap-xs">
+<p id="tests-duration" class="font-meta text-meta text-muted">—</p>
+<button type="button" id="tests-copy-json" class="inline-flex items-center gap-xs min-h-[44px] px-md rounded-control border border-divider text-muted hover:bg-canvas font-label text-label self-start sm:self-end">
+<span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>Copiar JSON
+</button>
+</div>
+</div>
+
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-sm">
+<div class="rounded-panel border border-divider bg-surface p-md space-y-xs">
+<span class="font-label text-label text-muted">Cenários</span>
+<span id="tests-total" class="block font-data text-[24px] text-ink tabular-nums">0</span>
+</div>
+<div class="rounded-panel border border-divider bg-surface p-md space-y-xs">
+<span class="font-label text-label text-muted">Passaram</span>
+<span id="tests-passed" class="block font-data text-[24px] text-success tabular-nums">0</span>
+</div>
+<div class="rounded-panel border border-divider bg-surface p-md space-y-xs">
+<span class="font-label text-label text-muted">Falharam</span>
+<span id="tests-failed" class="block font-data text-[24px] text-danger tabular-nums">0</span>
+</div>
+<div class="rounded-panel border border-divider bg-surface p-md space-y-xs">
+<span class="font-label text-label text-muted">Não executados</span>
+<span id="tests-notrun" class="block font-data text-[24px] text-attention tabular-nums">0</span>
+</div>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+<div class="rounded-panel border border-divider bg-surface p-md space-y-xs">
+<span class="font-label text-label text-muted">Tokens consumidos</span>
+<span id="tests-tokens" class="block font-data text-data text-ink tabular-nums">—</span>
+</div>
+<div class="rounded-panel border border-divider bg-surface p-md space-y-xs">
+<span class="font-label text-label text-muted">Custo estimado</span>
+<span id="tests-cost" class="block font-data text-data text-ink tabular-nums">—</span>
+</div>
+</div>
+
+<div class="rounded-panel border border-divider bg-surface">
+<div class="p-md border-b border-divider flex items-center justify-between gap-sm flex-wrap">
+<h2 class="font-section text-section text-ink">Execução selecionada</h2>
+<span id="tests-mode" class="inline-flex items-center gap-xs px-sm py-xs rounded-badge bg-canvas border border-divider font-label text-label text-muted">—</span>
+</div>
+<dl class="p-md grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md font-meta text-meta">
+<div class="min-w-0"><dt class="text-muted">ID</dt><dd id="tests-run-id" class="font-data text-data text-ink truncate">—</dd></div>
+<div class="min-w-0"><dt class="text-muted">Provedor / modelo</dt><dd id="tests-provider" class="text-ink truncate">—</dd></div>
+<div class="min-w-0"><dt class="text-muted">Chave configurada</dt><dd id="tests-key" class="text-ink">—</dd></div>
+<div class="min-w-0"><dt class="text-muted">Concluída em</dt><dd id="tests-finished" class="text-ink">—</dd></div>
+</dl>
+</div>
+
+<div class="rounded-panel border border-divider bg-surface overflow-hidden">
+<div class="p-md border-b border-divider flex items-center justify-between gap-sm">
+<h2 class="font-section text-section text-ink">Cenários</h2>
+<span id="tests-count" class="font-meta text-meta text-muted">—</span>
+</div>
+<div class="overflow-x-auto">
+<table class="tests-table w-full text-left">
+<thead class="bg-canvas border-b border-divider">
+<tr class="font-label text-label text-muted">
+<th class="px-md py-sm font-label">Status</th>
+<th class="px-md py-sm font-label">Cenário</th>
+<th class="px-md py-sm font-label">Duração</th>
+<th class="px-md py-sm font-label">Tokens / custo</th>
+<th class="px-md py-sm font-label">Erro ou observação</th>
+</tr>
+</thead>
+<tbody id="tests-table-body" class="divide-y divide-divider font-body text-body"></tbody>
+</table>
+</div>
+</div>
+
+<div id="tests-detail-card" class="rounded-panel border border-divider bg-surface hidden">
+<div class="p-md border-b border-divider flex items-start justify-between gap-sm flex-wrap">
+<div class="min-w-0">
+<h2 id="tests-detail-title" class="font-section text-section text-ink">Detalhe do cenário</h2>
+<p id="tests-detail-meta" class="font-meta text-meta text-muted">—</p>
+</div>
+<button type="button" id="tests-detail-close" class="inline-flex items-center justify-center min-h-[44px] px-md rounded-control border border-divider text-muted hover:bg-canvas font-label text-label">
+<span class="material-symbols-outlined text-[18px] mr-xs" aria-hidden="true">close</span>Fechar
+</button>
+</div>
+<div class="p-md grid grid-cols-1 lg:grid-cols-2 gap-lg">
+<div class="min-w-0">
+<h3 class="font-label text-label text-ink mb-sm flex items-center gap-xs"><span class="material-symbols-outlined text-[18px] text-muted" aria-hidden="true">forum</span>Conversa do teste</h3>
+<div id="tests-detail-conversation" class="space-y-sm max-h-[420px] overflow-y-auto pr-xs"></div>
+</div>
+<div class="min-w-0">
+<h3 class="font-label text-label text-ink mb-sm flex items-center gap-xs"><span class="material-symbols-outlined text-[18px] text-muted" aria-hidden="true">smart_toy</span>Interações com o LLM</h3>
+<div id="tests-detail-interactions" class="space-y-sm max-h-[420px] overflow-y-auto pr-xs"></div>
+</div>
+</div>
+</div>
+
+<div class="rounded-panel border border-divider bg-surface p-md space-y-xs">
+<h2 class="font-section text-section text-ink">Como executar</h2>
+<p class="font-meta text-meta text-muted">Os cenários com mock não precisam de chave. A validação com provedor real fica “não executada” até você configurar o provedor e autorizar explicitamente a chamada.</p>
+<pre class="p-md rounded-control bg-canvas border border-divider overflow-x-auto font-data text-data text-ink">go test ./chatsuite -count=1
+# provedor real (gera custo): configure LLM_PROVIDER/LLM_API_KEY e depois
+CHATSUITE_REAL_PROVIDER=1 go test ./chatsuite -run TestChatAISuite -count=1</pre>
+</div>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

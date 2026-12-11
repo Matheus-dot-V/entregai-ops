@@ -11,6 +11,7 @@ window.OpsPage = (() => {
     offline: { base_url: "", model: "" },
     openai: { base_url: "https://api.openai.com/v1", model: "gpt-4o-mini" },
     deepseek: { base_url: "https://api.deepseek.com/v1", model: "deepseek-chat" },
+    nvidia: { base_url: "https://integrate.api.nvidia.com/v1", model: "nvidia/nemotron-3.5-lightning-30b-a3b" },
     ollama: { base_url: "http://127.0.0.1:11434/v1", model: "llama3.2" },
     lmstudio: { base_url: "http://127.0.0.1:1234/v1", model: "local-model" },
     groq: { base_url: "https://api.groq.com/openai/v1", model: "llama-3.3-70b-versatile" },
@@ -207,7 +208,18 @@ window.OpsPage = (() => {
     const note = $("#wa-qr-note");
     image.innerHTML = '<span class="font-meta text-meta text-muted">Carregando…</span>';
     try {
-      const qr = await api("/api/system/whatsapp/qr");
+      const deadline = Date.now() + 30000;
+      let qr;
+      do {
+        qr = await api("/api/system/whatsapp/qr");
+        if (qr.data_url || qr.code) break;
+        const wa = state.status && state.status.whatsapp;
+        if (wa && (wa.logged_in || wa.provider !== "whatsmeow")) break;
+        if (Date.now() >= deadline) break;
+        note.textContent = "Aguardando geração do QR code…";
+        await new Promise((resolve) => setTimeout(resolve, 500));
+      } while (true);
+
       if (qr.data_url) {
         image.innerHTML = "";
         const img = document.createElement("img");
@@ -221,7 +233,7 @@ window.OpsPage = (() => {
         note.textContent = "Código de pareamento textual. Use o WhatsApp em Aparelhos conectados.";
       } else {
         image.innerHTML = '<span class="font-meta text-meta text-muted text-center p-sm">Sem QR disponível</span>';
-        note.textContent = "Nenhum QR pendente. Se o WhatsApp estiver desconectado, clique em Reconectar para iniciar o pareamento.";
+        note.textContent = "Nenhum QR disponível. Confira se o provedor WhatsApp está como whatsmeow e tente Reconectar.";
       }
     } catch (err) {
       image.innerHTML = '<span class="font-meta text-meta text-danger text-center p-sm">Falha</span>';

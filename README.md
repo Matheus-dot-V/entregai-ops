@@ -21,9 +21,10 @@ Inclui:
 - PIX, comprovante por hash, aprovação/recusa humana auditada;
 - catálogo, áreas de entrega versionadas, configurações, clientes, tiers,
   bloqueios, métricas e auditoria;
-- painel Ops v2 em `web/` com cinco destinos (visão geral, conversas, pedidos,
-  área e frete, configurações e segurança), login, dados reais da Admin API,
-  visual Ops Mineral exportado do Stitch e CSP estrita sem CDN;
+- painel Ops v2 em `web/` com sete destinos (visão geral, atendimento,
+  conversas, pedidos, área e frete, configurações e segurança, testes do chat),
+  login, dados reais da Admin API, visual Ops Mineral exportado do Stitch e CSP
+  estrita sem CDN;
 - contrato completo em `docs/FRONTEND_CONTRACT.md`;
 - seed de demonstração e Docker non-root com rootfs read-only;
 - suíte T1–T7 contra o sistema real, registrada em
@@ -91,6 +92,20 @@ docker compose run --rm --entrypoint /usr/local/bin/seed bot
 
 Em produção real, use TLS e `COOKIE_SECURE=true`. O Compose de exemplo usa
 `COOKIE_SECURE=false` apenas para acesso local via HTTP.
+
+### Compartilhar temporariamente o painel (Windows)
+
+Com Docker Desktop instalado, use estes comandos na pasta do projeto:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Start-Tunnel.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Stop-Tunnel.ps1
+```
+
+O primeiro inicia o app e um Cloudflare Quick Tunnel e mostra o link para
+compartilhar. O segundo fecha somente o acesso publico; o app continua
+disponivel localmente. O link temporario muda a cada ativacao. Compartilhe
+tambem uma conta de operador, nunca a conta de administrador.
 
 ## Configuração
 
@@ -230,6 +245,40 @@ make fmt-check
 make build
 make openapi-check
 ```
+
+### Dashboard de atendimento
+
+Abra `/admin/atendimento.html` (requer sessão de operador ou admin) para ver o
+volume de mensagens, a divisão entre IA e equipe, a autoria das mensagens,
+pedidos, receita, itens mais vendidos, bloqueios do Guardião e o consumo de IA.
+O período pode ser alternado entre 7, 14, 30 e 90 dias; os gráficos são SVG
+gerados no navegador a partir de `/api/metrics/*`, sem CDN e sem dados mock.
+
+### Suíte de chat e painel de testes
+
+```bash
+go test ./chatsuite -count=1   # mocks locais, sem credenciais
+```
+
+O suíte usa banco temporário, transporte fake e servidores LLM locais para
+validar saudação, cardápio, item inexistente, contexto, tool calling, guard de
+preço/frete, prompt injection, orçamento e handoff humano. Ele grava um JSON em
+`TEST_RESULTS_DIR` (padrão `./testresults`, ignorado pelo git). Abra
+`/admin/testes.html` para ver passou/falhou/não executado por cenário.
+
+Cenários com provedor real ficam **não executados** por padrão. Para autorizar
+uma chamada externa (com custo), configure `LLM_PROVIDER`/`LLM_API_KEY` e rode:
+
+```bash
+CHATSUITE_REAL_PROVIDER=1 go test ./chatsuite -run TestChatAISuite -count=1
+```
+
+Quando a chamada real roda, o relatório registra o modo `mock+real`, o provedor,
+o modelo e o consumo devolvido pelo provedor — nunca a chave. O preset `nvidia`
+usa um modelo de raciocínio; mantenha `LLM_MAX_TOKENS` alto o bastante (o padrão
+700 atende) para sobrar conteúdo depois dos tokens de raciocínio.
+
+Os relatórios não guardam prompts, respostas completas, chaves ou telefones.
 
 Cobertura atual:
 

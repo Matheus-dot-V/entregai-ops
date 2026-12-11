@@ -50,6 +50,7 @@ type Config struct {
 	LLM             LLMConfig
 	WhatsApp        WhatsAppConfig
 	Web             WebConfig
+	Tests           TestsConfig
 }
 
 // DBConfig agrupa as opções do SQLite.
@@ -103,7 +104,7 @@ type BotConfig struct {
 
 // LLMConfig agrupa o provedor de LLM e o orçamento diário.
 type LLMConfig struct {
-	Provider                 string // offline | openai | deepseek | ollama | groq | openrouter | lmstudio | openai-compatible
+	Provider                 string // offline | openai | deepseek | nvidia | ollama | groq | openrouter | lmstudio | openai-compatible
 	BaseURL                  string
 	APIKey                   string
 	Model                    string
@@ -129,6 +130,11 @@ type WebConfig struct {
 	Dir     string
 	Embed   bool
 	CSPMode string // strict | stitch-dev
+}
+
+// TestsConfig aponta para os relatórios locais do dashboard de testes do chat.
+type TestsConfig struct {
+	ResultsDir string
 }
 
 // IsProduction informa se o processo roda em produção.
@@ -236,6 +242,10 @@ func fromLookup(lookup func(string) (string, bool)) (Config, error) {
 	if err != nil {
 		return Config{}, err
 	}
+	tests, err := loadTests(lookup)
+	if err != nil {
+		return Config{}, err
+	}
 
 	return Config{
 		AppEnv:          appEnv,
@@ -255,6 +265,7 @@ func fromLookup(lookup func(string) (string, bool)) (Config, error) {
 		LLM:      llm,
 		WhatsApp: wa,
 		Web:      web,
+		Tests:    tests,
 	}, nil
 }
 
@@ -498,6 +509,7 @@ type llmPreset struct {
 var llmPresets = map[string]llmPreset{
 	"openai":            {defaultBaseURL: "https://api.openai.com/v1", defaultModel: "gpt-4o-mini", requireAPIKey: true},
 	"deepseek":          {defaultBaseURL: "https://api.deepseek.com/v1", defaultModel: "deepseek-chat", requireAPIKey: true},
+	"nvidia":            {defaultBaseURL: "https://integrate.api.nvidia.com/v1", defaultModel: "nvidia/nemotron-3.5-lightning-30b-a3b", requireAPIKey: true},
 	"ollama":            {defaultBaseURL: "http://127.0.0.1:11434/v1", defaultModel: "llama3.2", requireAPIKey: false},
 	"lmstudio":          {defaultBaseURL: "http://127.0.0.1:1234/v1", defaultModel: "local-model", requireAPIKey: false},
 	"groq":              {defaultBaseURL: "https://api.groq.com/openai/v1", defaultModel: "llama-3.3-70b-versatile", requireAPIKey: true},
@@ -600,7 +612,7 @@ func NormalizeLLMProvider(provider, baseURL, model, apiKey string) (string, stri
 	}
 	preset, ok := llmPresets[provider]
 	if !ok {
-		return "", "", "", "", errors.New("LLM_PROVIDER inválido (use offline, openai, deepseek, ollama, lmstudio, groq, openrouter ou openai-compatible)")
+		return "", "", "", "", errors.New("LLM_PROVIDER inválido (use offline, openai, deepseek, nvidia, ollama, lmstudio, groq, openrouter ou openai-compatible)")
 	}
 	baseURL = strings.TrimSpace(baseURL)
 	if baseURL == "" {
@@ -643,6 +655,14 @@ func loadWhatsApp(lookup func(string) (string, bool)) (WhatsAppConfig, error) {
 		return WhatsAppConfig{}, errors.New("WHATSAPP_MAX_MEDIA_BYTES deve estar entre 1MiB e 50MiB")
 	}
 	return WhatsAppConfig{Provider: provider, SessionDBPath: session, MaxMediaBytes: maxMedia}, nil
+}
+
+func loadTests(lookup func(string) (string, bool)) (TestsConfig, error) {
+	dir := strings.TrimSpace(getDefault(lookup, "TEST_RESULTS_DIR", "./testresults"))
+	if dir == "" || strings.ContainsRune(dir, 0) {
+		return TestsConfig{}, errors.New("TEST_RESULTS_DIR inválido")
+	}
+	return TestsConfig{ResultsDir: dir}, nil
 }
 
 func loadWeb(lookup func(string) (string, bool)) (WebConfig, error) {

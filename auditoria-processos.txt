@@ -1,0 +1,3835 @@
+﻿AUDITORIA DE PROCESSOS - 12/10/2026 17:44:30
+Total de processos: 259
+
+RESUMO POR ASSINATURA
+
+Count Name     
+----- ----     
+  165 N/A      
+   92 Valid    
+    2 NotSigned
+
+
+
+PROCESSOS NÃO VALID
+
+  PID Nome         Assinatura Editor Executavel                                                                                                                       Conexoes
+  --- ----         ---------- ------ ----------                                                                                                                       --------
+ 9048 IGCC.exe     NotSigned         C:\Program Files\WindowsApps\AppUp.IntelGraphicsExperience_1.100.5688.0_x64__8j3eq9eme6ctt\IGCC.exe                                     0
+10736 IGCCTray.exe NotSigned         C:\Program Files\WindowsApps\AppUp.IntelGraphicsExperience_1.100.5688.0_x64__8j3eq9eme6ctt\GCP.ML.BackgroundSysTray\IGCCTray.exe        0
+
+
+
+PROCESSOS COM REDE
+
+  PID Nome                        Assinatura Conexoes Executavel                                                                                                       Servicos                                                                 
+  --- ----                        ---------- -------- ----------                                                                                                       --------                                                                 
+    0 System Idle Process         N/A              23                                                                                                                                                                                           
+ 3448 NitroSense.exe              Valid            15 C:\Program Files\WindowsApps\ULICTekInc.NitroSenseforNotebook_5.2.84.0_x64__nt9dgb7efx6bt\app\NitroSense.exe                                                                              
+15888 Manus.exe                   Valid            12 C:\Program Files\WindowsApps\ManusAI.Manus_2.1.12.0_x64__vajzd2mq3s8wj\Manus.exe                                                                                                          
+16300 NitroSense.exe              Valid            11 C:\Program Files\WindowsApps\ULICTekInc.NitroSenseforNotebook_5.2.84.0_x64__nt9dgb7efx6bt\app\NitroSense.exe                                                                              
+16548 EpicGamesLauncher.exe       Valid            11 C:\Users\Admin\AppData\Local\Epic Games\Launcher\EpicGamesLauncher.exe                                                                                                                    
+ 3796 msedgewebview2.exe          Valid             9 C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.61\msedgewebview2.exe                                                                                                 
+ 4748 ADESv2Svc.exe               N/A               8                                                                                                                  AcerDeviceEnablingServiceV2 (Acer Device Enabling Sevice V2)             
+ 3228 chrome.exe                  Valid             6 C:\Program Files\Google\Chrome\Application\chrome.exe                                                                                                                                     
+10120 AcerSysMonitorService.exe   N/A               6                                                                                                                                                                                           
+10140 AcerAgentService.exe        N/A               5                                                                                                                                                                                           
+11384 StartMenuExperienceHost.exe Valid             4 C:\Windows\SystemApps\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\StartMenuExperienceHost.exe                                                                                 
+ 5008 ipfsvc.exe                  N/A               3                                                                                                                  dptftcs (Intel(R) Dynamic Tuning Technology Telemetry Service)           
+ 1832 WUDFHost.exe                N/A               3                                                                                                                                                                                           
+ 4836 AcerQAAgent.exe             N/A               3                                                                                                                  AcerQAAgentSvis (Acer Quick Access)                                      
+    4 System                      N/A               3                                                                                                                                                                                           
+  992 WUDFHost.exe                N/A               3                                                                                                                                                                                           
+ 3504 manus-computer-operator.exe Valid             3 C:\Program Files\WindowsApps\ManusAI.Manus_2.1.12.0_x64__vajzd2mq3s8wj\resources\bin\manus-computer-operator.exe                                                                          
+ 3376 NVDisplay.Container.exe     N/A               3                                                                                                                  NVDisplay.ContainerLocalSystem (NVIDIA Display Container LS)             
+ 1536 wininit.exe                 N/A               2                                                                                                                                                                                           
+10700 nvcontainer.exe             Valid             2 C:\Program Files\NVIDIA Corporation\NvContainer\nvcontainer.exe                                                                                                                           
+ 4960 AcerEZService.exe           N/A               2                                                                                                                  AcerEZSvc (Acer Experience Zone Component Service)                       
+ 1612 services.exe                N/A               2                                                                                                                                                                                           
+ 1640 lsass.exe                   N/A               2                                                                                                                  KeyIso (Isolamento de Chave CNG); SamSs (Gerente de Contas de            
+                                                                                                                                                                       Segurança); VaultSvc (Gerenciador de Credenciais)                        
+14540 AQAUserPS.exe               N/A               2                                                                                                                                                                                           
+ 4816 AcerDIAgent.exe             N/A               2                                                                                                                  AcerDIAgentSvis (Acer Device Info)                                       
+ 2524 svchost.exe                 N/A               2                                                                                                                  Schedule (Agendador de Tarefas)                                          
+ 4800 AcerCCAgent.exe             N/A               2                                                                                                                  AcerCCAgentSvis (Acer Care Center)                                       
+ 3124 vmms.exe                    N/A               2                                                                                                                  vmms (Gerenciamento da Máquina Virtual do Hyper-V)                       
+ 3628 svchost.exe                 N/A               2                                                                                                                  EventLog (Log de Eventos do Windows)                                     
+ 4988 MpDefenderCoreService.exe   N/A               2                                                                                                                  MDCoreSvc (Serviço Microsoft Defender Core)                              
+ 4884 svchost.exe                 N/A               2                                                                                                                  WpnService (Serviço do Sistema de Notificações por Push do Windows)      
+ 1904 svchost.exe                 N/A               2                                                                                                                  RpcEptMapper (Mapeador de Ponto de Extremidade RPC); RpcSs (RPC (Chamada 
+                                                                                                                                                                       de Procedimento Remoto))                                                 
+ 2708 SystemSettings.exe          Valid             1 C:\Windows\ImmersiveControlPanel\SystemSettings.exe                                                                                                                                       
+ 7084 AcerService.exe             N/A               1                                                                                                                                                                                           
+ 4944 cer_service.exe             N/A               1                                                                                                                  Autodesk CER Service (Autodesk CER Service)                              
+ 4952 jhi_service.exe             N/A               1                                                                                                                  jhi_service (Intel(R) Dynamic Application Loader Host Interface Service) 
+ 4968 AdskLicensingService.exe    N/A               1                                                                                                                  AdskLicensingService (Autodesk Desktop Licensing Service)                
+ 7444 svchost.exe                 N/A               1                                                                                                                  CDPSvc (Serviço de Plataforma de Dispositivos Conectados)                
+ 6080 Manus.exe                   Valid             1 C:\Program Files\WindowsApps\ManusAI.Manus_2.1.12.0_x64__vajzd2mq3s8wj\Manus.exe                                                                                                          
+
+
+
+TODOS OS PROCESSOS
+
+
+PID          : 12268
+Nome         : ACCUserPS.exe
+Pai          : 
+PaiPID       : 11728
+Sessao       : 1
+CPU_s        : 1,3
+RAM_MB       : 16,7
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 10140
+Nome         : AcerAgentService.exe
+Pai          : AcerCentralService.exe
+PaiPID       : 4736
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 16,9
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 5
+LinhaComando : 
+
+PID          : 4800
+Nome         : AcerCCAgent.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 20
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : AcerCCAgentSvis (Acer Care Center)
+Conexoes     : 2
+LinhaComando : 
+
+PID          : 4736
+Nome         : AcerCentralService.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 7,3
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : AASSvc (Acer Agent Service)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 4816
+Nome         : AcerDIAgent.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 20,7
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : AcerDIAgentSvis (Acer Device Info)
+Conexoes     : 2
+LinhaComando : 
+
+PID          : 4960
+Nome         : AcerEZService.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 28,6
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : AcerEZSvc (Acer Experience Zone Component Service)
+Conexoes     : 2
+LinhaComando : 
+
+PID          : 10292
+Nome         : AcerHardwareService.exe
+Pai          : AcerCentralService.exe
+PaiPID       : 4736
+Sessao       : 1
+CPU_s        : 0
+RAM_MB       : 17,1
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 4788
+Nome         : AcerLightingService.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 10,3
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : AcerLightingService (Acer Lighting Service)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 4836
+Nome         : AcerQAAgent.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 34
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : AcerQAAgentSvis (Acer Quick Access)
+Conexoes     : 3
+LinhaComando : 
+
+PID          : 7084
+Nome         : AcerService.exe
+Pai          : AcerServiceWrapper.exe
+PaiPID       : 4824
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 36,5
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 1
+LinhaComando : 
+
+PID          : 4824
+Nome         : AcerServiceWrapper.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 20,8
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : AcerServiceSvc (Acer Service Component Service)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 10348
+Nome         : AcerSysHardwareService.exe
+Pai          : AcerSystemCentralService.exe
+PaiPID       : 4864
+Sessao       : 1
+CPU_s        : 0
+RAM_MB       : 18,7
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 10120
+Nome         : AcerSysMonitorService.exe
+Pai          : AcerSystemCentralService.exe
+PaiPID       : 4864
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 17,1
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 6
+LinhaComando : 
+
+PID          : 4864
+Nome         : AcerSystemCentralService.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 7,3
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : ASMSvc (Acer System Monitor Service)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 10168
+Nome         : ADESv2BW.exe
+Pai          : ADESv2Svc.exe
+PaiPID       : 4748
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 8,6
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 4748
+Nome         : ADESv2Svc.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 7,9
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : AcerDeviceEnablingServiceV2 (Acer Device Enabling Sevice V2)
+Conexoes     : 8
+LinhaComando : 
+
+PID          : 4780
+Nome         : AdskComponentRuntime.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 11,9
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : AdskComponentRuntime (Autodesk Component Runtime Service)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 4968
+Nome         : AdskLicensingService.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 32,7
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : AdskLicensingService (Autodesk Desktop Licensing Service)
+Conexoes     : 1
+LinhaComando : 
+
+PID          : 6040
+Nome         : ApplicationFrameHost.exe
+Pai          : svchost.exe
+PaiPID       : 1768
+Sessao       : 1
+CPU_s        : 0,2
+RAM_MB       : 47
+Assinatura   : Valid
+Editor       : CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\WINDOWS\system32\ApplicationFrameHost.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : C:\WINDOWS\system32\ApplicationFrameHost.exe -Embedding
+
+PID          : 14540
+Nome         : AQAUserPS.exe
+Pai          : 
+PaiPID       : 4672
+Sessao       : 1
+CPU_s        : 6,2
+RAM_MB       : 30,8
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 2
+LinhaComando : 
+
+PID          : 4356
+Nome         : audiodg.exe
+Pai          : svchost.exe
+PaiPID       : 4028
+Sessao       : 0
+CPU_s        : 247,7
+RAM_MB       : 60,3
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 4200
+Nome         : BackgroundDownload.exe
+Pai          : svchost.exe
+PaiPID       : 2524
+Sessao       : 1
+CPU_s        : 27,4
+RAM_MB       : 102,8
+Assinatura   : Valid
+Editor       : CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\Program Files (x86)\Microsoft Visual Studio\Installer\resources\app\ServiceHub\Services\Microsoft.VisualStudio.Setup.Service\BackgroundDownload.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files (x86)\Microsoft Visual Studio\Installer\resources\app\ServiceHub\Services\Microsoft.VisualStudio.Setup.Service\BackgroundDownload.exe"
+
+PID          : 14448
+Nome         : BackgroundDownload.exe
+Pai          : BackgroundDownload.exe
+PaiPID       : 4200
+Sessao       : 1
+CPU_s        : 127,8
+RAM_MB       : 200,8
+Assinatura   : Valid
+Editor       : CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\Users\Admin\AppData\Local\Temp\3ossgkyl.ccg\resources\app\ServiceHub\Services\Microsoft.VisualStudio.Setup.Service\BackgroundDownload.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Users\Admin\AppData\Local\Temp\3ossgkyl.ccg\resources\app\ServiceHub\Services\Microsoft.VisualStudio.Setup.Service\BackgroundDownload.exe"  --child --activityId f136bda5-46cc-4fbc-83b2-37479cd46d0c --childClientVersion 4.13.39.302448642 
+               --childClientInstallerVersion 4.13.39.59135
+
+PID          : 4944
+Nome         : cer_service.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 31,9
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : Autodesk CER Service (Autodesk CER Service)
+Conexoes     : 1
+LinhaComando : 
+
+PID          : 1440
+Nome         : chrome.exe
+Pai          : chrome.exe
+PaiPID       : 12368
+Sessao       : 1
+CPU_s        : 0,7
+RAM_MB       : 45,9
+Assinatura   : Valid
+Editor       : CN=Google LLC, O=Google LLC, L=Mountain View, S=California, C=US, SERIALNUMBER=3582691, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.2=Delaware, OID.1.3.6.1.4.1.311.60.2.1.3=US
+Executavel   : C:\Program Files\Google\Chrome\Application\chrome.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\Google\Chrome\Application\chrome.exe" --type=renderer --extension-process --no-pre-read-main-dll --video-capture-use-gpu-memory-buffer --lang=pt-BR --device-scale-factor=1.25 --num-raster-threads=4 
+               --enable-main-frame-before-activation --renderer-client-id=200 --launch-time-ticks=7801726798 --metrics-shmem-handle=10300,i,4354576572377854255,227569478370087043,1572864 
+               --field-trial-handle=1876,i,14369528208229736552,17489876549220308379,262144 --variations-seed-version=20261209-090052.908000-production --pseudonymization-salt-handle=1976,i,14533354476828466950,6511645615347916031,4 
+               --trace-process-track-uuid=3190709173720241294 --mojo-platform-channel-handle=7396 /prefetch:9
+
+PID          : 2288
+Nome         : chrome.exe
+Pai          : chrome.exe
+PaiPID       : 12368
+Sessao       : 1
+CPU_s        : 150,5
+RAM_MB       : 327,6
+Assinatura   : Valid
+Editor       : CN=Google LLC, O=Google LLC, L=Mountain View, S=California, C=US, SERIALNUMBER=3582691, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.2=Delaware, OID.1.3.6.1.4.1.311.60.2.1.3=US
+Executavel   : C:\Program Files\Google\Chrome\Application\chrome.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\Google\Chrome\Application\chrome.exe" --type=renderer --no-pre-read-main-dll --video-capture-use-gpu-memory-buffer --lang=pt-BR --device-scale-factor=1.25 --num-raster-threads=4 --enable-main-frame-before-activation 
+               --renderer-client-id=135 --launch-time-ticks=5208003101 --metrics-shmem-handle=9368,i,732335841416481729,9725371390316635979,1572864 --field-trial-handle=1876,i,14369528208229736552,17489876549220308379,262144 
+               --variations-seed-version=20261209-090052.908000-production --pseudonymization-salt-handle=1976,i,14533354476828466950,6511645615347916031,4 --trace-process-track-uuid=3190709112812521109 --mojo-platform-channel-handle=7756 /prefetch:1
+
+PID          : 3004
+Nome         : chrome.exe
+Pai          : chrome.exe
+PaiPID       : 12368
+Sessao       : 1
+CPU_s        : 30,8
+RAM_MB       : 192,8
+Assinatura   : Valid
+Editor       : CN=Google LLC, O=Google LLC, L=Mountain View, S=California, C=US, SERIALNUMBER=3582691, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.2=Delaware, OID.1.3.6.1.4.1.311.60.2.1.3=US
+Executavel   : C:\Program Files\Google\Chrome\Application\chrome.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\Google\Chrome\Application\chrome.exe" --type=renderer --no-pre-read-main-dll --video-capture-use-gpu-memory-buffer --lang=pt-BR --device-scale-factor=1.25 --num-raster-threads=4 --enable-main-frame-before-activation 
+               --renderer-client-id=32 --launch-time-ticks=1682925321 --metrics-shmem-handle=7964,i,5838755966812163985,86465119881511656,1572864 --field-trial-handle=1876,i,14369528208229736552,17489876549220308379,262144 
+               --variations-seed-version=20261209-090052.908000-production --pseudonymization-salt-handle=1976,i,14533354476828466950,6511645615347916031,4 --trace-process-track-uuid=3190709016297210662 --mojo-platform-channel-handle=8652 /prefetch:1
+
+PID          : 3228
+Nome         : chrome.exe
+Pai          : chrome.exe
+PaiPID       : 12368
+Sessao       : 1
+CPU_s        : 38
+RAM_MB       : 56,5
+Assinatura   : Valid
+Editor       : CN=Google LLC, O=Google LLC, L=Mountain View, S=California, C=US, SERIALNUMBER=3582691, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.2=Delaware, OID.1.3.6.1.4.1.311.60.2.1.3=US
+Executavel   : C:\Program Files\Google\Chrome\Application\chrome.exe
+Servicos     : 
+Conexoes     : 6
+LinhaComando : "C:\Program Files\Google\Chrome\Application\chrome.exe" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=pt-BR --service-sandbox-type=none --no-pre-read-main-dll 
+               --metrics-shmem-handle=2464,i,12829939803633396781,3501556029472920120,524288 --field-trial-handle=1876,i,14369528208229736552,17489876549220308379,262144 --variations-seed-version=20261209-090052.908000-production 
+               --pseudonymization-salt-handle=1976,i,14533354476828466950,6511645615347916031,4 --trace-process-track-uuid=3190708989122997041 --mojo-platform-channel-handle=2472 /prefetch:11
+
+PID          : 4600
+Nome         : chrome.exe
+Pai          : chrome.exe
+PaiPID       : 12368
+Sessao       : 1
+CPU_s        : 1
+RAM_MB       : 54,1
+Assinatura   : Valid
+Editor       : CN=Google LLC, O=Google LLC, L=Mountain View, S=California, C=US, SERIALNUMBER=3582691, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.2=Delaware, OID.1.3.6.1.4.1.311.60.2.1.3=US
+Executavel   : C:\Program Files\Google\Chrome\Application\chrome.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\Google\Chrome\Application\chrome.exe" --type=renderer --no-pre-read-main-dll --video-capture-use-gpu-memory-buffer --lang=pt-BR --device-scale-factor=1.25 --num-raster-threads=4 --enable-main-frame-before-activation 
+               --renderer-client-id=33 --launch-time-ticks=1687167633 --metrics-shmem-handle=5784,i,18140935427641131797,5944220291988488167,1572864 --field-trial-handle=1876,i,14369528208229736552,17489876549220308379,262144 
+               --variations-seed-version=20261209-090052.908000-production --pseudonymization-salt-handle=1976,i,14533354476828466950,6511645615347916031,4 --trace-process-track-uuid=3190709017234252511 --mojo-platform-channel-handle=7452 /prefetch:1
+
+PID          : 5800
+Nome         : chrome.exe
+Pai          : chrome.exe
+PaiPID       : 12368
+Sessao       : 1
+CPU_s        : 1,3
+RAM_MB       : 18,2
+Assinatura   : Valid
+Editor       : CN=Google LLC, O=Google LLC, L=Mountain View, S=California, C=US, SERIALNUMBER=3582691, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.2=Delaware, OID.1.3.6.1.4.1.311.60.2.1.3=US
+Executavel   : C:\Program Files\Google\Chrome\Application\chrome.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\Google\Chrome\Application\chrome.exe" --type=utility --utility-sub-type=storage.mojom.StorageService --lang=pt-BR --service-sandbox-type=service --no-pre-read-main-dll 
+               --metrics-shmem-handle=2572,i,179696573061130018,3196258597124175989,524288 --field-trial-handle=1876,i,14369528208229736552,17489876549220308379,262144 --variations-seed-version=20261209-090052.908000-production 
+               --pseudonymization-salt-handle=1976,i,14533354476828466950,6511645615347916031,4 --trace-process-track-uuid=3190708990060038890 --mojo-platform-channel-handle=2592 /prefetch:13
+
+PID          : 7532
+Nome         : chrome.exe
+Pai          : chrome.exe
+PaiPID       : 12368
+Sessao       : 1
+CPU_s        : 0,2
+RAM_MB       : 30,9
+Assinatura   : Valid
+Editor       : CN=Google LLC, O=Google LLC, L=Mountain View, S=California, C=US, SERIALNUMBER=3582691, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.2=Delaware, OID.1.3.6.1.4.1.311.60.2.1.3=US
+Executavel   : C:\Program Files\Google\Chrome\Application\chrome.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\Google\Chrome\Application\chrome.exe" --type=renderer --no-pre-read-main-dll --video-capture-use-gpu-memory-buffer --lang=pt-BR --device-scale-factor=1.25 --num-raster-threads=4 --enable-main-frame-before-activation 
+               --renderer-client-id=212 --launch-time-ticks=8873099727 --metrics-shmem-handle=8716,i,12385030531475277225,18433164477551263951,1572864 --field-trial-handle=1876,i,14369528208229736552,17489876549220308379,262144 
+               --variations-seed-version=20261209-090052.908000-production --pseudonymization-salt-handle=1976,i,14533354476828466950,6511645615347916031,4 --trace-process-track-uuid=3190709184964743482 --mojo-platform-channel-handle=7920 /prefetch:1
+
+PID          : 8996
+Nome         : chrome.exe
+Pai          : chrome.exe
+PaiPID       : 12368
+Sessao       : 1
+CPU_s        : 31,8
+RAM_MB       : 244,2
+Assinatura   : Valid
+Editor       : CN=Google LLC, O=Google LLC, L=Mountain View, S=California, C=US, SERIALNUMBER=3582691, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.2=Delaware, OID.1.3.6.1.4.1.311.60.2.1.3=US
+Executavel   : C:\Program Files\Google\Chrome\Application\chrome.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\Google\Chrome\Application\chrome.exe" --type=renderer --no-pre-read-main-dll --video-capture-use-gpu-memory-buffer --lang=pt-BR --device-scale-factor=1.25 --num-raster-threads=4 --enable-main-frame-before-activation 
+               --renderer-client-id=133 --launch-time-ticks=5059876481 --metrics-shmem-handle=9552,i,16397278740295420578,2658750114072160993,1572864 --field-trial-handle=1876,i,14369528208229736552,17489876549220308379,262144 
+               --variations-seed-version=20261209-090052.908000-production --pseudonymization-salt-handle=1976,i,14533354476828466950,6511645615347916031,4 --trace-process-track-uuid=3190709110938437411 --mojo-platform-channel-handle=9476 /prefetch:1
+
+PID          : 9100
+Nome         : chrome.exe
+Pai          : chrome.exe
+PaiPID       : 12368
+Sessao       : 1
+CPU_s        : 551,3
+RAM_MB       : 244,9
+Assinatura   : Valid
+Editor       : CN=Google LLC, O=Google LLC, L=Mountain View, S=California, C=US, SERIALNUMBER=3582691, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.2=Delaware, OID.1.3.6.1.4.1.311.60.2.1.3=US
+Executavel   : C:\Program Files\Google\Chrome\Application\chrome.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\Google\Chrome\Application\chrome.exe" --type=gpu-process --gpu-recent-crash-count=0 --no-pre-read-main-dll 
+               --gpu-preferences=WAAAAAAAAABgAACBAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAAEAAAAAIAAAABAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= 
+               --metrics-shmem-handle=1880,i,14835520800367921589,3953734299806736218,262144 --field-trial-handle=1876,i,14369528208229736552,17489876549220308379,262144 --variations-seed-version=20261209-090052.908000-production 
+               --pseudonymization-salt-handle=1976,i,14533354476828466950,6511645615347916031,4 --trace-process-track-uuid=3190708988185955192 --mojo-platform-channel-handle=1956 /prefetch:2
+
+PID          : 9248
+Nome         : chrome.exe
+Pai          : chrome.exe
+PaiPID       : 12368
+Sessao       : 1
+CPU_s        : 0
+RAM_MB       : 9,1
+Assinatura   : Valid
+Editor       : CN=Google LLC, O=Google LLC, L=Mountain View, S=California, C=US, SERIALNUMBER=3582691, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.2=Delaware, OID.1.3.6.1.4.1.311.60.2.1.3=US
+Executavel   : C:\Program Files\Google\Chrome\Application\chrome.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\Google\Chrome\Application\chrome.exe" --type=crashpad-handler "--user-data-dir=C:\Users\Admin\AppData\Local\Google\Chrome\User Data" /prefetch:4 --monitor-self-annotation=ptype=crashpad-handler --user-stream-region=224,65568 
+               "--database=C:\Users\Admin\AppData\Local\Google\Chrome\User Data\Crashpad" "--metrics-dir=C:\Users\Admin\AppData\Local\Google\Chrome\User Data" --url=https://clients2.google.com/cr/report --annotation=channel= --annotation=plat=Win64 
+               --annotation=prod=Chrome --annotation=ver=158.0.8127.109 --initial-client-data=0x128,0x12c,0x130,0x124,0x134,0x7ff967c4e540,0x7ff967c4e550,0x7ff967c4e560
+
+PID          : 9716
+Nome         : chrome.exe
+Pai          : chrome.exe
+PaiPID       : 12368
+Sessao       : 1
+CPU_s        : 0,5
+RAM_MB       : 47,6
+Assinatura   : Valid
+Editor       : CN=Google LLC, O=Google LLC, L=Mountain View, S=California, C=US, SERIALNUMBER=3582691, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.2=Delaware, OID.1.3.6.1.4.1.311.60.2.1.3=US
+Executavel   : C:\Program Files\Google\Chrome\Application\chrome.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\Google\Chrome\Application\chrome.exe" --type=utility --utility-sub-type=video_capture.mojom.VideoCaptureService --lang=pt-BR --service-sandbox-type=none --video-capture-use-gpu-memory-buffer --no-pre-read-main-dll 
+               --metrics-shmem-handle=7004,i,3549960660074080664,8666624080876865094,524288 --field-trial-handle=1876,i,14369528208229736552,17489876549220308379,262144 --variations-seed-version=20261209-090052.908000-production 
+               --pseudonymization-salt-handle=1976,i,14533354476828466950,6511645615347916031,4 --trace-process-track-uuid=3190709005989750323 --mojo-platform-channel-handle=6400 /prefetch:14
+
+PID          : 10232
+Nome         : chrome.exe
+Pai          : chrome.exe
+PaiPID       : 12368
+Sessao       : 1
+CPU_s        : 2,5
+RAM_MB       : 66,5
+Assinatura   : Valid
+Editor       : CN=Google LLC, O=Google LLC, L=Mountain View, S=California, C=US, SERIALNUMBER=3582691, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.2=Delaware, OID.1.3.6.1.4.1.311.60.2.1.3=US
+Executavel   : C:\Program Files\Google\Chrome\Application\chrome.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\Google\Chrome\Application\chrome.exe" --type=renderer --top-chrome-webui --no-pre-read-main-dll --video-capture-use-gpu-memory-buffer --lang=pt-BR --device-scale-factor=1.25 --num-raster-threads=4 
+               --enable-main-frame-before-activation --renderer-client-id=5 --launch-time-ticks=1675507514 --metrics-shmem-handle=3560,i,10656235318144648226,2527487384575528938,1572864 
+               --field-trial-handle=1876,i,14369528208229736552,17489876549220308379,262144 --variations-seed-version=20261209-090052.908000-production --pseudonymization-salt-handle=1976,i,14533354476828466950,6511645615347916031,4 
+               --trace-process-track-uuid=3190708990997080739 --mojo-platform-channel-handle=3432 /prefetch:1
+
+PID          : 11604
+Nome         : chrome.exe
+Pai          : chrome.exe
+PaiPID       : 12368
+Sessao       : 1
+CPU_s        : 57,7
+RAM_MB       : 212,3
+Assinatura   : Valid
+Editor       : CN=Google LLC, O=Google LLC, L=Mountain View, S=California, C=US, SERIALNUMBER=3582691, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.2=Delaware, OID.1.3.6.1.4.1.311.60.2.1.3=US
+Executavel   : C:\Program Files\Google\Chrome\Application\chrome.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\Google\Chrome\Application\chrome.exe" --type=renderer --no-pre-read-main-dll --video-capture-use-gpu-memory-buffer --lang=pt-BR --device-scale-factor=1.25 --num-raster-threads=4 --enable-main-frame-before-activation 
+               --renderer-client-id=31 --launch-time-ticks=1682820372 --metrics-shmem-handle=8344,i,4648091990383364790,9920913701943206896,1572864 --field-trial-handle=1876,i,14369528208229736552,17489876549220308379,262144 
+               --variations-seed-version=20261209-090052.908000-production --pseudonymization-salt-handle=1976,i,14533354476828466950,6511645615347916031,4 --trace-process-track-uuid=3190709015360168813 --mojo-platform-channel-handle=8428 /prefetch:1
+
+PID          : 12368
+Nome         : chrome.exe
+Pai          : explorer.exe
+PaiPID       : 7768
+Sessao       : 1
+CPU_s        : 128,4
+RAM_MB       : 287,4
+Assinatura   : Valid
+Editor       : CN=Google LLC, O=Google LLC, L=Mountain View, S=California, C=US, SERIALNUMBER=3582691, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.2=Delaware, OID.1.3.6.1.4.1.311.60.2.1.3=US
+Executavel   : C:\Program Files\Google\Chrome\Application\chrome.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\Google\Chrome\Application\chrome.exe" --source-shortcut-location=taskbar
+
+PID          : 12448
+Nome         : chrome.exe
+Pai          : chrome.exe
+PaiPID       : 12368
+Sessao       : 1
+CPU_s        : 29,9
+RAM_MB       : 22,9
+Assinatura   : Valid
+Editor       : CN=Google LLC, O=Google LLC, L=Mountain View, S=California, C=US, SERIALNUMBER=3582691, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.2=Delaware, OID.1.3.6.1.4.1.311.60.2.1.3=US
+Executavel   : C:\Program Files\Google\Chrome\Application\chrome.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\Google\Chrome\Application\chrome.exe" --type=utility --utility-sub-type=audio.mojom.AudioService --lang=pt-BR --service-sandbox-type=audio --video-capture-use-gpu-memory-buffer --no-pre-read-main-dll 
+               --metrics-shmem-handle=7036,i,9888299162309763080,7541108666410459738,524288 --field-trial-handle=1876,i,14369528208229736552,17489876549220308379,262144 --variations-seed-version=20261209-090052.908000-production 
+               --pseudonymization-salt-handle=1976,i,14533354476828466950,6511645615347916031,4 --trace-process-track-uuid=3190709005052708474 --mojo-platform-channel-handle=6900 /prefetch:12
+
+PID          : 14404
+Nome         : chrome.exe
+Pai          : chrome.exe
+PaiPID       : 12368
+Sessao       : 1
+CPU_s        : 12,5
+RAM_MB       : 174,2
+Assinatura   : Valid
+Editor       : CN=Google LLC, O=Google LLC, L=Mountain View, S=California, C=US, SERIALNUMBER=3582691, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.2=Delaware, OID.1.3.6.1.4.1.311.60.2.1.3=US
+Executavel   : C:\Program Files\Google\Chrome\Application\chrome.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\Google\Chrome\Application\chrome.exe" --type=renderer --extension-process --no-pre-read-main-dll --video-capture-use-gpu-memory-buffer --lang=pt-BR --device-scale-factor=1.25 --num-raster-threads=4 
+               --enable-main-frame-before-activation --renderer-client-id=185 --launch-time-ticks=6695674734 --metrics-shmem-handle=9572,i,12255365059885680601,9200028382714366033,1572864 
+               --field-trial-handle=1876,i,14369528208229736552,17489876549220308379,262144 --variations-seed-version=20261209-090052.908000-production --pseudonymization-salt-handle=1976,i,14533354476828466950,6511645615347916031,4 
+               --trace-process-track-uuid=3190709159664613559 --mojo-platform-channel-handle=6740 /prefetch:9
+
+PID          : 14636
+Nome         : chrome.exe
+Pai          : chrome.exe
+PaiPID       : 12368
+Sessao       : 1
+CPU_s        : 0,3
+RAM_MB       : 15,9
+Assinatura   : Valid
+Editor       : CN=Google LLC, O=Google LLC, L=Mountain View, S=California, C=US, SERIALNUMBER=3582691, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.2=Delaware, OID.1.3.6.1.4.1.311.60.2.1.3=US
+Executavel   : C:\Program Files\Google\Chrome\Application\chrome.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\Google\Chrome\Application\chrome.exe" --type=utility --utility-sub-type=request_header_integrity.mojom.PlatformRuntimeService --lang=pt-BR --service-sandbox-type=platform_runtime --no-pre-read-main-dll 
+               --metrics-shmem-handle=5248,i,1915329058580046189,7100017925084459728,524288 --field-trial-handle=1876,i,14369528208229736552,17489876549220308379,262144 --variations-seed-version=20261209-090052.908000-production 
+               --pseudonymization-salt-handle=1976,i,14533354476828466950,6511645615347916031,4 --trace-process-track-uuid=3190708994745248135 --mojo-platform-channel-handle=5276 /prefetch:14
+
+PID          : 14744
+Nome         : chrome.exe
+Pai          : chrome.exe
+PaiPID       : 12368
+Sessao       : 1
+CPU_s        : 28,9
+RAM_MB       : 193,9
+Assinatura   : Valid
+Editor       : CN=Google LLC, O=Google LLC, L=Mountain View, S=California, C=US, SERIALNUMBER=3582691, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.2=Delaware, OID.1.3.6.1.4.1.311.60.2.1.3=US
+Executavel   : C:\Program Files\Google\Chrome\Application\chrome.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\Google\Chrome\Application\chrome.exe" --type=renderer --no-pre-read-main-dll --video-capture-use-gpu-memory-buffer --lang=pt-BR --device-scale-factor=1.25 --num-raster-threads=4 --enable-main-frame-before-activation 
+               --renderer-client-id=29 --launch-time-ticks=1682652307 --metrics-shmem-handle=7960,i,3804343657059648420,15442628757458366360,1572864 --field-trial-handle=1876,i,14369528208229736552,17489876549220308379,262144 
+               --variations-seed-version=20261209-090052.908000-production --pseudonymization-salt-handle=1976,i,14533354476828466950,6511645615347916031,4 --trace-process-track-uuid=3190709013486085115 --mojo-platform-channel-handle=8000 /prefetch:1
+
+PID          : 15412
+Nome         : chrome.exe
+Pai          : chrome.exe
+PaiPID       : 12368
+Sessao       : 1
+CPU_s        : 546,1
+RAM_MB       : 509
+Assinatura   : Valid
+Editor       : CN=Google LLC, O=Google LLC, L=Mountain View, S=California, C=US, SERIALNUMBER=3582691, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.2=Delaware, OID.1.3.6.1.4.1.311.60.2.1.3=US
+Executavel   : C:\Program Files\Google\Chrome\Application\chrome.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\Google\Chrome\Application\chrome.exe" --type=renderer --no-pre-read-main-dll --video-capture-use-gpu-memory-buffer --lang=pt-BR --device-scale-factor=1.25 --num-raster-threads=4 --enable-main-frame-before-activation 
+               --renderer-client-id=19 --launch-time-ticks=1677865064 --metrics-shmem-handle=6884,i,6920072702825465468,2307910452723272680,1572864 --field-trial-handle=1876,i,14369528208229736552,17489876549220308379,262144 
+               --variations-seed-version=20261209-090052.908000-production --pseudonymization-salt-handle=1976,i,14533354476828466950,6511645615347916031,4 --trace-process-track-uuid=3190709004115666625 --mojo-platform-channel-handle=4832 /prefetch:1
+
+PID          : 9176
+Nome         : codex-windows-sandbox-service.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 33,9
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : CodexSandboxService.OpenAI.Codex (ChatGPT)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 1556
+Nome         : conhost.exe
+Pai          : manus-computer-operator.exe
+PaiPID       : 3504
+Sessao       : 1
+CPU_s        : 0,1
+RAM_MB       : 7,2
+Assinatura   : Valid
+Editor       : CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\WINDOWS\system32\conhost.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : \??\C:\WINDOWS\system32\conhost.exe 0x4
+
+PID          : 5020
+Nome         : conhost.exe
+Pai          : ManusComputerUseHelper.exe
+PaiPID       : 15484
+Sessao       : 1
+CPU_s        : 0,9
+RAM_MB       : 7
+Assinatura   : Valid
+Editor       : CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\WINDOWS\system32\conhost.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : \??\C:\WINDOWS\system32\conhost.exe 0x4
+
+PID          : 7116
+Nome         : conhost.exe
+Pai          : AcerService.exe
+PaiPID       : 7084
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 9,8
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 11660
+Nome         : CrossDeviceResume.exe
+Pai          : sihost.exe
+PaiPID       : 10592
+Sessao       : 1
+CPU_s        : 0,5
+RAM_MB       : 55,7
+Assinatura   : Valid
+Editor       : CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\CrossDeviceResume.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\CrossDeviceResume.exe" /tileid MicrosoftWindows.Client.CBS_cw5n1h2txyewy!CrossDeviceResumeApp
+
+PID          : 1432
+Nome         : csrss.exe
+Pai          : 
+PaiPID       : 1112
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 6
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 1544
+Nome         : csrss.exe
+Pai          : 
+PaiPID       : 1528
+Sessao       : 1
+CPU_s        : 0
+RAM_MB       : 7,3
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 6008
+Nome         : ctfmon.exe
+Pai          : svchost.exe
+PaiPID       : 2632
+Sessao       : 1
+CPU_s        : 0
+RAM_MB       : 18,7
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 15336
+Nome         : ctfmon.exe
+Pai          : svchost.exe
+PaiPID       : 2632
+Sessao       : 1
+CPU_s        : 2,9
+RAM_MB       : 29,8
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 8792
+Nome         : DefenderAiPlatformHost.exe
+Pai          : MpDefenderCoreService.exe
+PaiPID       : 4988
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 7,1
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 10492
+Nome         : DefenderSessionHelper.exe
+Pai          : MsMpEng.exe
+PaiPID       : 4976
+Sessao       : 1
+CPU_s        : 0
+RAM_MB       : 5,3
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 6128
+Nome         : dllhost.exe
+Pai          : svchost.exe
+PaiPID       : 1768
+Sessao       : 1
+CPU_s        : 0,1
+RAM_MB       : 16,2
+Assinatura   : Valid
+Editor       : CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\WINDOWS\system32\DllHost.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\WINDOWS\system32\DllHost.exe" /Processid:{CA6CC9F1-867A-481E-951E-A28C5E4F01EA}
+
+PID          : 5028
+Nome         : DtsApo4Service.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 23,7
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : DtsApo4Service (DtsApo4Service)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 2176
+Nome         : dwm.exe
+Pai          : winlogon.exe
+PaiPID       : 2004
+Sessao       : 1
+CPU_s        : 0
+RAM_MB       : 104,4
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 16548
+Nome         : EpicGamesLauncher.exe
+Pai          : 
+PaiPID       : 16964
+Sessao       : 1
+CPU_s        : 1296,7
+RAM_MB       : 170
+Assinatura   : Valid
+Editor       : CN=Epic Games Inc., O=Epic Games Inc., L=Cary, S=North Carolina, C=US, SERIALNUMBER=D03752763, OID.2.5.4.15=Private Organization, OID.1.3.6.1.4.1.311.60.2.1.2=Maryland, OID.1.3.6.1.4.1.311.60.2.1.3=US
+Executavel   : C:\Users\Admin\AppData\Local\Epic Games\Launcher\EpicGamesLauncher.exe
+Servicos     : 
+Conexoes     : 11
+LinhaComando : "C:\Users\Admin\AppData\Local\Epic Games\Launcher\EpicGamesLauncher.exe" -installer-session-id=3f1cf602-f872-4a81-b47f-61f5441d5046
+
+PID          : 7768
+Nome         : explorer.exe
+Pai          : 
+PaiPID       : 6572
+Sessao       : 1
+CPU_s        : 36,3
+RAM_MB       : 187,1
+Assinatura   : Valid
+Editor       : CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\WINDOWS\Explorer.EXE
+Servicos     : 
+Conexoes     : 0
+LinhaComando : C:\WINDOWS\Explorer.EXE
+
+PID          : 5072
+Nome         : FNPLicensingService64.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 10,7
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : FlexNet Licensing Service 64 (FlexNet Licensing Service 64)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 1084
+Nome         : fontdrvhost.exe
+Pai          : winlogon.exe
+PaiPID       : 2004
+Sessao       : 1
+CPU_s        : 0
+RAM_MB       : 5
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 1800
+Nome         : fontdrvhost.exe
+Pai          : wininit.exe
+PaiPID       : 1536
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 4
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 15052
+Nome         : FvContainer.exe
+Pai          : nvfvsdksvc_x64.exe
+PaiPID       : 14936
+Sessao       : 1
+CPU_s        : 56,1
+RAM_MB       : 33,4
+Assinatura   : Valid
+Editor       : CN=NVIDIA Corporation, OU=2008B9F, O=NVIDIA Corporation, L=Santa Clara, S=California, C=US
+Executavel   : C:\Program Files\NVIDIA Corporation\FrameViewSDK\FvContainer\FvContainer.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\NVIDIA Corporation\FrameViewSDK\FvContainer\FvContainer.exe"  -d "C:\Program Files\NVIDIA Corporation\FrameViewSDK\FvContainer\plugins" -l 5 -f "C:\ProgramData\NVIDIA Corporation\FrameViewSDK\container.log" 
+
+PID          : 15028
+Nome         : FvContainer.System.exe
+Pai          : nvfvsdksvc_x64.exe
+PaiPID       : 14936
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 26,9
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 9916
+Nome         : GenuineService.exe
+Pai          : AdskComponentRuntime.exe
+PaiPID       : 4780
+Sessao       : 1
+CPU_s        : 48,3
+RAM_MB       : 22,8
+Assinatura   : Valid
+Editor       : CN="Autodesk, Inc.", O="Autodesk, Inc.", L=San Francisco, S=California, C=US
+Executavel   : C:\Program Files\Autodesk\Genuine Service\GenuineService.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\Autodesk\Genuine Service\GenuineService.exe"
+
+PID          : 9048
+Nome         : IGCC.exe
+Pai          : svchost.exe
+PaiPID       : 1768
+Sessao       : 1
+CPU_s        : 0,3
+RAM_MB       : 62,3
+Assinatura   : NotSigned
+Editor       : 
+Executavel   : C:\Program Files\WindowsApps\AppUp.IntelGraphicsExperience_1.100.5688.0_x64__8j3eq9eme6ctt\IGCC.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\WindowsApps\AppUp.IntelGraphicsExperience_1.100.5688.0_x64__8j3eq9eme6ctt\IGCC.exe" -ServerName:App.AppXxq4ar3drev924dxqnatpa4s48c4zrxd1.mca
+
+PID          : 10736
+Nome         : IGCCTray.exe
+Pai          : sihost.exe
+PaiPID       : 10592
+Sessao       : 1
+CPU_s        : 2,9
+RAM_MB       : 62,5
+Assinatura   : NotSigned
+Editor       : 
+Executavel   : C:\Program Files\WindowsApps\AppUp.IntelGraphicsExperience_1.100.5688.0_x64__8j3eq9eme6ctt\GCP.ML.BackgroundSysTray\IGCCTray.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\WindowsApps\AppUp.IntelGraphicsExperience_1.100.5688.0_x64__8j3eq9eme6ctt\GCP.ML.BackgroundSysTray\IGCCTray.exe" 
+
+PID          : 4936
+Nome         : IntelAudioService.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 29,2
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : IntelAudioService (Intel(R) Audio Service)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 2452
+Nome         : IntelCpHDCPSvc.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 6,8
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : cplspcon (Intel(R) Content Protection HDCP Service)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 10484
+Nome         : ipf_helper.exe
+Pai          : ipf_uf.exe
+PaiPID       : 4892
+Sessao       : 1
+CPU_s        : 14,2
+RAM_MB       : 10,9
+Assinatura   : Valid
+Editor       : CN=Microsoft Windows Hardware Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\WINDOWS\System32\DriverStore\FileRepository\ipf_cpu.inf_amd64_fe2967a6eb0d3a7d\ipf_helper.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\WINDOWS\System32\DriverStore\FileRepository\ipf_cpu.inf_amd64_fe2967a6eb0d3a7d\ipf_helper.exe"
+
+PID          : 4892
+Nome         : ipf_uf.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 7,7
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : ipfsvc (Intel(R) Innovation Platform Framework Service)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 5008
+Nome         : ipfsvc.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 6,8
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : dptftcs (Intel(R) Dynamic Tuning Technology Telemetry Service)
+Conexoes     : 3
+LinhaComando : 
+
+PID          : 4952
+Nome         : jhi_service.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 8
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : jhi_service (Intel(R) Dynamic Application Loader Host Interface Service)
+Conexoes     : 1
+LinhaComando : 
+
+PID          : 1632
+Nome         : LsaIso.exe
+Pai          : wininit.exe
+PaiPID       : 1536
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 3,5
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 1640
+Nome         : lsass.exe
+Pai          : wininit.exe
+PaiPID       : 1536
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 31,1
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : KeyIso (Isolamento de Chave CNG); SamSs (Gerente de Contas de Segurança); VaultSvc (Gerenciador de Credenciais)
+Conexoes     : 2
+LinhaComando : 
+
+PID          : 6080
+Nome         : Manus.exe
+Pai          : explorer.exe
+PaiPID       : 7768
+Sessao       : 1
+CPU_s        : 65,5
+RAM_MB       : 176,9
+Assinatura   : Valid
+Editor       : CN=BUTTERFLY EFFECT PTE. LTD., O=BUTTERFLY EFFECT PTE. LTD., L=Singapore, S=Singapore, C=SG, OID.1.3.6.1.4.1.311.60.2.1.3=SG, SERIALNUMBER=202330764R, OID.2.5.4.15=Private Organization
+Executavel   : C:\Program Files\WindowsApps\ManusAI.Manus_2.1.12.0_x64__vajzd2mq3s8wj\Manus.exe
+Servicos     : 
+Conexoes     : 1
+LinhaComando : "C:\Program Files\WindowsApps\ManusAI.Manus_2.1.12.0_x64__vajzd2mq3s8wj\Manus.exe" 
+
+PID          : 9656
+Nome         : Manus.exe
+Pai          : Manus.exe
+PaiPID       : 6080
+Sessao       : 1
+CPU_s        : 315,9
+RAM_MB       : 199,6
+Assinatura   : Valid
+Editor       : CN=BUTTERFLY EFFECT PTE. LTD., O=BUTTERFLY EFFECT PTE. LTD., L=Singapore, S=Singapore, C=SG, OID.1.3.6.1.4.1.311.60.2.1.3=SG, SERIALNUMBER=202330764R, OID.2.5.4.15=Private Organization
+Executavel   : C:\Program Files\WindowsApps\ManusAI.Manus_2.1.12.0_x64__vajzd2mq3s8wj\Manus.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\WindowsApps\ManusAI.Manus_2.1.12.0_x64__vajzd2mq3s8wj\Manus.exe" --type=gpu-process --user-data-dir="C:\Users\Admin\AppData\Roaming\Manus" 
+               --gpu-preferences=UAAAAAAAAADgAAAEAAAAAAAAAAAAAGAAOAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAABgAAAAAAAAAGAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --field-trial-handle=1800,i,318928790948586886,14860617921701054370,262144 
+               --enable-features=PdfUseShowSaveFilePicker,WebMCP --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation 
+               --variations-seed-version --pseudonymization-salt-handle=1812,i,4428635414027913247,14903665979293306465,4 --trace-process-track-uuid=3190708988185955192 --mojo-platform-channel-handle=1796 /prefetch:2
+
+PID          : 10164
+Nome         : Manus.exe
+Pai          : Manus.exe
+PaiPID       : 6080
+Sessao       : 1
+CPU_s        : 1
+RAM_MB       : 97,7
+Assinatura   : Valid
+Editor       : CN=BUTTERFLY EFFECT PTE. LTD., O=BUTTERFLY EFFECT PTE. LTD., L=Singapore, S=Singapore, C=SG, OID.1.3.6.1.4.1.311.60.2.1.3=SG, SERIALNUMBER=202330764R, OID.2.5.4.15=Private Organization
+Executavel   : C:\Program Files\WindowsApps\ManusAI.Manus_2.1.12.0_x64__vajzd2mq3s8wj\Manus.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\WindowsApps\ManusAI.Manus_2.1.12.0_x64__vajzd2mq3s8wj\Manus.exe" --type=utility --utility-sub-type=audio.mojom.AudioService --lang=pt-BR --service-sandbox-type=audio --video-capture-use-gpu-memory-buffer 
+               --user-data-dir="C:\Users\Admin\AppData\Roaming\Manus" --standard-schemes=app,manus-addon,manus-local-media --secure-schemes=app,manus-addon,manus-local-media --cors-schemes=app,manus-addon,manus-local-media --fetch-schemes=app,manus-addon 
+               --service-worker-schemes=app --streaming-schemes=app,manus-addon,manus-local-media --code-cache-schemes=app,manus-addon --field-trial-handle=1800,i,318928790948586886,14860617921701054370,262144 --enable-features=PdfUseShowSaveFilePicker,WebMCP 
+               --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version 
+               --pseudonymization-salt-handle=1812,i,4428635414027913247,14903665979293306465,4 --trace-process-track-uuid=3190708990997080739 --mojo-platform-channel-handle=4772 /prefetch:12
+
+PID          : 11432
+Nome         : Manus.exe
+Pai          : Manus.exe
+PaiPID       : 6080
+Sessao       : 1
+CPU_s        : 314,5
+RAM_MB       : 592,6
+Assinatura   : Valid
+Editor       : CN=BUTTERFLY EFFECT PTE. LTD., O=BUTTERFLY EFFECT PTE. LTD., L=Singapore, S=Singapore, C=SG, OID.1.3.6.1.4.1.311.60.2.1.3=SG, SERIALNUMBER=202330764R, OID.2.5.4.15=Private Organization
+Executavel   : C:\Program Files\WindowsApps\ManusAI.Manus_2.1.12.0_x64__vajzd2mq3s8wj\Manus.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\WindowsApps\ManusAI.Manus_2.1.12.0_x64__vajzd2mq3s8wj\Manus.exe" --type=renderer --user-data-dir="C:\Users\Admin\AppData\Roaming\Manus" --standard-schemes=app,manus-addon,manus-local-media 
+               --secure-schemes=app,manus-addon,manus-local-media --cors-schemes=app,manus-addon,manus-local-media --fetch-schemes=app,manus-addon --service-worker-schemes=app --streaming-schemes=app,manus-addon,manus-local-media 
+               --code-cache-schemes=app,manus-addon --app-path="C:\Program Files\WindowsApps\ManusAI.Manus_2.1.12.0_x64__vajzd2mq3s8wj\resources\app.asar" --enable-sandbox --video-capture-use-gpu-memory-buffer --lang=pt-BR --device-scale-factor=1.25 
+               --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=4 --time-ticks-at-unix-epoch=-1796926357926759 --launch-time-ticks=956006776 --field-trial-handle=1800,i,318928790948586886,14860617921701054370,262144 
+               --enable-features=PdfUseShowSaveFilePicker,WebMCP --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation 
+               --variations-seed-version --pseudonymization-salt-handle=1812,i,4428635414027913247,14903665979293306465,4 --trace-process-track-uuid=3190708990060038890 --mojo-platform-channel-handle=3648 /prefetch:1
+
+PID          : 14632
+Nome         : Manus.exe
+Pai          : manus-computer-operator.exe
+PaiPID       : 3396
+Sessao       : 1
+CPU_s        : 0,8
+RAM_MB       : 117,9
+Assinatura   : Valid
+Editor       : CN=BUTTERFLY EFFECT PTE. LTD., O=BUTTERFLY EFFECT PTE. LTD., L=Singapore, S=Singapore, C=SG, OID.1.3.6.1.4.1.311.60.2.1.3=SG, SERIALNUMBER=202330764R, OID.2.5.4.15=Private Organization
+Executavel   : C:\Program Files\WindowsApps\ManusAI.Manus_2.1.12.0_x64__vajzd2mq3s8wj\Manus.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\WindowsApps\ManusAI.Manus_2.1.12.0_x64__vajzd2mq3s8wj\Manus.exe" --network-family-autoselection-attempt-timeout=1000 
+               C:\Users\Admin\.manus-desktop\prod\operator-addons\cache\managed\manus-webdev\0.0.88\be74e79c37941675057709f63cc4019c1ea73d5d9ec5f797ef3e2f8ebc4cf60e\windows-amd64\runtime\mcp\server.mjs
+
+PID          : 15888
+Nome         : Manus.exe
+Pai          : Manus.exe
+PaiPID       : 6080
+Sessao       : 1
+CPU_s        : 5,8
+RAM_MB       : 61,9
+Assinatura   : Valid
+Editor       : CN=BUTTERFLY EFFECT PTE. LTD., O=BUTTERFLY EFFECT PTE. LTD., L=Singapore, S=Singapore, C=SG, OID.1.3.6.1.4.1.311.60.2.1.3=SG, SERIALNUMBER=202330764R, OID.2.5.4.15=Private Organization
+Executavel   : C:\Program Files\WindowsApps\ManusAI.Manus_2.1.12.0_x64__vajzd2mq3s8wj\Manus.exe
+Servicos     : 
+Conexoes     : 12
+LinhaComando : "C:\Program Files\WindowsApps\ManusAI.Manus_2.1.12.0_x64__vajzd2mq3s8wj\Manus.exe" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=pt-BR --service-sandbox-type=none --user-data-dir="C:\Users\Admin\AppData\Roaming\Manus" 
+               --standard-schemes=app,manus-addon,manus-local-media --secure-schemes=app,manus-addon,manus-local-media --cors-schemes=app,manus-addon,manus-local-media --fetch-schemes=app,manus-addon --service-worker-schemes=app 
+               --streaming-schemes=app,manus-addon,manus-local-media --code-cache-schemes=app,manus-addon --field-trial-handle=1800,i,318928790948586886,14860617921701054370,262144 --enable-features=PdfUseShowSaveFilePicker,WebMCP 
+               --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version 
+               --pseudonymization-salt-handle=1812,i,4428635414027913247,14903665979293306465,4 --trace-process-track-uuid=3190708989122997041 --mojo-platform-channel-handle=1924 /prefetch:11
+
+PID          : 3396
+Nome         : manus-computer-operator.exe
+Pai          : manus-computer-operator.exe
+PaiPID       : 3504
+Sessao       : 1
+CPU_s        : 0,4
+RAM_MB       : 41,4
+Assinatura   : Valid
+Editor       : CN=BUTTERFLY EFFECT PTE. LTD., O=BUTTERFLY EFFECT PTE. LTD., L=Singapore, S=Singapore, C=SG, OID.1.3.6.1.4.1.311.60.2.1.3=SG, SERIALNUMBER=202330764R, OID.2.5.4.15=Private Organization
+Executavel   : C:\Program Files\WindowsApps\ManusAI.Manus_2.1.12.0_x64__vajzd2mq3s8wj\resources\bin\manus-computer-operator.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\WindowsApps\ManusAI.Manus_2.1.12.0_x64__vajzd2mq3s8wj\resources\bin\manus-computer-operator.exe" __mcp_stdio_runner "C:\Program Files\WindowsApps\ManusAI.Manus_2.1.12.0_x64__vajzd2mq3s8wj\Manus.exe" 
+               --network-family-autoselection-attempt-timeout=1000 C:\Users\Admin\.manus-desktop\prod\operator-addons\cache\managed\manus-webdev\0.0.88\be74e79c37941675057709f63cc4019c1ea73d5d9ec5f797ef3e2f8ebc4cf60e\windows-amd64\runtime\mcp\server.mjs
+
+PID          : 3504
+Nome         : manus-computer-operator.exe
+Pai          : Manus.exe
+PaiPID       : 6080
+Sessao       : 1
+CPU_s        : 25,8
+RAM_MB       : 71,5
+Assinatura   : Valid
+Editor       : CN=BUTTERFLY EFFECT PTE. LTD., O=BUTTERFLY EFFECT PTE. LTD., L=Singapore, S=Singapore, C=SG, OID.1.3.6.1.4.1.311.60.2.1.3=SG, SERIALNUMBER=202330764R, OID.2.5.4.15=Private Organization
+Executavel   : C:\Program Files\WindowsApps\ManusAI.Manus_2.1.12.0_x64__vajzd2mq3s8wj\resources\bin\manus-computer-operator.exe
+Servicos     : 
+Conexoes     : 3
+LinhaComando : "C:\Program Files\WindowsApps\ManusAI.Manus_2.1.12.0_x64__vajzd2mq3s8wj\resources\bin\manus-computer-operator.exe" start
+
+PID          : 15484
+Nome         : ManusComputerUseHelper.exe
+Pai          : Manus.exe
+PaiPID       : 6080
+Sessao       : 1
+CPU_s        : 30
+RAM_MB       : 19,8
+Assinatura   : N/A
+Editor       : 
+Executavel   : C:\Users\Admin\AppData\Roaming\Manus\addons\manus-computer-use\1.1.1\helper\win32-x64\ManusComputerUseHelper.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : C:\Users\Admin\AppData\Roaming\Manus\addons\manus-computer-use\1.1.1\helper\win32-x64\ManusComputerUseHelper.exe --recorder-service --recorder-profile C:\Users\Admin\AppData\Roaming\Manus
+
+PID          : 3896
+Nome         : Memory Compression
+Pai          : System
+PaiPID       : 4
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 707,7
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 4988
+Nome         : MpDefenderCoreService.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 23,4
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : MDCoreSvc (Serviço Microsoft Defender Core)
+Conexoes     : 2
+LinhaComando : 
+
+PID          : 3796
+Nome         : msedgewebview2.exe
+Pai          : msedgewebview2.exe
+PaiPID       : 13168
+Sessao       : 1
+CPU_s        : 3,8
+RAM_MB       : 50
+Assinatura   : Valid
+Editor       : CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.61\msedgewebview2.exe
+Servicos     : 
+Conexoes     : 9
+LinhaComando : "C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.61\msedgewebview2.exe" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=pt-BR --service-sandbox-type=none --noerrdialogs 
+               --user-data-dir="C:\Users\Admin\AppData\Local\com.epicgames.eglv2\EBWebView" --webview-exe-name=EpicGamesLauncher.exe --webview-exe-version=0.133.0+g3dfbc8d --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 
+               --startup-read-main-dll --metrics-shmem-handle=2220,i,7699759665855167211,1331976162245357553,524288 --field-trial-handle=2032,i,11078351217111369840,9883642521379036921,262144 
+               --disable-features=AutofillServerCommunication,InterestFeedV2,RendererCodeIntegrity,msPdfOOUI,msSmartScreenProtection,msWebOOUI --variations-seed-version --pseudonymization-salt-handle=2028,i,8736388584338585311,3022051786920906157,4 
+               --trace-process-track-uuid=3190708989122997041 --mojo-platform-channel-handle=2224 /prefetch:11 /pfhostedapp:bedbe4171dd231a34f75e1ff357352a064c84b43
+
+PID          : 5660
+Nome         : msedgewebview2.exe
+Pai          : msedgewebview2.exe
+PaiPID       : 13168
+Sessao       : 1
+CPU_s        : 51,5
+RAM_MB       : 133,7
+Assinatura   : Valid
+Editor       : CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.61\msedgewebview2.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.61\msedgewebview2.exe" --type=renderer --noerrdialogs --user-data-dir="C:\Users\Admin\AppData\Local\com.epicgames.eglv2\EBWebView" --webview-exe-name=EpicGamesLauncher.exe 
+               --webview-exe-version=0.133.0+g3dfbc8d --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --disable-blink-features=AutomationControlled --video-capture-use-gpu-memory-buffer --lang=pt-BR --device-scale-factor=1.25 
+               --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --ssd-no-pressure-read-main-dll --launch-time-ticks=5178640258 --metrics-shmem-handle=3716,i,8989947766015339789,15000618619093833989,1048576 
+               --field-trial-handle=2032,i,11078351217111369840,9883642521379036921,262144 --disable-features=AutofillServerCommunication,InterestFeedV2,RendererCodeIntegrity,msPdfOOUI,msSmartScreenProtection,msWebOOUI --variations-seed-version 
+               --pseudonymization-salt-handle=2028,i,8736388584338585311,3022051786920906157,4 --trace-process-track-uuid=3190708990997080739 --mojo-platform-channel-handle=3744 /pfhostedapp:bedbe4171dd231a34f75e1ff357352a064c84b43 /prefetch:1
+
+PID          : 11720
+Nome         : msedgewebview2.exe
+Pai          : msedgewebview2.exe
+PaiPID       : 13168
+Sessao       : 1
+CPU_s        : 13,3
+RAM_MB       : 99,4
+Assinatura   : Valid
+Editor       : CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.61\msedgewebview2.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.61\msedgewebview2.exe" --type=gpu-process --gpu-recent-crash-count=0 --noerrdialogs --user-data-dir="C:\Users\Admin\AppData\Local\com.epicgames.eglv2\EBWebView" 
+               --webview-exe-name=EpicGamesLauncher.exe --webview-exe-version=0.133.0+g3dfbc8d --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 
+               --gpu-preferences=WAAAAAAAAABgAACBAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAAEAAAAAIAAAABAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --startup-read-main-dll 
+               --metrics-shmem-handle=1760,i,17891205744785405871,7943428622980366308,262144 --field-trial-handle=2032,i,11078351217111369840,9883642521379036921,262144 
+               --disable-features=AutofillServerCommunication,InterestFeedV2,RendererCodeIntegrity,msPdfOOUI,msSmartScreenProtection,msWebOOUI --variations-seed-version --pseudonymization-salt-handle=2028,i,8736388584338585311,3022051786920906157,4 
+               --trace-process-track-uuid=3190708988185955192 --mojo-platform-channel-handle=2020 /prefetch:2 /pfhostedapp:bedbe4171dd231a34f75e1ff357352a064c84b43
+
+PID          : 12840
+Nome         : msedgewebview2.exe
+Pai          : msedgewebview2.exe
+PaiPID       : 13168
+Sessao       : 1
+CPU_s        : 8,6
+RAM_MB       : 121,3
+Assinatura   : Valid
+Editor       : CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.61\msedgewebview2.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.61\msedgewebview2.exe" --type=renderer --noerrdialogs --user-data-dir="C:\Users\Admin\AppData\Local\com.epicgames.eglv2\EBWebView" --webview-exe-name=EpicGamesLauncher.exe 
+               --webview-exe-version=0.133.0+g3dfbc8d --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --disable-blink-features=AutomationControlled --video-capture-use-gpu-memory-buffer --lang=pt-BR --device-scale-factor=1.25 
+               --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=6 --skip-read-main-dll --launch-time-ticks=5179229214 --metrics-shmem-handle=4148,i,1501952984906559364,12693828979141873452,1048576 
+               --field-trial-handle=2032,i,11078351217111369840,9883642521379036921,262144 --disable-features=AutofillServerCommunication,InterestFeedV2,RendererCodeIntegrity,msPdfOOUI,msSmartScreenProtection,msWebOOUI --variations-seed-version 
+               --pseudonymization-salt-handle=2028,i,8736388584338585311,3022051786920906157,4 --trace-process-track-uuid=3190708991934122588 --mojo-platform-channel-handle=4592 /pfhostedapp:bedbe4171dd231a34f75e1ff357352a064c84b43 /prefetch:1
+
+PID          : 12996
+Nome         : msedgewebview2.exe
+Pai          : SearchHost.exe
+PaiPID       : 10944
+Sessao       : 1
+CPU_s        : 4
+RAM_MB       : 99,2
+Assinatura   : Valid
+Editor       : CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.61\msedgewebview2.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.61\msedgewebview2.exe" --embedded-browser-webview=1 --webview-exe-name=SearchHost.exe --webview-exe-version=2126.2002.40.0 
+               --user-data-dir="C:\Users\Admin\AppData\Local\Packages\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\LocalState\EBWebView" --noerrdialogs --disable-features=msSmartScreenProtection --edge-webview-enable-mojo-ipcz 
+               --enable-features=msEdgeFluentOverlayScrollbar --user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64; Cortana 1.18.9.23723; 10.0.0.0.26200.8037) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.102 Safari/537.36 Edge/18.26200 
+               IsWebView2/True (WebView2Version 158.0.4370.61)" --lang=pt-BR --mojo-named-platform-channel-pipe=10944.13164.12324833348698506749 /pfhostedapp:06db1a42b8d90ce6ba6899e7d549268bbd176dc9
+
+PID          : 13168
+Nome         : msedgewebview2.exe
+Pai          : EpicGamesLauncher.exe
+PaiPID       : 16548
+Sessao       : 1
+CPU_s        : 18,2
+RAM_MB       : 143,8
+Assinatura   : Valid
+Editor       : CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.61\msedgewebview2.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.61\msedgewebview2.exe" --embedded-browser-webview=1 --webview-exe-name=EpicGamesLauncher.exe --webview-exe-version=0.133.0+g3dfbc8d 
+               --user-data-dir="C:\Users\Admin\AppData\Local\com.epicgames.eglv2\EBWebView" --noerrdialogs --embedded-browser-webview-dpi-awareness=2 --disable-blink-features=AutomationControlled 
+               --disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection,RendererCodeIntegrity,AutofillServerCommunication,InterestFeedV2 --lang=pt-BR --mojo-named-platform-channel-pipe=16548.11544.2192033699371209529 
+               /pfhostedapp:bedbe4171dd231a34f75e1ff357352a064c84b43
+
+PID          : 13192
+Nome         : msedgewebview2.exe
+Pai          : msedgewebview2.exe
+PaiPID       : 12996
+Sessao       : 1
+CPU_s        : 0,1
+RAM_MB       : 14,9
+Assinatura   : Valid
+Editor       : CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.61\msedgewebview2.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.61\msedgewebview2.exe" --type=crashpad-handler --user-data-dir=C:\Users\Admin\AppData\Local\Packages\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\LocalState\EBWebView /prefetch:4 
+               /pfhostedapp:06db1a42b8d90ce6ba6899e7d549268bbd176dc9 --monitor-self-annotation=ptype=crashpad-handler --user-stream-region=308,65568 
+               --database=C:\Users\Admin\AppData\Local\Packages\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\LocalState\EBWebView\Crashpad --annotation=IsOfficialBuild=1 --annotation=channel= --annotation=chromium-version=158.0.8127.108 
+               "--annotation=exe=C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.61\msedgewebview2.exe" --annotation=plat=Win64 "--annotation=prod=Edge WebView2" --annotation=ver=158.0.4370.61 
+               --initial-client-data=0x178,0x17c,0x180,0x154,0x188,0x7ff921d74670,0x7ff921d74680,0x7ff921d74690
+
+PID          : 13540
+Nome         : msedgewebview2.exe
+Pai          : msedgewebview2.exe
+PaiPID       : 12996
+Sessao       : 1
+CPU_s        : 3,8
+RAM_MB       : 72,9
+Assinatura   : Valid
+Editor       : CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.61\msedgewebview2.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.61\msedgewebview2.exe" --type=gpu-process --gpu-recent-crash-count=0 --noerrdialogs --user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64; Cortana 1.18.9.23723; 
+               10.0.0.0.26200.8037) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.102 Safari/537.36 Edge/18.26200 IsWebView2/True (WebView2Version 158.0.4370.61)" 
+               --user-data-dir="C:\Users\Admin\AppData\Local\Packages\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\LocalState\EBWebView" --webview-exe-name=SearchHost.exe --webview-exe-version=2126.2002.40.0 --embedded-browser-webview=1 
+               --gpu-preferences=WAAAAAAAAABgAACBAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAAEAAAAAIAAAABAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --always-read-main-dll 
+               --metrics-shmem-handle=1916,i,10578920716702174383,17332010347423872646,262144 --field-trial-handle=2056,i,2944937859078776671,2755204194851142945,262144 --enable-features=msEdgeFluentOverlayScrollbar --disable-features=msSmartScreenProtection 
+               --variations-seed-version --pseudonymization-salt-handle=2040,i,16779413446614470403,3302676344632774966,4 --trace-process-track-uuid=3190708988185955192 --mojo-platform-channel-handle=1616 /prefetch:2 
+               /pfhostedapp:06db1a42b8d90ce6ba6899e7d549268bbd176dc9
+
+PID          : 13576
+Nome         : msedgewebview2.exe
+Pai          : msedgewebview2.exe
+PaiPID       : 12996
+Sessao       : 1
+CPU_s        : 0,4
+RAM_MB       : 37,7
+Assinatura   : Valid
+Editor       : CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.61\msedgewebview2.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.61\msedgewebview2.exe" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=pt-BR --service-sandbox-type=none --noerrdialogs --user-agent="Mozilla/5.0 
+               (Windows NT 10.0; Win64; x64; Cortana 1.18.9.23723; 10.0.0.0.26200.8037) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.102 Safari/537.36 Edge/18.26200 IsWebView2/True (WebView2Version 158.0.4370.61)" 
+               --user-data-dir="C:\Users\Admin\AppData\Local\Packages\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\LocalState\EBWebView" --webview-exe-name=SearchHost.exe --webview-exe-version=2126.2002.40.0 --embedded-browser-webview=1 --always-read-main-dll 
+               --metrics-shmem-handle=2348,i,14265892275389230625,3356854427695421956,524288 --field-trial-handle=2056,i,2944937859078776671,2755204194851142945,262144 --enable-features=msEdgeFluentOverlayScrollbar --disable-features=msSmartScreenProtection 
+               --variations-seed-version --pseudonymization-salt-handle=2040,i,16779413446614470403,3302676344632774966,4 --trace-process-track-uuid=3190708989122997041 --mojo-platform-channel-handle=2372 /prefetch:11 
+               /pfhostedapp:06db1a42b8d90ce6ba6899e7d549268bbd176dc9
+
+PID          : 13620
+Nome         : msedgewebview2.exe
+Pai          : msedgewebview2.exe
+PaiPID       : 13168
+Sessao       : 1
+CPU_s        : 4,3
+RAM_MB       : 82
+Assinatura   : Valid
+Editor       : CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.61\msedgewebview2.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.61\msedgewebview2.exe" --type=renderer --noerrdialogs --user-data-dir="C:\Users\Admin\AppData\Local\com.epicgames.eglv2\EBWebView" --webview-exe-name=EpicGamesLauncher.exe 
+               --webview-exe-version=0.133.0+g3dfbc8d --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 --disable-blink-features=AutomationControlled --video-capture-use-gpu-memory-buffer --lang=pt-BR --device-scale-factor=1.25 
+               --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=7 --skip-read-main-dll --launch-time-ticks=5179421140 --metrics-shmem-handle=4260,i,16320593395508776288,8808092145366574246,1048576 
+               --field-trial-handle=2032,i,11078351217111369840,9883642521379036921,262144 --disable-features=AutofillServerCommunication,InterestFeedV2,RendererCodeIntegrity,msPdfOOUI,msSmartScreenProtection,msWebOOUI --variations-seed-version 
+               --pseudonymization-salt-handle=2028,i,8736388584338585311,3022051786920906157,4 --trace-process-track-uuid=3190708992871164437 --mojo-platform-channel-handle=4624 /pfhostedapp:bedbe4171dd231a34f75e1ff357352a064c84b43 /prefetch:1
+
+PID          : 13704
+Nome         : msedgewebview2.exe
+Pai          : msedgewebview2.exe
+PaiPID       : 12996
+Sessao       : 1
+CPU_s        : 0,2
+RAM_MB       : 18,3
+Assinatura   : Valid
+Editor       : CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.61\msedgewebview2.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.61\msedgewebview2.exe" --type=utility --utility-sub-type=storage.mojom.StorageService --lang=pt-BR --service-sandbox-type=service --noerrdialogs --user-agent="Mozilla/5.0 
+               (Windows NT 10.0; Win64; x64; Cortana 1.18.9.23723; 10.0.0.0.26200.8037) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.102 Safari/537.36 Edge/18.26200 IsWebView2/True (WebView2Version 158.0.4370.61)" 
+               --user-data-dir="C:\Users\Admin\AppData\Local\Packages\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\LocalState\EBWebView" --webview-exe-name=SearchHost.exe --webview-exe-version=2126.2002.40.0 --embedded-browser-webview=1 --always-read-main-dll 
+               --metrics-shmem-handle=2632,i,1216871616023479751,17388962550764109681,524288 --field-trial-handle=2056,i,2944937859078776671,2755204194851142945,262144 --enable-features=msEdgeFluentOverlayScrollbar --disable-features=msSmartScreenProtection 
+               --variations-seed-version --pseudonymization-salt-handle=2040,i,16779413446614470403,3302676344632774966,4 --trace-process-track-uuid=3190708990060038890 --mojo-platform-channel-handle=2648 /prefetch:13 
+               /pfhostedapp:06db1a42b8d90ce6ba6899e7d549268bbd176dc9
+
+PID          : 13900
+Nome         : msedgewebview2.exe
+Pai          : msedgewebview2.exe
+PaiPID       : 12996
+Sessao       : 1
+CPU_s        : 4,2
+RAM_MB       : 108
+Assinatura   : Valid
+Editor       : CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.61\msedgewebview2.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.61\msedgewebview2.exe" --type=renderer --noerrdialogs --user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64; Cortana 1.18.9.23723; 10.0.0.0.26200.8037) AppleWebKit/537.36 
+               (KHTML, like Gecko) Chrome/70.0.3538.102 Safari/537.36 Edge/18.26200 IsWebView2/True (WebView2Version 158.0.4370.61)" --user-data-dir="C:\Users\Admin\AppData\Local\Packages\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\LocalState\EBWebView" 
+               --webview-exe-name=SearchHost.exe --webview-exe-version=2126.2002.40.0 --embedded-browser-webview=1 --video-capture-use-gpu-memory-buffer --lang=pt-BR --device-scale-factor=1.25 --num-raster-threads=4 --enable-main-frame-before-activation 
+               --renderer-client-id=5 --always-read-main-dll --launch-time-ticks=37270226 --metrics-shmem-handle=3680,i,6017709590884702123,5160850729795251591,1048576 --field-trial-handle=2056,i,2944937859078776671,2755204194851142945,262144 
+               --enable-features=msEdgeFluentOverlayScrollbar --disable-features=msSmartScreenProtection --variations-seed-version --pseudonymization-salt-handle=2040,i,16779413446614470403,3302676344632774966,4 --trace-process-track-uuid=3190708990997080739 
+               --mojo-platform-channel-handle=3696 /pfhostedapp:06db1a42b8d90ce6ba6899e7d549268bbd176dc9 /prefetch:1
+
+PID          : 15296
+Nome         : msedgewebview2.exe
+Pai          : msedgewebview2.exe
+PaiPID       : 13168
+Sessao       : 1
+CPU_s        : 0,1
+RAM_MB       : 16,4
+Assinatura   : Valid
+Editor       : CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.61\msedgewebview2.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.61\msedgewebview2.exe" --type=crashpad-handler --user-data-dir=C:\Users\Admin\AppData\Local\com.epicgames.eglv2\EBWebView /prefetch:4 
+               /pfhostedapp:bedbe4171dd231a34f75e1ff357352a064c84b43 --monitor-self-annotation=ptype=crashpad-handler --user-stream-region=344,65568 --database=C:\Users\Admin\AppData\Local\com.epicgames.eglv2\EBWebView\Crashpad --annotation=IsOfficialBuild=1 
+               --annotation=channel= --annotation=chromium-version=158.0.8127.108 "--annotation=exe=C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.61\msedgewebview2.exe" --annotation=plat=Win64 "--annotation=prod=Edge WebView2" 
+               --annotation=ver=158.0.4370.61 --initial-client-data=0x19c,0x1a0,0x1a4,0x178,0x1ac,0x7ff921d74670,0x7ff921d74680,0x7ff921d74690
+
+PID          : 16800
+Nome         : msedgewebview2.exe
+Pai          : msedgewebview2.exe
+PaiPID       : 13168
+Sessao       : 1
+CPU_s        : 0,1
+RAM_MB       : 20,2
+Assinatura   : Valid
+Editor       : CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.61\msedgewebview2.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.61\msedgewebview2.exe" --type=utility --utility-sub-type=storage.mojom.StorageService --lang=pt-BR --service-sandbox-type=service --noerrdialogs 
+               --user-data-dir="C:\Users\Admin\AppData\Local\com.epicgames.eglv2\EBWebView" --webview-exe-name=EpicGamesLauncher.exe --webview-exe-version=0.133.0+g3dfbc8d --embedded-browser-webview=1 --embedded-browser-webview-dpi-awareness=2 
+               --startup-read-main-dll --metrics-shmem-handle=2572,i,14812279772603511257,15066331774216771640,524288 --field-trial-handle=2032,i,11078351217111369840,9883642521379036921,262144 
+               --disable-features=AutofillServerCommunication,InterestFeedV2,RendererCodeIntegrity,msPdfOOUI,msSmartScreenProtection,msWebOOUI --variations-seed-version --pseudonymization-salt-handle=2028,i,8736388584338585311,3022051786920906157,4 
+               --trace-process-track-uuid=3190708990060038890 --mojo-platform-channel-handle=2588 /prefetch:13 /pfhostedapp:bedbe4171dd231a34f75e1ff357352a064c84b43
+
+PID          : 4976
+Nome         : MsMpEng.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 433,8
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : WinDefend (Serviço Microsoft Defender Antivírus)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 8272
+Nome         : NgcIso.exe
+Pai          : svchost.exe
+PaiPID       : 8228
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 3,9
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 9912
+Nome         : NisSrv.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 14,5
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : WdNisSvc (Serviço de Inspeção de Rede do Microsoft Defender Antivírus)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 2648
+Nome         : NitroSense.exe
+Pai          : NitroSense.exe
+PaiPID       : 16300
+Sessao       : 1
+CPU_s        : 453,2
+RAM_MB       : 100,5
+Assinatura   : Valid
+Editor       : CN=ULIC TEK INC., O=ULIC TEK INC., L=TAIPEI, S=TAIPEI, C=TW, OID.1.3.6.1.4.1.311.60.2.1.3=TW, SERIALNUMBER=54667109, OID.2.5.4.15=Private Organization
+Executavel   : C:\Program Files\WindowsApps\ULICTekInc.NitroSenseforNotebook_5.2.84.0_x64__nt9dgb7efx6bt\app\NitroSense.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\WindowsApps\ULICTekInc.NitroSenseforNotebook_5.2.84.0_x64__nt9dgb7efx6bt\app\NitroSense.exe" --type=gpu-process --no-sandbox --user-data-dir="C:\Users\Admin\AppData\Roaming\acernitrosense" 
+               --gpu-preferences=WAAAAAAAAADgAAAMAAAAAAAAAAAAAAAAAABgAAAAAAA4AAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAYAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --mojo-platform-channel-handle=2876 
+               --field-trial-handle=2880,i,3518934609566381526,11543478794899419835,262144 --disable-features=SpareRendererForSitePerProcess,WinDelaySpellcheckServiceInit,WinRetrieveSuggestionsOnlyOnDemand /prefetch:2
+
+PID          : 3448
+Nome         : NitroSense.exe
+Pai          : NitroSense.exe
+PaiPID       : 16300
+Sessao       : 1
+CPU_s        : 7,1
+RAM_MB       : 51,1
+Assinatura   : Valid
+Editor       : CN=ULIC TEK INC., O=ULIC TEK INC., L=TAIPEI, S=TAIPEI, C=TW, OID.1.3.6.1.4.1.311.60.2.1.3=TW, SERIALNUMBER=54667109, OID.2.5.4.15=Private Organization
+Executavel   : C:\Program Files\WindowsApps\ULICTekInc.NitroSenseforNotebook_5.2.84.0_x64__nt9dgb7efx6bt\app\NitroSense.exe
+Servicos     : 
+Conexoes     : 15
+LinhaComando : "C:\Program Files\WindowsApps\ULICTekInc.NitroSenseforNotebook_5.2.84.0_x64__nt9dgb7efx6bt\app\NitroSense.exe" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=pt-BR --service-sandbox-type=none --no-sandbox 
+               --ignore-certificate-errors --ignore-certificate-errors --user-data-dir="C:\Users\Admin\AppData\Roaming\acernitrosense" --mojo-platform-channel-handle=3116 --field-trial-handle=2880,i,3518934609566381526,11543478794899419835,262144 
+               --disable-features=SpareRendererForSitePerProcess,WinDelaySpellcheckServiceInit,WinRetrieveSuggestionsOnlyOnDemand /prefetch:8
+
+PID          : 15640
+Nome         : NitroSense.exe
+Pai          : NitroSense.exe
+PaiPID       : 16300
+Sessao       : 1
+CPU_s        : 484,4
+RAM_MB       : 129,5
+Assinatura   : Valid
+Editor       : CN=ULIC TEK INC., O=ULIC TEK INC., L=TAIPEI, S=TAIPEI, C=TW, OID.1.3.6.1.4.1.311.60.2.1.3=TW, SERIALNUMBER=54667109, OID.2.5.4.15=Private Organization
+Executavel   : C:\Program Files\WindowsApps\ULICTekInc.NitroSenseforNotebook_5.2.84.0_x64__nt9dgb7efx6bt\app\NitroSense.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\WindowsApps\ULICTekInc.NitroSenseforNotebook_5.2.84.0_x64__nt9dgb7efx6bt\app\NitroSense.exe" --type=renderer --user-data-dir="C:\Users\Admin\AppData\Roaming\acernitrosense" --app-user-model-id=NitroSense --app-path="C:\Program 
+               Files\WindowsApps\ULICTekInc.NitroSenseforNotebook_5.2.84.0_x64__nt9dgb7efx6bt\app\resources\app.asar" --no-sandbox --no-zygote --first-renderer-process --no-sandbox --lang=pt-BR --device-scale-factor=1.25 --num-raster-threads=4 
+               --enable-main-frame-before-activation --renderer-client-id=4 --time-ticks-at-unix-epoch=-1796926357926455 --launch-time-ticks=56460920 --mojo-platform-channel-handle=3476 
+               --field-trial-handle=2880,i,3518934609566381526,11543478794899419835,262144 --disable-features=SpareRendererForSitePerProcess,WinDelaySpellcheckServiceInit,WinRetrieveSuggestionsOnlyOnDemand /prefetch:1
+
+PID          : 16300
+Nome         : NitroSense.exe
+Pai          : sihost.exe
+PaiPID       : 10592
+Sessao       : 1
+CPU_s        : 55,4
+RAM_MB       : 112
+Assinatura   : Valid
+Editor       : CN=ULIC TEK INC., O=ULIC TEK INC., L=TAIPEI, S=TAIPEI, C=TW, OID.1.3.6.1.4.1.311.60.2.1.3=TW, SERIALNUMBER=54667109, OID.2.5.4.15=Private Organization
+Executavel   : C:\Program Files\WindowsApps\ULICTekInc.NitroSenseforNotebook_5.2.84.0_x64__nt9dgb7efx6bt\app\NitroSense.exe
+Servicos     : 
+Conexoes     : 11
+LinhaComando : "C:\Program Files\WindowsApps\ULICTekInc.NitroSenseforNotebook_5.2.84.0_x64__nt9dgb7efx6bt\app\NitroSense.exe" 
+
+PID          : 5036
+Nome         : nvcontainer.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 38
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : NvContainerLocalSystem (NVIDIA LocalSystem Container)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 9292
+Nome         : nvcontainer.exe
+Pai          : nvcontainer.exe
+PaiPID       : 5036
+Sessao       : 1
+CPU_s        : 0
+RAM_MB       : 38,9
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 10608
+Nome         : nvcontainer.exe
+Pai          : nvcontainer.exe
+PaiPID       : 5036
+Sessao       : 1
+CPU_s        : 8
+RAM_MB       : 35,5
+Assinatura   : Valid
+Editor       : CN=NVIDIA Corporation, OU=2008B9F, O=NVIDIA Corporation, L=Santa Clara, S=California, C=US
+Executavel   : C:\Program Files\NVIDIA Corporation\NvContainer\nvcontainer.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\NVIDIA Corporation\NvContainer\nvcontainer.exe" -f "C:\ProgramData\NVIDIA Corporation\NVIDIA App\NvContainer\NvContainerUser%dSPUser.log" -d "C:\Program Files\NVIDIA Corporation\NvContainer\plugins\SPUser" -r -l 3 -p 30000 -st 
+               "C:\Program Files\NVIDIA Corporation\NvContainer\NvContainerTelemetryApi.dll" -c
+
+PID          : 10700
+Nome         : nvcontainer.exe
+Pai          : nvcontainer.exe
+PaiPID       : 5036
+Sessao       : 1
+CPU_s        : 37,9
+RAM_MB       : 69,7
+Assinatura   : Valid
+Editor       : CN=NVIDIA Corporation, OU=2008B9F, O=NVIDIA Corporation, L=Santa Clara, S=California, C=US
+Executavel   : C:\Program Files\NVIDIA Corporation\NvContainer\nvcontainer.exe
+Servicos     : 
+Conexoes     : 2
+LinhaComando : "C:\Program Files\NVIDIA Corporation\NvContainer\nvcontainer.exe" -f "C:\ProgramData\NVIDIA Corporation\NVIDIA App\NvContainer\NvContainerUser%d.log" -d "C:\Program Files\NVIDIA Corporation\NvContainer\plugins\User" -r -l 3 -p 30000   -c
+
+PID          : 3376
+Nome         : NVDisplay.Container.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 39,2
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : NVDisplay.ContainerLocalSystem (NVIDIA Display Container LS)
+Conexoes     : 3
+LinhaComando : 
+
+PID          : 7236
+Nome         : NVDisplay.Container.exe
+Pai          : NVDisplay.Container.exe
+PaiPID       : 3376
+Sessao       : 1
+CPU_s        : 0
+RAM_MB       : 41,6
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 14936
+Nome         : nvfvsdksvc_x64.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 12,9
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : FvSvc (NVIDIA FrameView SDK service)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 4572
+Nome         : NVIDIA Overlay.exe
+Pai          : NVIDIA Overlay.exe
+PaiPID       : 12804
+Sessao       : 1
+CPU_s        : 2,2
+RAM_MB       : 48,2
+Assinatura   : Valid
+Editor       : CN=NVIDIA Corporation, OU=2008B9F, O=NVIDIA Corporation, L=Santa Clara, S=California, C=US
+Executavel   : C:\Program Files\NVIDIA Corporation\NVIDIA App\CEF\NVIDIA Overlay.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\NVIDIA Corporation\NVIDIA App\CEF\NVIDIA Overlay.exe" --type=gpu-process --no-sandbox --start-stack-profiler --user-data-dir="C:\Users\Admin\AppData\Local\NVIDIA Corporation\NVIDIA Overlay\CefCache" 
+               --gpu-preferences=UAAAAAAAAADgAQAMAAAAAAAAAAAAAAAAAABgAAEAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAEAAAAAAAAAAIAAAAAAAAAAgAAAAAAAAA --field-trial-handle=2848,i,4494373858692904435,5600197162737201011,262144 
+               --variations-seed-version --enable-logging=handle --log-file=2852 --mojo-platform-channel-handle=2844 /prefetch:2
+
+PID          : 6632
+Nome         : NVIDIA Overlay.exe
+Pai          : NVIDIA Overlay.exe
+PaiPID       : 12804
+Sessao       : 1
+CPU_s        : 4
+RAM_MB       : 36,3
+Assinatura   : Valid
+Editor       : CN=NVIDIA Corporation, OU=2008B9F, O=NVIDIA Corporation, L=Santa Clara, S=California, C=US
+Executavel   : C:\Program Files\NVIDIA Corporation\NVIDIA App\CEF\NVIDIA Overlay.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\NVIDIA Corporation\NVIDIA App\CEF\NVIDIA Overlay.exe" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=en-US --service-sandbox-type=none --no-sandbox --start-stack-profiler 
+               --user-data-dir="C:\Users\Admin\AppData\Local\NVIDIA Corporation\NVIDIA Overlay\CefCache" --field-trial-handle=3024,i,4494373858692904435,5600197162737201011,262144 --variations-seed-version --enable-logging=handle --log-file=2656 
+               --mojo-platform-channel-handle=2676 /prefetch:11
+
+PID          : 7060
+Nome         : NVIDIA Overlay.exe
+Pai          : NVIDIA Overlay.exe
+PaiPID       : 12804
+Sessao       : 1
+CPU_s        : 0,7
+RAM_MB       : 21,9
+Assinatura   : Valid
+Editor       : CN=NVIDIA Corporation, OU=2008B9F, O=NVIDIA Corporation, L=Santa Clara, S=California, C=US
+Executavel   : C:\Program Files\NVIDIA Corporation\NVIDIA App\CEF\NVIDIA Overlay.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\NVIDIA Corporation\NVIDIA App\CEF\NVIDIA Overlay.exe" --type=utility --utility-sub-type=storage.mojom.StorageService --lang=en-US --service-sandbox-type=service --no-sandbox --user-data-dir="C:\Users\Admin\AppData\Local\NVIDIA 
+               Corporation\NVIDIA Overlay\CefCache" --field-trial-handle=3080,i,4494373858692904435,5600197162737201011,262144 --variations-seed-version --enable-logging=handle --log-file=3100 --mojo-platform-channel-handle=3096 /prefetch:13
+
+PID          : 12804
+Nome         : NVIDIA Overlay.exe
+Pai          : nvcontainer.exe
+PaiPID       : 10608
+Sessao       : 1
+CPU_s        : 78,8
+RAM_MB       : 170,5
+Assinatura   : Valid
+Editor       : CN=NVIDIA Corporation, OU=2008B9F, O=NVIDIA Corporation, L=Santa Clara, S=California, C=US
+Executavel   : C:\Program Files\NVIDIA Corporation\NVIDIA App\CEF\NVIDIA Overlay.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\NVIDIA Corporation\NVIDIA App\CEF\NVIDIA Overlay.exe"
+
+PID          : 13316
+Nome         : NVIDIA Overlay.exe
+Pai          : NVIDIA Overlay.exe
+PaiPID       : 12804
+Sessao       : 1
+CPU_s        : 16,8
+RAM_MB       : 65,1
+Assinatura   : Valid
+Editor       : CN=NVIDIA Corporation, OU=2008B9F, O=NVIDIA Corporation, L=Santa Clara, S=California, C=US
+Executavel   : C:\Program Files\NVIDIA Corporation\NVIDIA App\CEF\NVIDIA Overlay.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\NVIDIA Corporation\NVIDIA App\CEF\NVIDIA Overlay.exe" --type=renderer --user-data-dir="C:\Users\Admin\AppData\Local\NVIDIA Corporation\NVIDIA Overlay\CefCache" --no-sandbox --video-capture-use-gpu-memory-buffer --lang=en-US 
+               --device-scale-factor=1.25 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=5 --time-ticks-at-unix-epoch=-1796926357925964 --launch-time-ticks=38488927 
+               --field-trial-handle=4372,i,4494373858692904435,5600197162737201011,262144 --variations-seed-version --enable-logging=handle --log-file=4580 --mojo-platform-channel-handle=4572 /prefetch:1
+
+PID          : 15104
+Nome         : nvrla.exe
+Pai          : nvfvsdksvc_x64.exe
+PaiPID       : 14936
+Sessao       : 1
+CPU_s        : 0,2
+RAM_MB       : 11
+Assinatura   : Valid
+Editor       : CN=NVIDIA Corporation, OU=2008B9F, O=NVIDIA Corporation, L=Santa Clara, S=California, C=US
+Executavel   : C:\Program Files\NVIDIA Corporation\FrameViewSDK\bin\nvrla.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Program Files\NVIDIA Corporation\FrameViewSDK\bin\nvrla.exe" 
+
+PID          : 12656
+Nome         : nvsphelper64.exe
+Pai          : nvcontainer.exe
+PaiPID       : 5036
+Sessao       : 1
+CPU_s        : 0,7
+RAM_MB       : 15,4
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 4872
+Nome         : OneApp.IGCC.WinService.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 51,4
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : igccservice (Intel(R) Graphics Command Center Service)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 15728
+Nome         : powershell.exe
+Pai          : manus-computer-operator.exe
+PaiPID       : 3504
+Sessao       : 1
+CPU_s        : 2,2
+RAM_MB       : 100,6
+Assinatura   : Valid
+Editor       : CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -NoLogo -NoExit -Command "[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false); $OutputEncoding = [Console]::OutputEncoding"
+
+PID          : 16276
+Nome         : powershell.exe
+Pai          : manus-computer-operator.exe
+PaiPID       : 3504
+Sessao       : 1
+CPU_s        : 15,5
+RAM_MB       : 149,7
+Assinatura   : Valid
+Editor       : CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -NoLogo -NoExit -Command "[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false); $OutputEncoding = [Console]::OutputEncoding"
+
+PID          : 16428
+Nome         : powershell.exe
+Pai          : manus-computer-operator.exe
+PaiPID       : 3504
+Sessao       : 1
+CPU_s        : 2,1
+RAM_MB       : 87,8
+Assinatura   : Valid
+Editor       : CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -NoLogo -NoExit -Command "[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false); $OutputEncoding = [Console]::OutputEncoding"
+
+PID          : 17712
+Nome         : powershell.exe
+Pai          : manus-computer-operator.exe
+PaiPID       : 3504
+Sessao       : 1
+CPU_s        : 16,5
+RAM_MB       : 109
+Assinatura   : Valid
+Editor       : CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -NoLogo -NoExit -Command "[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false); $OutputEncoding = [Console]::OutputEncoding"
+
+PID          : 17756
+Nome         : powershell.exe
+Pai          : manus-computer-operator.exe
+PaiPID       : 3504
+Sessao       : 1
+CPU_s        : 2,1
+RAM_MB       : 82,7
+Assinatura   : Valid
+Editor       : CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -NoLogo -NoExit -Command "[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false); $OutputEncoding = [Console]::OutputEncoding"
+
+PID          : 18180
+Nome         : powershell.exe
+Pai          : manus-computer-operator.exe
+PaiPID       : 3504
+Sessao       : 1
+CPU_s        : 2
+RAM_MB       : 90,2
+Assinatura   : Valid
+Editor       : CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -NoLogo -NoExit -Command "[Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false); $OutputEncoding = [Console]::OutputEncoding"
+
+PID          : 15080
+Nome         : PresentMon_x64.exe
+Pai          : nvfvsdksvc_x64.exe
+PaiPID       : 14936
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 19,7
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 280
+Nome         : Registry
+Pai          : System
+PaiPID       : 4
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 50,6
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 5048
+Nome         : RstMwService.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 10,1
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : RstMwService (Intel(R) Storage Middleware Service)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 5080
+Nome         : RtkAudUService64.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 17,5
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : RtkAudioUniversalService (Realtek Audio Universal Service)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 9344
+Nome         : RtkAudUService64.exe
+Pai          : RtkAudUService64.exe
+PaiPID       : 5080
+Sessao       : 1
+CPU_s        : 0
+RAM_MB       : 18
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 15604
+Nome         : RtkAudUService64.exe
+Pai          : explorer.exe
+PaiPID       : 7768
+Sessao       : 1
+CPU_s        : 2,5
+RAM_MB       : 19,5
+Assinatura   : Valid
+Editor       : CN=Microsoft Windows Hardware Compatibility Publisher, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\Windows\System32\DriverStore\FileRepository\realtekservice.inf_amd64_5585cd55bed009c8\RtkAudUService64.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Windows\System32\DriverStore\FileRepository\realtekservice.inf_amd64_5585cd55bed009c8\RtkAudUService64.exe" -background
+
+PID          : 12120
+Nome         : RuntimeBroker.exe
+Pai          : svchost.exe
+PaiPID       : 1768
+Sessao       : 1
+CPU_s        : 5,8
+RAM_MB       : 88,8
+Assinatura   : Valid
+Editor       : CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\Windows\System32\RuntimeBroker.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : C:\Windows\System32\RuntimeBroker.exe -Embedding
+
+PID          : 14268
+Nome         : RuntimeBroker.exe
+Pai          : svchost.exe
+PaiPID       : 1768
+Sessao       : 1
+CPU_s        : 0,3
+RAM_MB       : 24,5
+Assinatura   : Valid
+Editor       : CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\Windows\System32\RuntimeBroker.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : C:\Windows\System32\RuntimeBroker.exe -Embedding
+
+PID          : 1120
+Nome         : SearchFilterHost.exe
+Pai          : SearchIndexer.exe
+PaiPID       : 8760
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 10,8
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 16688
+Nome         : SearchFilterHost.exe
+Pai          : SearchIndexer.exe
+PaiPID       : 8760
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 10,8
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 17420
+Nome         : SearchFilterHost.exe
+Pai          : SearchIndexer.exe
+PaiPID       : 8760
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 10,9
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 17856
+Nome         : SearchFilterHost.exe
+Pai          : SearchIndexer.exe
+PaiPID       : 8760
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 11
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 10944
+Nome         : SearchHost.exe
+Pai          : svchost.exe
+PaiPID       : 1768
+Sessao       : 1
+CPU_s        : 13,3
+RAM_MB       : 136,7
+Assinatura   : Valid
+Editor       : CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\SearchHost.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\SearchHost.exe" -ServerName:CortanaUI.AppXstmwaab17q5s3y22tp6apqz7a45vwv65.mca
+
+PID          : 8760
+Nome         : SearchIndexer.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 106,1
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : WSearch (Windows Search)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 424
+Nome         : SearchProtocolHost.exe
+Pai          : SearchIndexer.exe
+PaiPID       : 8760
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 15,5
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 236
+Nome         : Secure System
+Pai          : System
+PaiPID       : 4
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 64,1
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 16028
+Nome         : SecurityHealthService.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 21,6
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : SecurityHealthService (Serviço de Segurança do Windows)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 1612
+Nome         : services.exe
+Pai          : wininit.exe
+PaiPID       : 1536
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 19,8
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 2
+LinhaComando : 
+
+PID          : 11816
+Nome         : ShellExperienceHost.exe
+Pai          : svchost.exe
+PaiPID       : 1768
+Sessao       : 1
+CPU_s        : 1,1
+RAM_MB       : 87,6
+Assinatura   : Valid
+Editor       : CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\Windows\SystemApps\ShellExperienceHost_cw5n1h2txyewy\ShellExperienceHost.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Windows\SystemApps\ShellExperienceHost_cw5n1h2txyewy\ShellExperienceHost.exe" -ServerName:App.AppXtk181tbxbce2qsex02s8tw7hfxa9xb3t.mca
+
+PID          : 6872
+Nome         : ShellHost.exe
+Pai          : sihost.exe
+PaiPID       : 10592
+Sessao       : 1
+CPU_s        : 0,2
+RAM_MB       : 50
+Assinatura   : Valid
+Editor       : CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\Windows\System32\ShellHost.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Windows\System32\ShellHost.exe"
+
+PID          : 10592
+Nome         : sihost.exe
+Pai          : svchost.exe
+PaiPID       : 2900
+Sessao       : 1
+CPU_s        : 13,3
+RAM_MB       : 48,4
+Assinatura   : Valid
+Editor       : CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\WINDOWS\system32\sihost.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : sihost.exe
+
+PID          : 17744
+Nome         : smartscreen.exe
+Pai          : svchost.exe
+PaiPID       : 1768
+Sessao       : 1
+CPU_s        : 0,1
+RAM_MB       : 12,4
+Assinatura   : Valid
+Editor       : CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\Windows\System32\smartscreen.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : C:\Windows\System32\smartscreen.exe -Embedding
+
+PID          : 884
+Nome         : smss.exe
+Pai          : System
+PaiPID       : 4
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 1,4
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 11384
+Nome         : StartMenuExperienceHost.exe
+Pai          : svchost.exe
+PaiPID       : 1768
+Sessao       : 1
+CPU_s        : 9,6
+RAM_MB       : 155,7
+Assinatura   : Valid
+Editor       : CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\Windows\SystemApps\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\StartMenuExperienceHost.exe
+Servicos     : 
+Conexoes     : 4
+LinhaComando : "C:\Windows\SystemApps\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\StartMenuExperienceHost.exe" -ServerName:FullTrustApp.AppXykjsye98af63ez2annt9djke8trg8stn.mca
+
+PID          : 1580
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 12,6
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : wscsvc (Central de Segurança)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 1660
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 7,4
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : HvHost (Serviço de Host HV)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 1768
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 37,9
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : BrokerInfrastructure (Serviço de Infraestrutura de Tarefas de Segundo Plano); DcomLaunch (Inicializador do Processo de Servidor DCOM); PlugPlay (Plug and Play); Power (Desligar); SystemEventsBroker (Agente de Eventos do Sistema)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 1904
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 18,5
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : RpcEptMapper (Mapeador de Ponto de Extremidade RPC); RpcSs (RPC (Chamada de Procedimento Remoto))
+Conexoes     : 2
+LinhaComando : 
+
+PID          : 1948
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 13,6
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : LSM (LSM)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 2116
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 24,7
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : CryptSvc (Serviços de criptografia)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 2268
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 16,1
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : InstallService (Serviço de Instalação da Microsoft Store)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 2308
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 13,3
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : NcbService (Agente de Conexão de Rede)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 2316
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 15,3
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : TimeBrokerSvc (Agente de Tempo)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 2324
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 9,4
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : AppIDSvc (Identidade do Aplicativo)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 2460
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 11,5
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : DisplayEnhancementService (Serviço de Aprimoramento de Exibição)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 2488
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 22,3
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : whesvc (Integridade e Experiências Otimizadas do Windows)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 2508
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 7,8
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : hidserv (Serviço de Dispositivos de Interface Humana)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 2524
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 16,8
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : Schedule (Agendador de Tarefas)
+Conexoes     : 2
+LinhaComando : 
+
+PID          : 2632
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 11,4
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : TextInputManagementService (Serviço de Gerenciamento de Entrada de Texto)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 2660
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 14,1
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : ProfSvc (Serviço de Perfil de Usuário)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 2680
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 8,8
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : nsi (Serviço de Interface de Repositório de Rede)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 2820
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 10,6
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : SensorService (Serviço de Sensor)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 2840
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 19,7
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : netprofm (Serviço da Lista de Redes)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 2864
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 8,3
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : CoreMessagingRegistrar (CoreMessaging)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 2900
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 17,9
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : UserManager (Gerenciador de Usuários)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 3088
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 24,4
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : Winmgmt (Testador de instrumentação de gerenciam. do Windows)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 3208
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 11,4
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : Dnscache (Cliente DNS)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 3416
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 10,5
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : Dhcp (Cliente DHCP)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 3508
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 10,8
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : EventSystem (COM+ evento do sistema)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 3564
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 10,1
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : WinHttpAutoProxySvc (Serviço de Descoberta Automática de Proxy da Web do WinHTTP)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 3584
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 15,1
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : HNS (Serviço de Rede Host)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 3628
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 19,4
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : EventLog (Log de Eventos do Windows)
+Conexoes     : 2
+LinhaComando : 
+
+PID          : 3692
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 11,4
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : SENS (Serviço de Notificação de Eventos do Sistema)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 3700
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 19
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : SysMain (SysMain)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 3724
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 8
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : Themes (Temas)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 3812
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 11,7
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : AudioEndpointBuilder (Construtor de Pontos de Extremidade de Áudio do Windows)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 3820
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 9,8
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : FontCache (Serviço de Cache de Fontes do Windows)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 3852
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 32,3
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : BITS (Serviço de Transferência Inteligente em Segundo Plano)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 3920
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 9,4
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : nvagent (Serviço de Virtualização de Rede)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 4028
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 19,2
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : Audiosrv (Áudio do Windows)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 4056
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 19,8
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : BFE (Mecanismo de Filtragem Básica); mpssvc (Windows Defender Firewall)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 4100
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 13
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : Wcmsvc (Gerenciador de Conexões do Windows)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 4112
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 8,9
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : DusmSvc (Uso de Dados)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 4236
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 21,9
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : StateRepository (Serviço de Repositório de Estado)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 4344
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 22,8
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : WlanSvc (Configuração Automática de WLAN)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 4388
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 18,3
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : ShellHWDetection (Detecção do hardware do shell)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 4396
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 8,9
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : DispBrokerDesktopSvc (Exibir Serviço de Política)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 4412
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 13,1
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : SharedAccess (ICS (Compartilhamento de Conexão com a Internet))
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 4564
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 10,3
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : LanmanWorkstation (Estação de trabalho)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 4808
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 42,1
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : DPS (Serviço de Política de Diagnóstico)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 4848
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 14,9
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : iphlpsvc (Auxiliar de IP)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 4856
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 16,1
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : RasMan (Gerenciador de conexão de acesso remoto)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 4884
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 24,8
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : WpnService (Serviço do Sistema de Notificações por Push do Windows)
+Conexoes     : 2
+LinhaComando : 
+
+PID          : 4996
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 7,6
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : TrkWks (Cliente de rastreamento de link distribuído)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 5520
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 9,7
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : gpsvc (Cliente da Política de Grupo)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 5872
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 1
+CPU_s        : 0,5
+RAM_MB       : 20
+Assinatura   : Valid
+Editor       : CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\WINDOWS\system32\svchost.exe
+Servicos     : NPSMSvc_10aa62 (NPSMSvc_10aa62)
+Conexoes     : 0
+LinhaComando : C:\WINDOWS\system32\svchost.exe -k LocalService -p -s NPSMSvc
+
+PID          : 5924
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 12,2
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : LanmanServer (Servidor)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 6416
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 13,5
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : NgcSvc (Microsoft Passport)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 7444
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 22,9
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : CDPSvc (Serviço de Plataforma de Dispositivos Conectados)
+Conexoes     : 1
+LinhaComando : 
+
+PID          : 7900
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 11,2
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : RmSvc (Serviço de Gerenciamento de Rádio)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 8228
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 13,4
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : NgcCtnrSvc (Contêiner do Microsoft Passport)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 9072
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 23
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : camsvc (Serviço do Gerenciador de Acesso de Recurso)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 9200
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 10
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : WSAIFabricSvc (WSAIFabricSvc)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 9376
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 12,8
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : DsSvc (Serviço de Compartilhamento de Dados)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 9744
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 9,7
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : DeviceAssociationService (Serviço de Associação de Dispositivo)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 9872
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 9,5
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : SstpSvc (Serviço SSTP)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 9956
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 7,4
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : lmhosts (Auxiliar NetBIOS TCP/IP)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 10628
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 1
+CPU_s        : 2
+RAM_MB       : 29,8
+Assinatura   : Valid
+Editor       : CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\WINDOWS\system32\svchost.exe
+Servicos     : CDPUserSvc_10aa62 (CDPUserSvc_10aa62)
+Conexoes     : 0
+LinhaComando : C:\WINDOWS\system32\svchost.exe -k UnistackSvcGroup -s CDPUserSvc
+
+PID          : 10640
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 1
+CPU_s        : 0,1
+RAM_MB       : 11,5
+Assinatura   : Valid
+Editor       : CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\WINDOWS\system32\svchost.exe
+Servicos     : PenService_10aa62 (PenService_10aa62)
+Conexoes     : 0
+LinhaComando : C:\WINDOWS\system32\svchost.exe -k PenService -s PenService
+
+PID          : 10720
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 1
+CPU_s        : 0,1
+RAM_MB       : 11,2
+Assinatura   : Valid
+Editor       : CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\WINDOWS\system32\svchost.exe
+Servicos     : webthreatdefusersvc_10aa62 (webthreatdefusersvc_10aa62)
+Conexoes     : 0
+LinhaComando : C:\WINDOWS\system32\svchost.exe -k LocalSystemNetworkRestricted -p -s webthreatdefusersvc
+
+PID          : 10800
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 1
+CPU_s        : 1,2
+RAM_MB       : 38,7
+Assinatura   : Valid
+Editor       : CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\WINDOWS\system32\svchost.exe
+Servicos     : WpnUserService_10aa62 (WpnUserService_10aa62)
+Conexoes     : 0
+LinhaComando : C:\WINDOWS\system32\svchost.exe -k UnistackSvcGroup -s WpnUserService
+
+PID          : 10968
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 25,9
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : TokenBroker (Gerenciador de Conta da Web)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 11580
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 15,6
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : Appinfo (Informações sobre Aplicativos)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 11788
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 1
+CPU_s        : 2,8
+RAM_MB       : 41,8
+Assinatura   : Valid
+Editor       : CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\WINDOWS\system32\svchost.exe
+Servicos     : cbdhsvc_10aa62 (cbdhsvc_10aa62)
+Conexoes     : 0
+LinhaComando : C:\WINDOWS\system32\svchost.exe -k ClipboardSvcGroup -p -s cbdhsvc
+
+PID          : 12072
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 1
+CPU_s        : 0,2
+RAM_MB       : 24,1
+Assinatura   : Valid
+Editor       : CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\WINDOWS\system32\svchost.exe
+Servicos     : UdkUserSvc_10aa62 (UdkUserSvc_10aa62)
+Conexoes     : 0
+LinhaComando : C:\WINDOWS\system32\svchost.exe -k UdkSvcGroup -s UdkUserSvc
+
+PID          : 12444
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 12,1
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : SSDPSRV (Descoberta SSDP)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 12480
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 12,9
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : bthserv (Serviço de Suporte a Bluetooth)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 12492
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 1
+CPU_s        : 0,2
+RAM_MB       : 14,8
+Assinatura   : Valid
+Editor       : CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\WINDOWS\system32\svchost.exe
+Servicos     : DevicesFlowUserSvc_10aa62 (DevicesFlowUserSvc_10aa62)
+Conexoes     : 0
+LinhaComando : C:\WINDOWS\system32\svchost.exe -k DevicesFlow -s DevicesFlowUserSvc
+
+PID          : 13116
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 19,4
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : lfsvc (Serviço de Geolocalização)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 14420
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 8,9
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : WdiSystemHost (Host do Sistema de Diagnósticos)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 14552
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 32
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : PcaSvc (Serviço Auxiliar de Compatibilidade de Programas)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 14616
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 10,5
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : W32Time (Horário do Windows)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 14788
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 14,7
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : StorSvc (Serviço de Armazenamento)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 14988
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 11,3
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : webthreatdefsvc (Serviço de Defesa Contra Ameaças da Web)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 15304
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 8,2
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : seclogon (Logon secundário)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 15440
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 18,7
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : LicenseManager (Serviço de Gerenciador de Licença do Windows)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 16068
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 21,7
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : DoSvc (Otimização de Entrega)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 16184
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 15,6
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : UsoSvc (Serviço orquestrador de atualizações)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 16320
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 9,3
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : InventorySvc (Serviço de Avaliação de Inventário e Compatibilidade)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 17628
+Nome         : svchost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 26,8
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : wuauserv (Windows Update)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 4
+Nome         : System
+Pai          : System Idle Process
+PaiPID       : 0
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 7,9
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 3
+LinhaComando : 
+
+PID          : 0
+Nome         : System Idle Process
+Pai          : System Idle Process
+PaiPID       : 0
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 0
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 23
+LinhaComando : 
+
+PID          : 2708
+Nome         : SystemSettings.exe
+Pai          : svchost.exe
+PaiPID       : 1768
+Sessao       : 1
+CPU_s        : 3
+RAM_MB       : 2,1
+Assinatura   : Valid
+Editor       : CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\Windows\ImmersiveControlPanel\SystemSettings.exe
+Servicos     : 
+Conexoes     : 1
+LinhaComando : "C:\Windows\ImmersiveControlPanel\SystemSettings.exe" -ServerName:microsoft.windows.immersivecontrolpanel
+
+PID          : 11852
+Nome         : TabTip.exe
+Pai          : svchost.exe
+PaiPID       : 2632
+Sessao       : 1
+CPU_s        : 0
+RAM_MB       : 72,9
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 14512
+Nome         : TabTip.exe
+Pai          : svchost.exe
+PaiPID       : 2632
+Sessao       : 1
+CPU_s        : 0,4
+RAM_MB       : 18,5
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 11160
+Nome         : taskhostw.exe
+Pai          : svchost.exe
+PaiPID       : 2524
+Sessao       : 1
+CPU_s        : 0,5
+RAM_MB       : 18,2
+Assinatura   : Valid
+Editor       : CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\WINDOWS\system32\taskhostw.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : taskhostw.exe {222A245B-E637-4AE9-A93F-A59CA119A75E}
+
+PID          : 6408
+Nome         : TextInputHost.exe
+Pai          : svchost.exe
+PaiPID       : 1768
+Sessao       : 1
+CPU_s        : 4,9
+RAM_MB       : 120,8
+Assinatura   : Valid
+Editor       : CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\TextInputHost.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : "C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\TextInputHost.exe" -ServerName:InputApp.AppXk0k6mrh4r2q0ct33a9wgbez0x7v9cz5y.mca
+
+PID          : 9700
+Nome         : unsecapp.exe
+Pai          : svchost.exe
+PaiPID       : 1768
+Sessao       : 1
+CPU_s        : 0
+RAM_MB       : 10,6
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 11504
+Nome         : unsecapp.exe
+Pai          : svchost.exe
+PaiPID       : 1768
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 10,1
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 3180
+Nome         : UserOOBEBroker.exe
+Pai          : svchost.exe
+PaiPID       : 1768
+Sessao       : 1
+CPU_s        : 0,1
+RAM_MB       : 11
+Assinatura   : Valid
+Editor       : CN=Microsoft Windows, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+Executavel   : C:\Windows\System32\oobe\UserOOBEBroker.exe
+Servicos     : 
+Conexoes     : 0
+LinhaComando : C:\Windows\System32\oobe\UserOOBEBroker.exe -Embedding
+
+PID          : 6044
+Nome         : vmcompute.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 12,4
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : vmcompute (Serviço de Computação de Host do Hyper-V)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 3124
+Nome         : vmms.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 36,1
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : vmms (Gerenciamento da Máquina Virtual do Hyper-V)
+Conexoes     : 2
+LinhaComando : 
+
+PID          : 1536
+Nome         : wininit.exe
+Pai          : 
+PaiPID       : 1112
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 8,4
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 2
+LinhaComando : 
+
+PID          : 2004
+Nome         : winlogon.exe
+Pai          : 
+PaiPID       : 1528
+Sessao       : 1
+CPU_s        : 0
+RAM_MB       : 16,4
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 8632
+Nome         : wlanext.exe
+Pai          : svchost.exe
+PaiPID       : 4344
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 7,3
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 980
+Nome         : WmiPrvSE.exe
+Pai          : svchost.exe
+PaiPID       : 1768
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 18,9
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 5960
+Nome         : WmiPrvSE.exe
+Pai          : svchost.exe
+PaiPID       : 1768
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 17,9
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 4928
+Nome         : WMIRegistrationService.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 14,6
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : WMIRegistrationService (Intel(R) Management Engine WMI Provider Registration)
+Conexoes     : 0
+LinhaComando : 
+
+PID          : 992
+Nome         : WUDFHost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 12,7
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 3
+LinhaComando : 
+
+PID          : 1832
+Nome         : WUDFHost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 17,3
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 3
+LinhaComando : 
+
+PID          : 2332
+Nome         : WUDFHost.exe
+Pai          : services.exe
+PaiPID       : 1612
+Sessao       : 0
+CPU_s        : 0
+RAM_MB       : 9,2
+Assinatura   : N/A
+Editor       : 
+Executavel   : 
+Servicos     : 
+Conexoes     : 0
+LinhaComando : 
+
+
+
+

@@ -82,6 +82,77 @@ func (s *Store) DailyMessages(ctx context.Context, from, to time.Time, direction
 	return scanDailyPoints(rows)
 }
 
+// DailyMessagesByAuthor conta mensagens por dia e autor.
+func (s *Store) DailyMessagesByAuthor(ctx context.Context, from, to time.Time, author string) ([]DailyPoint, error) {
+	rows, err := s.db.QueryContext(ctx, `
+		SELECT substr(created_at, 1, 10) AS day, COUNT(*)
+		FROM messages WHERE created_at >= ? AND created_at <= ? AND author = ?
+		GROUP BY day ORDER BY day`, ts(from), ts(to), author)
+	if err != nil {
+		return nil, fmt.Errorf("mensagens diárias por autor: %w", err)
+	}
+	defer rows.Close()
+	return scanDailyPoints(rows)
+}
+
+// DailyAuditAction conta eventos de auditoria por dia e ação.
+func (s *Store) DailyAuditAction(ctx context.Context, from, to time.Time, action string) ([]DailyPoint, error) {
+	rows, err := s.db.QueryContext(ctx, `
+		SELECT substr(created_at, 1, 10) AS day, COUNT(*)
+		FROM audit_log WHERE action = ? AND created_at >= ? AND created_at <= ?
+		GROUP BY day ORDER BY day`, action, ts(from), ts(to))
+	if err != nil {
+		return nil, fmt.Errorf("auditoria diária: %w", err)
+	}
+	defer rows.Close()
+	return scanDailyPoints(rows)
+}
+
+// MessageAuthorCounts devolve a contagem de mensagens por autor no intervalo.
+func (s *Store) MessageAuthorCounts(ctx context.Context, from, to time.Time) (map[string]int64, error) {
+	rows, err := s.db.QueryContext(ctx, `
+		SELECT author, COUNT(*) FROM messages
+		WHERE created_at >= ? AND created_at <= ?
+		GROUP BY author`, ts(from), ts(to))
+	if err != nil {
+		return nil, fmt.Errorf("mensagens por autor: %w", err)
+	}
+	defer rows.Close()
+	out := map[string]int64{}
+	for rows.Next() {
+		var author string
+		var count int64
+		if err := rows.Scan(&author, &count); err != nil {
+			return nil, err
+		}
+		out[author] = count
+	}
+	return out, rows.Err()
+}
+
+// ConversationModeCounts devolve o retrato atual das conversas por modo.
+type ConversationModeCounts struct {
+	Total  int64
+	AI     int64
+	Human  int64
+	Unread int64
+}
+
+// ConversationModeCounts agrega as conversas atuais por modo de atendimento.
+func (s *Store) ConversationModeCounts(ctx context.Context) (ConversationModeCounts, error) {
+	var c ConversationModeCounts
+	err := s.db.QueryRowContext(ctx, `
+		SELECT COUNT(*),
+		       COALESCE(SUM(CASE WHEN mode = 'ai' THEN 1 ELSE 0 END), 0),
+		       COALESCE(SUM(CASE WHEN mode = 'human' THEN 1 ELSE 0 END), 0),
+		       COALESCE(SUM(unread_count), 0)
+		FROM conversations`).Scan(&c.Total, &c.AI, &c.Human, &c.Unread)
+	if err != nil {
+		return ConversationModeCounts{}, fmt.Errorf("conversas por modo: %w", err)
+	}
+	return c, nil
+}
+
 // DailyLLMCost devolve o custo de LLM por dia em centavos.
 func (s *Store) DailyLLMCost(ctx context.Context, fromDay, toDay string) ([]DailyPoint, error) {
 	rows, err := s.db.QueryContext(ctx, `

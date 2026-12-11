@@ -159,6 +159,58 @@ func (s *Server) handleMetricsDaily(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
+func (s *Server) handleMetricsAttendance(w http.ResponseWriter, r *http.Request) {
+	from, to, days, ok := s.dayRange(w, r)
+	if !ok {
+		return
+	}
+	conversations, err := s.st.ConversationModeCounts(r.Context())
+	if err != nil {
+		s.fail(w, err)
+		return
+	}
+	authors, err := s.st.MessageAuthorCounts(r.Context(), from, to)
+	if err != nil {
+		s.fail(w, err)
+		return
+	}
+	botDaily, err := s.st.DailyMessagesByAuthor(r.Context(), from, to, "bot")
+	if err != nil {
+		s.fail(w, err)
+		return
+	}
+	humanDaily, err := s.st.DailyMessagesByAuthor(r.Context(), from, to, "human")
+	if err != nil {
+		s.fail(w, err)
+		return
+	}
+	guardDaily, err := s.st.DailyAuditAction(r.Context(), from, to, "bot.guard_rejected")
+	if err != nil {
+		s.fail(w, err)
+		return
+	}
+	var guardBlocked int64
+	for _, p := range guardDaily {
+		guardBlocked += p.Value
+	}
+	writeData(w, http.StatusOK, map[string]any{
+		"from": from.UTC(),
+		"to":   to.UTC(),
+		"days": days,
+		"conversations": map[string]any{
+			"total": conversations.Total, "ai": conversations.AI,
+			"human": conversations.Human, "unread": conversations.Unread,
+		},
+		"authors":       authors,
+		"guard_blocked": guardBlocked,
+		"daily": map[string]any{
+			"bot":           toDailyPoints(botDaily),
+			"human":         toDailyPoints(humanDaily),
+			"guard_blocked": toDailyPoints(guardDaily),
+		},
+	})
+}
+
 func (s *Server) handleMetricsTopItems(w http.ResponseWriter, r *http.Request) {
 	days := queryInt(r, "days", 30)
 	if days < 1 {

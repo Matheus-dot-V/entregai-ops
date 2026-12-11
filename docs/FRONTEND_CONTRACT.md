@@ -238,13 +238,29 @@ não permissões de compra.
 |---|---|---|
 | GET | `/api/metrics/overview` | hoje, semana, mês; LLM e operação |
 | GET | `/api/metrics/daily` | `days` ou `from`/`to` |
+| GET | `/api/metrics/attendance` | conversas por modo, autores e bloqueios do Guardião no período |
 | GET | `/api/metrics/top-items` | `days`, `limit` |
 | GET | `/api/metrics/llm` | consumo e orçamento de IA |
+| GET | `/api/tests/runs` | execuções locais do suíte do chat; `limit`; somente leitura |
+| GET | `/api/tests/runs/{id}` | relatório completo; 404 se não existir |
 | GET | `/api/audit` | admin; filtros por ator, ação, entidade e período |
 | GET | `/api/users` | admin |
 | POST | `/api/users` | admin + step-up |
 | PATCH | `/api/users/{id}` | admin + step-up |
 | DELETE | `/api/users/{id}` | admin + step-up; desativa |
+
+O painel `/admin/atendimento.html` combina `/api/metrics/daily`,
+`/api/metrics/attendance`, `/api/metrics/overview`, `/api/metrics/llm` e
+`/api/metrics/top-items` em gráficos SVG locais. `attendance` devolve um retrato
+atual das conversas por modo (`ai`/`human`), a autoria das mensagens e as séries
+diárias de bot, equipe e bloqueios do Guardião no período consultado.
+
+O painel `/admin/testes.html` lê esses relatórios e é isolado das métricas
+operacionais. Os JSON ficam em `TEST_RESULTS_DIR` (padrão `./testresults`,
+ignorado pelo git) e são produzidos por `go test ./chatsuite`. Por padrão o
+suíte usa banco temporário, transporte fake e servidores LLM locais; provedor
+real só roda com `CHATSUITE_REAL_PROVIDER=1`. Relatórios não guardam prompts,
+respostas completas, chaves ou telefones.
 
 ## 6. Regras de negócio que o front deve respeitar
 

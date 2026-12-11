@@ -48,6 +48,9 @@ func TestDefaults(t *testing.T) {
 	if cfg.IsProduction() {
 		t.Error("IsProduction() = true no padrão development")
 	}
+	if cfg.Tests.ResultsDir != "./testresults" {
+		t.Errorf("Tests.ResultsDir = %q", cfg.Tests.ResultsDir)
+	}
 }
 
 func TestOverrides(t *testing.T) {
@@ -232,6 +235,19 @@ func TestLLMProvidersAndPresets(t *testing.T) {
 		}
 	})
 
+	t.Run("nvidia aplica URL e modelo padrao", func(t *testing.T) {
+		cfg, err := fromLookup(lookupMap(map[string]string{
+			"LLM_PROVIDER": "nvidia",
+			"LLM_API_KEY":  "nvapi-test",
+		}))
+		if err != nil {
+			t.Fatalf("fromLookup nvidia: %v", err)
+		}
+		if cfg.LLM.Provider != "nvidia" || cfg.LLM.BaseURL != "https://integrate.api.nvidia.com/v1" || cfg.LLM.Model != "nvidia/nemotron-3.5-lightning-30b-a3b" {
+			t.Fatalf("LLMConfig = %+v", cfg.LLM)
+		}
+	})
+
 	t.Run("ollama local funciona sem api key", func(t *testing.T) {
 		cfg, err := fromLookup(lookupMap(map[string]string{
 			"LLM_PROVIDER": "ollama",
@@ -260,6 +276,12 @@ func TestLLMProvidersAndPresets(t *testing.T) {
 
 	t.Run("deepseek sem api key falha", func(t *testing.T) {
 		if _, err := fromLookup(lookupMap(map[string]string{"LLM_PROVIDER": "deepseek"})); err == nil {
+			t.Fatal("esperava erro sem LLM_API_KEY")
+		}
+	})
+
+	t.Run("nvidia sem api key falha", func(t *testing.T) {
+		if _, err := fromLookup(lookupMap(map[string]string{"LLM_PROVIDER": "nvidia"})); err == nil {
 			t.Fatal("esperava erro sem LLM_API_KEY")
 		}
 	})

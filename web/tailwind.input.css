@@ -62,3 +62,42 @@
     transition-duration: 0.001ms !important;
   }
 }
+
+@layer components {
+  /* Painel de testes do chat: tabela compacta e legível. */
+  .tests-table th,
+  .tests-table td {
+    vertical-align: top;
+  }
+  .tests-name {
+    min-width: 180px;
+  }
+  .tests-detail {
+    min-width: 140px;
+  }
+}
+
+/* Atendimento: graficos SVG responsivos. */
+.atend-chart {
+  width: 100%;
+  min-height: 120px;
+}
+.atend-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.atend-chart-narrow {
+  max-width: 240px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Painel de testes: linhas clicaveis e detalhe. */
+.tests-row:focus-visible {
+  outline: 2px solid #2457b8;
+  outline-offset: -2px;
+}
+.tests-row[aria-selected="true"] td {
+  background: rgba(36, 87, 184, 0.08);
+}

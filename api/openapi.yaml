@@ -22,6 +22,7 @@ tags:
   - name: Settings
   - name: Customers
   - name: Metrics
+  - name: Tests
   - name: Audit
   - name: Users
 
@@ -247,7 +248,7 @@ paths:
               type: object
               required: [provider, base_url, model, expected_version]
               properties:
-                provider: { type: string, enum: [offline, openai, deepseek, ollama, lmstudio, groq, openrouter, openai-compatible] }
+                provider: { type: string, enum: [offline, openai, deepseek, nvidia, ollama, lmstudio, groq, openrouter, openai-compatible] }
                 base_url: { type: string, maxLength: 2048 }
                 model: { type: string, maxLength: 128 }
                 api_key: { type: string, maxLength: 4096, description: "Opcional; vazio mantém a chave atual quando o provedor e a URL não mudam." }
@@ -1289,6 +1290,20 @@ paths:
         - { name: to, in: query, schema: { type: string, format: date } }
       responses:
         "200": { description: ok }
+  /api/metrics/attendance:
+    get:
+      tags: [Metrics]
+      summary: Retrato do atendimento (conversas, autores, Guardião e IA)
+      description: |
+        Alimenta o dashboard `/admin/atendimento.html`. `conversations` é um
+        retrato atual por modo; `authors` e as séries `daily.bot`,
+        `daily.human` e `daily.guard_blocked` respeitam o período consultado.
+      parameters:
+        - { name: days, in: query, schema: { type: integer, default: 30, maximum: 365 } }
+        - { name: from, in: query, schema: { type: string, format: date } }
+        - { name: to, in: query, schema: { type: string, format: date } }
+      responses:
+        "200": { description: ok }
   /api/metrics/top-items:
     get:
       tags: [Metrics]
@@ -1306,6 +1321,55 @@ paths:
         - { name: days, in: query, schema: { type: integer, default: 14 } }
       responses:
         "200": { description: ok }
+
+  /api/tests/runs:
+    get:
+      tags: [Tests]
+      summary: Lista execuções locais do suíte de testes do chat (somente leitura)
+      parameters:
+        - { name: limit, in: query, schema: { type: integer, default: 20, minimum: 1, maximum: 100 } }
+      responses:
+        "200":
+          description: execuções mais recentes
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      results_configured: { type: boolean }
+                      runs:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            run_id: { type: string }
+                            started_at: { type: string, format: date-time }
+                            finished_at: { type: string, format: date-time }
+                            mode: { type: string }
+                            provider: { type: string }
+                            model: { type: string }
+                            totals:
+                              type: object
+                              properties:
+                                total: { type: integer }
+                                passed: { type: integer }
+                                failed: { type: integer }
+                                not_run: { type: integer }
+                                duration_ms: { type: integer, format: int64 }
+
+  /api/tests/runs/{id}:
+    get:
+      tags: [Tests]
+      summary: Relatório completo de uma execução do suíte de testes do chat
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: relatório da execução }
+        "400": { description: identificador inválido }
+        "404": { description: execução não encontrada }
 
   /api/audit:
     get:
